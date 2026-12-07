@@ -9,10 +9,6 @@
     "sentence": "Sir, I've been having stomach problems and for the past 2 years—whenever I get loose motion, it continues for about 15 to 20 days",
     "NER_tags": [
       {
-        "entity": "Sir,",
-        "type": "POLARITY"
-      },
-      {
         "entity": "stomach problems",
         "type": "SYMPTOM_VALUE"
       },
@@ -25,7 +21,7 @@
         "type": "SYMPTOM_VALUE"
       }
     ],
-    "DAC_tag": "Request-Symptom",
+    "DAC_tag": "Inform-Symptom",
     "SLI_tags": []
   },
   "sent_0003": {
@@ -40,7 +36,7 @@
         "type": "TEMPORAL"
       }
     ],
-    "DAC_tag": "Request-Basic_Information",
+    "DAC_tag": "Request-Symptom",
     "SLI_tags": []
   },
   "sent_0004": {
@@ -53,7 +49,7 @@
     "sentence": "sometime, in between 1 month it will be perfectly fine then it will start again, for 1 week it might be heavier and then for another week it will be less, and whenever it starts no food gets digested , lower abdomen feels ache, sounds like\"kao kao\"",
     "NER_tags": [
       {
-        "entity": "between 1 month",
+        "entity": "1 month",
         "type": "TEMPORAL"
       },
       {
@@ -65,28 +61,16 @@
         "type": "TEMPORAL"
       },
       {
-        "entity": "heavier",
+        "entity": "heavier less,",
         "type": "SYMPTOM_CHARACTERISTICS"
-      },
-      {
-        "entity": "for another week",
-        "type": "TEMPORAL"
-      },
-      {
-        "entity": "less,",
-        "type": "SYMPTOM_CHARACTERISTICS"
-      },
-      {
-        "entity": "no",
-        "type": "POLARITY"
       },
       {
         "entity": "lower abdomen",
         "type": "SYMPTOM_LOCATION"
       },
       {
-        "entity": "kao\"",
-        "type": "SYMPTOM_VALUE"
+        "entity": "ache,",
+        "type": "SYMPTOM_CHARACTERISTICS"
       }
     ],
     "DAC_tag": "Inform-Symptom",
@@ -117,18 +101,13 @@
         "type": "SYMPTOM_VALUE"
       }
     ],
-    "DAC_tag": "Request-Symptom",
+    "DAC_tag": "Inform-Symptom",
     "SLI_tags": []
   },
   "sent_0009": {
     "sentence": "Sometimes it happens during loose motion",
-    "NER_tags": [
-      {
-        "entity": "loose motion",
-        "type": "SYMPTOM_VALUE"
-      }
-    ],
-    "DAC_tag": "Request-Symptom",
+    "NER_tags": [],
+    "DAC_tag": "Inform-Symptom",
     "SLI_tags": []
   },
   "sent_0010": {
@@ -150,7 +129,7 @@
         "type": "TEMPORAL"
       }
     ],
-    "DAC_tag": "Request-Etiology",
+    "DAC_tag": "Request-Symptom",
     "SLI_tags": []
   },
   "sent_0012": {
@@ -162,18 +141,18 @@
   "sent_0013": {
     "sentence": "This has been happening for so long—haven't you had any tests or investigations done?\"",
     "NER_tags": [],
-    "DAC_tag": "Request-Etiology",
+    "DAC_tag": "Request-Basic_Information",
     "SLI_tags": []
   },
   "sent_0014": {
     "sentence": "About one to one-and-a-half years ago, I got tests done in Berhampore, Murshidabad.",
     "NER_tags": [
       {
-        "entity": "About one to one-and-a-half years ago,",
+        "entity": "About years ago,",
         "type": "TEMPORAL"
       }
     ],
-    "DAC_tag": "Inform-Etiology",
+    "DAC_tag": "Inform-Basic_Information",
     "SLI_tags": []
   },
   "sent_0015": {
@@ -184,7 +163,11 @@
         "type": "MEDICAL_TEST_NAME"
       },
       {
-        "entity": "fatty liver",
+        "entity": "fatty",
+        "type": "SYMPTOM_VALUE"
+      },
+      {
+        "entity": "liver",
         "type": "MEDICAL_HISTORY_VALUE"
       },
       {
@@ -207,10 +190,6 @@
       {
         "entity": "blood tests",
         "type": "MEDICAL_TEST_NAME"
-      },
-      {
-        "entity": "infection",
-        "type": "SYMPTOM_VALUE"
       },
       {
         "entity": "liver kidneys.",
@@ -239,18 +218,13 @@
         "type": "POLARITY"
       }
     ],
-    "DAC_tag": "Request-Etiology",
+    "DAC_tag": "Request-Basic_Information",
     "SLI_tags": []
   },
   "sent_0020": {
     "sentence": "any other deaseses like sugar ?",
-    "NER_tags": [
-      {
-        "entity": "sugar",
-        "type": "SYMPTOM_VALUE"
-      }
-    ],
-    "DAC_tag": "Request-Etiology",
+    "NER_tags": [],
+    "DAC_tag": "Request-Basic_Information",
     "SLI_tags": []
   },
   "sent_0021": {
@@ -278,12 +252,7 @@
   },
   "sent_0024": {
     "sentence": "apetite is fine.",
-    "NER_tags": [
-      {
-        "entity": "apetite",
-        "type": "SYMPTOM_VALUE"
-      }
-    ],
+    "NER_tags": [],
     "DAC_tag": "Other",
     "SLI_tags": []
   },
@@ -305,7 +274,7 @@
         "type": "SYMPTOM_LOCATION"
       }
     ],
-    "DAC_tag": "Inform-Symptom",
+    "DAC_tag": "Request-Basic_Information",
     "SLI_tags": []
   }
 }

@@ -6,8 +6,12 @@
       "sentence": "But recently, for the past few days, I'm noticing a slight burning sensation and some pain again.",
       "NER_tags": [
         {
-          "entity": "recently, for few days,",
+          "entity": "recently,",
           "type": "TEMPORAL"
+        },
+        {
+          "entity": "slight",
+          "type": "SYMPTOM_CHARACTERISTICS"
         },
         {
           "entity": "burning sensation pain",
@@ -51,8 +55,12 @@
       "sentence": "But recently, for the past few days, I'm noticing a slight burning sensation and some pain again.",
       "NER_tags": [
         {
-          "entity": "recently, for few days,",
+          "entity": "recently,",
           "type": "TEMPORAL"
+        },
+        {
+          "entity": "slight",
+          "type": "SYMPTOM_CHARACTERISTICS"
         },
         {
           "entity": "burning sensation pain",

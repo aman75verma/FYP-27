@@ -11,10 +11,6 @@
       {
         "entity": "burning sensation",
         "type": "SYMPTOM_VALUE"
-      },
-      {
-        "entity": "stomach",
-        "type": "SYMPTOM_LOCATION"
       }
     ],
     "DAC_tag": "Request-Basic_Information",
@@ -23,14 +19,14 @@
   "sent_0003": {
     "sentence": "Which area ?",
     "NER_tags": [],
-    "DAC_tag": "Request-Symptom",
+    "DAC_tag": "Request-Basic_Information",
     "SLI_tags": []
   },
   "sent_0004": {
     "sentence": "From the chest area.",
     "NER_tags": [
       {
-        "entity": "chest area.",
+        "entity": "chest",
         "type": "SYMPTOM_LOCATION"
       }
     ],
@@ -51,17 +47,12 @@
   "sent_0006": {
     "sentence": "yes",
     "NER_tags": [],
-    "DAC_tag": "Request-Symptom",
+    "DAC_tag": "Request-Basic_Information",
     "SLI_tags": []
   },
   "sent_0007": {
     "sentence": "Okay, how many days has it been?",
-    "NER_tags": [
-      {
-        "entity": "many days",
-        "type": "TEMPORAL"
-      }
-    ],
+    "NER_tags": [],
     "DAC_tag": "Request-Basic_Information",
     "SLI_tags": []
   },
@@ -75,7 +66,7 @@
     "sentence": "2 – 3 year?",
     "NER_tags": [
       {
-        "entity": "2 – 3 year?",
+        "entity": "– 3",
         "type": "TEMPORAL"
       }
     ],
@@ -85,19 +76,19 @@
   "sent_0010": {
     "sentence": "So, have you consulted a doctor for this?",
     "NER_tags": [],
-    "DAC_tag": "Request-Etiology",
+    "DAC_tag": "Request-Basic_Information",
     "SLI_tags": []
   },
   "sent_0011": {
     "sentence": "yes, a doctor had been consulted earlier.",
     "NER_tags": [],
-    "DAC_tag": "Request-Etiology",
+    "DAC_tag": "Request-Basic_Information",
     "SLI_tags": []
   },
   "sent_0012": {
     "sentence": "Did the doctor do any tests?",
     "NER_tags": [],
-    "DAC_tag": "Request-Etiology",
+    "DAC_tag": "Request-Existing_Examination_and_Treatment",
     "SLI_tags": []
   },
   "sent_0013": {
@@ -132,12 +123,8 @@
     "sentence": "Any other illnesses—like sugar, blood pressure, thyroid, or anything else?",
     "NER_tags": [
       {
-        "entity": "sugar, blood pressure,",
+        "entity": "sugar, blood pressure, thyroid,",
         "type": "SYMPTOM_VALUE"
-      },
-      {
-        "entity": "thyroid,",
-        "type": "MEDICAL_HISTORY_VALUE"
       }
     ],
     "DAC_tag": "Request-Etiology",
@@ -157,13 +144,13 @@
   "sent_0018": {
     "sentence": "Does she not take any medicines?",
     "NER_tags": [],
-    "DAC_tag": "Request-Etiology",
+    "DAC_tag": "Request-Existing_Examination_and_Treatment",
     "SLI_tags": []
   },
   "sent_0019": {
     "sentence": "no.",
     "NER_tags": [],
-    "DAC_tag": "Request-Etiology",
+    "DAC_tag": "Request-Existing_Examination_and_Treatment",
     "SLI_tags": []
   },
   "sent_0020": {
@@ -180,7 +167,7 @@
   "sent_0021": {
     "sentence": "okay.",
     "NER_tags": [],
-    "DAC_tag": "Inform-Symptom",
+    "DAC_tag": "Request-Symptom",
     "SLI_tags": []
   },
   "sent_0022": {
@@ -191,35 +178,25 @@
         "type": "HABIT_VALUE"
       }
     ],
-    "DAC_tag": "Request-Etiology",
+    "DAC_tag": "Request-Symptom",
     "SLI_tags": []
   },
   "sent_0023": {
     "sentence": "not able to sleep",
-    "NER_tags": [
-      {
-        "entity": "able",
-        "type": "SYMPTOM_VALUE"
-      }
-    ],
-    "DAC_tag": "Request-Basic_Information",
+    "NER_tags": [],
+    "DAC_tag": "Request-Etiology",
     "SLI_tags": []
   },
   "sent_0024": {
     "sentence": "doesn't have any addictions, right?",
-    "NER_tags": [
-      {
-        "entity": "addictions,",
-        "type": "MEDICAL_HISTORY_VALUE"
-      }
-    ],
-    "DAC_tag": "Request-Etiology",
+    "NER_tags": [],
+    "DAC_tag": "Request-Basic_Information",
     "SLI_tags": []
   },
   "sent_0025": {
     "sentence": "no no",
     "NER_tags": [],
-    "DAC_tag": "Request-Basic_Information",
+    "DAC_tag": "Request-Etiology",
     "SLI_tags": []
   },
   "sent_0026": {

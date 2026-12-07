@@ -1,20 +1,37 @@
 {
   "chief_complaint": [
     {
+      "sentence_id": "sent_0002",
+      "speaker": "Patient",
+      "sentence": "Whatever I eat causes pinching effect in my stomach—like if I eat chickpeas, it causes pinching trouble; even eating peanuts causes discomfort.",
+      "NER_tags": [
+        {
+          "entity": "pinching effect",
+          "type": "SYMPTOM_VALUE"
+        },
+        {
+          "entity": "stomach—like",
+          "type": "SYMPTOM_LOCATION"
+        },
+        {
+          "entity": "pinching discomfort.",
+          "type": "SYMPTOM_VALUE"
+        }
+      ],
+      "DAC_tag": "Inform-Etiology",
+      "SLI_tags": []
+    },
+    {
       "sentence_id": "sent_0003",
       "speaker": "Patient",
       "sentence": "And I can't tolerate rich food at all—if I eat rich food, even a little meat, it leads to stomach pain",
       "NER_tags": [
         {
-          "entity": "rich food food,",
-          "type": "HABIT_VALUE"
-        },
-        {
           "entity": "stomach pain",
           "type": "SYMPTOM_VALUE"
         }
       ],
-      "DAC_tag": "Inform-Etiology",
+      "DAC_tag": "Inform-Symptom",
       "SLI_tags": []
     },
     {
@@ -25,10 +42,6 @@
         {
           "entity": "mild,",
           "type": "SYMPTOM_CHARACTERISTICS"
-        },
-        {
-          "entity": "irritation",
-          "type": "SYMPTOM_VALUE"
         },
         {
           "entity": "stomach stomach",
@@ -52,10 +65,6 @@
           "type": "SYMPTOM_LOCATION"
         },
         {
-          "entity": "clear—even",
-          "type": "SYMPTOM_CHARACTERISTICS"
-        },
-        {
           "entity": "bowel movement",
           "type": "SYMPTOM_VALUE"
         },
@@ -64,7 +73,7 @@
           "type": "SYMPTOM_CHARACTERISTICS"
         },
         {
-          "entity": "dysentery(loose motion",
+          "entity": "dysentery(loose",
           "type": "SYMPTOM_VALUE"
         }
       ],
@@ -87,11 +96,11 @@
           "type": "SYMPTOM_LOCATION"
         },
         {
-          "entity": "pinching trouble; discomfort.",
+          "entity": "pinching discomfort.",
           "type": "SYMPTOM_VALUE"
         }
       ],
-      "DAC_tag": "Request-Etiology",
+      "DAC_tag": "Inform-Etiology",
       "SLI_tags": []
     },
     {
@@ -100,15 +109,11 @@
       "sentence": "And I can't tolerate rich food at all—if I eat rich food, even a little meat, it leads to stomach pain",
       "NER_tags": [
         {
-          "entity": "rich food food,",
-          "type": "HABIT_VALUE"
-        },
-        {
           "entity": "stomach pain",
           "type": "SYMPTOM_VALUE"
         }
       ],
-      "DAC_tag": "Inform-Etiology",
+      "DAC_tag": "Inform-Symptom",
       "SLI_tags": []
     },
     {
@@ -117,11 +122,11 @@
       "sentence": "It has been happening for about two months.",
       "NER_tags": [
         {
-          "entity": "for about two months.",
+          "entity": "for two months.",
           "type": "TEMPORAL"
         }
       ],
-      "DAC_tag": "Request-Etiology",
+      "DAC_tag": "Inform-Symptom",
       "SLI_tags": []
     },
     {
@@ -132,10 +137,6 @@
         {
           "entity": "mild,",
           "type": "SYMPTOM_CHARACTERISTICS"
-        },
-        {
-          "entity": "irritation",
-          "type": "SYMPTOM_VALUE"
         },
         {
           "entity": "stomach stomach",
@@ -159,10 +160,6 @@
           "type": "SYMPTOM_LOCATION"
         },
         {
-          "entity": "clear—even",
-          "type": "SYMPTOM_CHARACTERISTICS"
-        },
-        {
           "entity": "bowel movement",
           "type": "SYMPTOM_VALUE"
         },
@@ -171,7 +168,7 @@
           "type": "SYMPTOM_CHARACTERISTICS"
         },
         {
-          "entity": "dysentery(loose motion",
+          "entity": "dysentery(loose",
           "type": "SYMPTOM_VALUE"
         }
       ],
@@ -188,30 +185,26 @@
           "type": "TEMPORAL"
         }
       ],
-      "DAC_tag": "Inform-Etiology",
+      "DAC_tag": "Inform-Existing_Examination_and_Treatment",
       "SLI_tags": []
     }
   ],
   "suggestions": [],
   "diagnosis": [],
-  "past_medical_history": [],
-  "social_history": [
+  "past_medical_history": [
     {
-      "sentence_id": "sent_0003",
-      "speaker": "Patient",
-      "sentence": "And I can't tolerate rich food at all—if I eat rich food, even a little meat, it leads to stomach pain",
+      "sentence_id": "sent_0019",
+      "speaker": "Doctor",
+      "sentence": "Yes, that's what I'm saying—some medicines that are usually given to reduce these issues could cause problems for the baby if you conceive, and you might not realize it immediately—you may only find out after 1–2 weeks.",
       "NER_tags": [
         {
-          "entity": "rich food food,",
-          "type": "HABIT_VALUE"
-        },
-        {
-          "entity": "stomach pain",
-          "type": "SYMPTOM_VALUE"
+          "entity": "1–2 weeks.",
+          "type": "TEMPORAL"
         }
       ],
-      "DAC_tag": "Inform-Etiology",
+      "DAC_tag": "Inform-Existing_Examination_and_Treatment",
       "SLI_tags": []
     }
-  ]
+  ],
+  "social_history": []
 }

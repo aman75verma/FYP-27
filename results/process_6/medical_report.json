@@ -23,11 +23,11 @@
           "type": "SYMPTOM_VALUE"
         },
         {
-          "entity": "low at",
+          "entity": "low",
           "type": "SYMPTOM_CHARACTERISTICS"
         },
         {
-          "entity": "urine yellow",
+          "entity": "urine",
           "type": "SYMPTOM_VALUE"
         }
       ],
@@ -52,20 +52,7 @@
           "type": "TEMPORAL"
         }
       ],
-      "DAC_tag": "Inform-Symptom",
-      "SLI_tags": []
-    },
-    {
-      "sentence_id": "sent_0025",
-      "speaker": "Patient",
-      "sentence": "I don't feel hungry immediately at mealtimes.",
-      "NER_tags": [
-        {
-          "entity": "hungry",
-          "type": "SYMPTOM_VALUE"
-        }
-      ],
-      "DAC_tag": "Request-Basic_Information",
+      "DAC_tag": "Request-Symptom",
       "SLI_tags": []
     }
   ],
@@ -93,11 +80,11 @@
           "type": "SYMPTOM_VALUE"
         },
         {
-          "entity": "low at",
+          "entity": "low",
           "type": "SYMPTOM_CHARACTERISTICS"
         },
         {
-          "entity": "urine yellow",
+          "entity": "urine",
           "type": "SYMPTOM_VALUE"
         }
       ],
@@ -114,7 +101,7 @@
           "type": "TEMPORAL"
         }
       ],
-      "DAC_tag": "Inform-Symptom",
+      "DAC_tag": "Request-Symptom",
       "SLI_tags": []
     },
     {
@@ -135,7 +122,7 @@
           "type": "TEMPORAL"
         }
       ],
-      "DAC_tag": "Inform-Symptom",
+      "DAC_tag": "Request-Symptom",
       "SLI_tags": []
     },
     {
@@ -173,19 +160,6 @@
       "SLI_tags": []
     },
     {
-      "sentence_id": "sent_0025",
-      "speaker": "Patient",
-      "sentence": "I don't feel hungry immediately at mealtimes.",
-      "NER_tags": [
-        {
-          "entity": "hungry",
-          "type": "SYMPTOM_VALUE"
-        }
-      ],
-      "DAC_tag": "Request-Basic_Information",
-      "SLI_tags": []
-    },
-    {
       "sentence_id": "sent_0026",
       "speaker": "Patient",
       "sentence": "Sometimes I feel lightheaded.",
@@ -204,28 +178,24 @@
       "sentence": "in this report there is joundice but it is 2 month old report.",
       "NER_tags": [
         {
-          "entity": "joundice",
-          "type": "SYMPTOM_VALUE"
-        },
-        {
           "entity": "2 month old",
           "type": "TEMPORAL"
         }
       ],
-      "DAC_tag": "Inform-Symptom",
+      "DAC_tag": "Inform-Basic_Information",
       "SLI_tags": []
     },
     {
-      "sentence_id": "sent_0029",
+      "sentence_id": "sent_0030",
       "speaker": "Doctor",
-      "sentence": "Then again the report should be done at this time, if there is anything, that time there was stone that's why jaundice happened.",
+      "sentence": "Then if you're saying that sometimes it is becoming pale/whitish, it could mean the stone has passed.",
       "NER_tags": [
         {
-          "entity": "stone",
-          "type": "MEDICAL_HISTORY_VALUE"
+          "entity": "pale/whitish,",
+          "type": "SYMPTOM_CHARACTERISTICS"
         },
         {
-          "entity": "jaundice",
+          "entity": "stone",
           "type": "SYMPTOM_VALUE"
         }
       ],
@@ -250,27 +220,6 @@
   ],
   "diagnosis": [
     {
-      "sentence_id": "sent_0030",
-      "speaker": "Doctor",
-      "sentence": "Then if you're saying that sometimes it is becoming pale/whitish, it could mean the stone has passed.",
-      "NER_tags": [
-        {
-          "entity": "sometimes",
-          "type": "SYMPTOM_FREQUENCY"
-        },
-        {
-          "entity": "pale/whitish,",
-          "type": "SYMPTOM_CHARACTERISTICS"
-        },
-        {
-          "entity": "stone",
-          "type": "SYMPTOM_VALUE"
-        }
-      ],
-      "DAC_tag": "Diagnose",
-      "SLI_tags": []
-    },
-    {
       "sentence_id": "sent_0032",
       "speaker": "Doctor",
       "sentence": "If any problem is found, then the stone may need to be removed.",
@@ -286,23 +235,6 @@
   ],
   "past_medical_history": [
     {
-      "sentence_id": "sent_0029",
-      "speaker": "Doctor",
-      "sentence": "Then again the report should be done at this time, if there is anything, that time there was stone that's why jaundice happened.",
-      "NER_tags": [
-        {
-          "entity": "stone",
-          "type": "MEDICAL_HISTORY_VALUE"
-        },
-        {
-          "entity": "jaundice",
-          "type": "SYMPTOM_VALUE"
-        }
-      ],
-      "DAC_tag": "Inform-Basic_Information",
-      "SLI_tags": []
-    },
-    {
       "sentence_id": "sent_0031",
       "speaker": "Doctor",
       "sentence": "You'll need to do a sonography, and also repeat the jaundice tests.",
@@ -316,27 +248,5 @@
       "SLI_tags": []
     }
   ],
-  "social_history": [
-    {
-      "sentence_id": "sent_0012",
-      "speaker": "Doctor",
-      "sentence": "When you stay out in the sun or work in the fields, your urine becomes yellow—but otherwise, it doesn't happen, right?",
-      "NER_tags": [
-        {
-          "entity": "sun fields,",
-          "type": "EXPOSURE_VALUE"
-        },
-        {
-          "entity": "urine",
-          "type": "SYMPTOM_VALUE"
-        },
-        {
-          "entity": "yellow—but",
-          "type": "SYMPTOM_CHARACTERISTICS"
-        }
-      ],
-      "DAC_tag": "Inform-Symptom",
-      "SLI_tags": []
-    }
-  ]
+  "social_history": []
 }

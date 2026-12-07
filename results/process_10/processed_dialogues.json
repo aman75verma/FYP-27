@@ -15,10 +15,6 @@
       {
         "entity": "swollen",
         "type": "SYMPTOM_CHARACTERISTICS"
-      },
-      {
-        "entity": "bloated.",
-        "type": "SYMPTOM_VALUE"
       }
     ],
     "DAC_tag": "Request-Symptom",
@@ -34,10 +30,6 @@
       {
         "entity": "swollen",
         "type": "SYMPTOM_CHARACTERISTICS"
-      },
-      {
-        "entity": "bloated?",
-        "type": "SYMPTOM_VALUE"
       }
     ],
     "DAC_tag": "Request-Symptom",
@@ -57,13 +49,9 @@
       {
         "entity": "body—hands feet—also",
         "type": "SYMPTOM_LOCATION"
-      },
-      {
-        "entity": "swollen",
-        "type": "SYMPTOM_VALUE"
       }
     ],
-    "DAC_tag": "Inform-Symptom",
+    "DAC_tag": "Request-Symptom",
     "SLI_tags": []
   },
   "sent_0005": {
@@ -79,25 +67,20 @@
   },
   "sent_0006": {
     "sentence": "near about 1 year",
-    "NER_tags": [
-      {
-        "entity": "near about 1 year",
-        "type": "TEMPORAL"
-      }
-    ],
-    "DAC_tag": "Inform-Symptom",
+    "NER_tags": [],
+    "DAC_tag": "Request-Symptom",
     "SLI_tags": []
   },
   "sent_0007": {
     "sentence": "1 year?",
     "NER_tags": [],
-    "DAC_tag": "Request-Basic_Information",
+    "DAC_tag": "Inform-Symptom",
     "SLI_tags": []
   },
   "sent_0008": {
     "sentence": "hmm",
     "NER_tags": [],
-    "DAC_tag": "Other",
+    "DAC_tag": "Request-Basic_Information",
     "SLI_tags": []
   },
   "sent_0009": {
@@ -112,7 +95,7 @@
         "type": "SYMPTOM_LOCATION"
       }
     ],
-    "DAC_tag": "Request-Etiology",
+    "DAC_tag": "Request-Basic_Information",
     "SLI_tags": []
   },
   "sent_0010": {
@@ -139,7 +122,7 @@
   "sent_0012": {
     "sentence": "yes 100 power",
     "NER_tags": [],
-    "DAC_tag": "Request-Etiology",
+    "DAC_tag": "Request-Basic_Information",
     "SLI_tags": []
   },
   "sent_0013": {
@@ -161,7 +144,7 @@
         "type": "POLARITY"
       }
     ],
-    "DAC_tag": "Request-Basic_Information",
+    "DAC_tag": "Request-Etiology",
     "SLI_tags": []
   },
   "sent_0015": {
@@ -192,12 +175,7 @@
   },
   "sent_0017": {
     "sentence": "that problem is there for way long right?",
-    "NER_tags": [
-      {
-        "entity": "for way long",
-        "type": "TEMPORAL"
-      }
-    ],
+    "NER_tags": [],
     "DAC_tag": "Request-Basic_Information",
     "SLI_tags": []
   },
@@ -209,11 +187,11 @@
         "type": "SYMPTOM_VALUE"
       },
       {
-        "entity": "for 3 to 4 moths",
+        "entity": "moths",
         "type": "TEMPORAL"
       }
     ],
-    "DAC_tag": "Inform-Symptom",
+    "DAC_tag": "Request-Basic_Information",
     "SLI_tags": []
   },
   "sent_0019": {
@@ -231,11 +209,11 @@
     "sentence": "hmm, u told no addiction is there right?",
     "NER_tags": [
       {
-        "entity": "u told no",
+        "entity": "told no",
         "type": "POLARITY"
       }
     ],
-    "DAC_tag": "Other",
+    "DAC_tag": "Request-Basic_Information",
     "SLI_tags": []
   },
   "sent_0021": {
@@ -246,7 +224,7 @@
         "type": "HABIT_VALUE"
       }
     ],
-    "DAC_tag": "Other",
+    "DAC_tag": "Request-Basic_Information",
     "SLI_tags": []
   },
   "sent_0022": {
@@ -280,7 +258,7 @@
   "sent_0025": {
     "sentence": "yes there was but I didn't bring the report",
     "NER_tags": [],
-    "DAC_tag": "Request-Existing_Examination_and_Treatment",
+    "DAC_tag": "Request-Basic_Information",
     "SLI_tags": []
   },
   "sent_0026": {
@@ -293,7 +271,7 @@
     "sentence": "okay , And I'm not able to digest food properly; my stomach stays bloated",
     "NER_tags": [
       {
-        "entity": "not able to",
+        "entity": "able to",
         "type": "SYMPTOM_VALUE"
       },
       {

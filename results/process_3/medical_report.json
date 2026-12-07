@@ -8,10 +8,6 @@
         {
           "entity": "burning sensation",
           "type": "SYMPTOM_VALUE"
-        },
-        {
-          "entity": "stomach",
-          "type": "SYMPTOM_LOCATION"
         }
       ],
       "DAC_tag": "Request-Basic_Information",
@@ -23,7 +19,7 @@
       "sentence": "From the chest area.",
       "NER_tags": [
         {
-          "entity": "chest area.",
+          "entity": "chest",
           "type": "SYMPTOM_LOCATION"
         }
       ],
@@ -41,19 +37,6 @@
         }
       ],
       "DAC_tag": "Request-Symptom",
-      "SLI_tags": []
-    },
-    {
-      "sentence_id": "sent_0023",
-      "speaker": "Patient",
-      "sentence": "not able to sleep",
-      "NER_tags": [
-        {
-          "entity": "able",
-          "type": "SYMPTOM_VALUE"
-        }
-      ],
-      "DAC_tag": "Request-Basic_Information",
       "SLI_tags": []
     }
   ],
@@ -66,10 +49,6 @@
         {
           "entity": "burning sensation",
           "type": "SYMPTOM_VALUE"
-        },
-        {
-          "entity": "stomach",
-          "type": "SYMPTOM_LOCATION"
         }
       ],
       "DAC_tag": "Request-Basic_Information",
@@ -81,7 +60,7 @@
       "sentence": "From the chest area.",
       "NER_tags": [
         {
-          "entity": "chest area.",
+          "entity": "chest",
           "type": "SYMPTOM_LOCATION"
         }
       ],
@@ -99,19 +78,6 @@
         }
       ],
       "DAC_tag": "Request-Symptom",
-      "SLI_tags": []
-    },
-    {
-      "sentence_id": "sent_0023",
-      "speaker": "Patient",
-      "sentence": "not able to sleep",
-      "NER_tags": [
-        {
-          "entity": "able",
-          "type": "SYMPTOM_VALUE"
-        }
-      ],
-      "DAC_tag": "Request-Basic_Information",
       "SLI_tags": []
     }
   ],

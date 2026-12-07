@@ -6,10 +6,6 @@
       "sentence": "So right now, the problem is that sometimes there is a burning sensation.",
       "NER_tags": [
         {
-          "entity": "sometimes",
-          "type": "SYMPTOM_FREQUENCY"
-        },
-        {
           "entity": "burning sensation.",
           "type": "SYMPTOM_VALUE"
         }
@@ -23,7 +19,7 @@
       "sentence": "yes, Yes, yes—after eating, this whole area feels heavy and tight, like it's stiff or swollen like dhi...",
       "NER_tags": [
         {
-          "entity": "Yes, yes—after",
+          "entity": "Yes,",
           "type": "POLARITY"
         },
         {
@@ -61,7 +57,7 @@
           "type": "SYMPTOM_VALUE"
         }
       ],
-      "DAC_tag": "Request-Basic_Information",
+      "DAC_tag": "Request-Symptom",
       "SLI_tags": []
     }
   ],
@@ -72,28 +68,11 @@
       "sentence": "So right now, the problem is that sometimes there is a burning sensation.",
       "NER_tags": [
         {
-          "entity": "sometimes",
-          "type": "SYMPTOM_FREQUENCY"
-        },
-        {
           "entity": "burning sensation.",
           "type": "SYMPTOM_VALUE"
         }
       ],
       "DAC_tag": "Request-Basic_Information",
-      "SLI_tags": []
-    },
-    {
-      "sentence_id": "sent_0008",
-      "speaker": "Patient",
-      "sentence": "In the whole abdomen",
-      "NER_tags": [
-        {
-          "entity": "whole",
-          "type": "SYMPTOM_LOCATION"
-        }
-      ],
-      "DAC_tag": "Request-Etiology",
       "SLI_tags": []
     },
     {
@@ -106,7 +85,7 @@
           "type": "TEMPORAL"
         }
       ],
-      "DAC_tag": "Request-Basic_Information",
+      "DAC_tag": "Request-Symptom",
       "SLI_tags": []
     },
     {
@@ -115,7 +94,7 @@
       "sentence": "yes, Yes, yes—after eating, this whole area feels heavy and tight, like it's stiff or swollen like dhi...",
       "NER_tags": [
         {
-          "entity": "Yes, yes—after",
+          "entity": "Yes,",
           "type": "POLARITY"
         },
         {
@@ -153,7 +132,20 @@
           "type": "SYMPTOM_VALUE"
         }
       ],
-      "DAC_tag": "Request-Basic_Information",
+      "DAC_tag": "Request-Symptom",
+      "SLI_tags": []
+    },
+    {
+      "sentence_id": "sent_0029",
+      "speaker": "Doctor",
+      "sentence": "that endroscopy is needed For now, I'm prescribing medicines for 3 weeks.",
+      "NER_tags": [
+        {
+          "entity": "weeks.",
+          "type": "TEMPORAL"
+        }
+      ],
+      "DAC_tag": "Inform-Symptom",
       "SLI_tags": []
     }
   ],

@@ -1,12 +1,7 @@
 {
   "sent_0001": {
     "sentence": "what is the prblem tell me",
-    "NER_tags": [
-      {
-        "entity": "prblem",
-        "type": "MEDICAL_TEST_NAME"
-      }
-    ],
+    "NER_tags": [],
     "DAC_tag": "Request-Basic_Information",
     "SLI_tags": []
   },
@@ -14,7 +9,7 @@
     "sentence": "Not able to eat properly—whatever is eaten turns into gas.",
     "NER_tags": [
       {
-        "entity": "Not able to eat gas.",
+        "entity": "Not able to eat",
         "type": "SYMPTOM_VALUE"
       }
     ],
@@ -35,15 +30,11 @@
         "type": "TEMPORAL"
       },
       {
-        "entity": "blood level",
-        "type": "SYMPTOM_VALUE"
-      },
-      {
         "entity": "blood transfusion.",
         "type": "MEDICAL_HISTORY_VALUE"
       }
     ],
-    "DAC_tag": "Inform-Existing_Examination_and_Treatment",
+    "DAC_tag": "Request-Basic_Information",
     "SLI_tags": []
   },
   "sent_0005": {
@@ -60,7 +51,7 @@
         "type": "SYMPTOM_VALUE"
       }
     ],
-    "DAC_tag": "Request-Etiology",
+    "DAC_tag": "Request-Basic_Information",
     "SLI_tags": []
   },
   "sent_0007": {
@@ -71,19 +62,11 @@
         "type": "SYMPTOM_VALUE"
       },
       {
-        "entity": "about 2 weeks ago,",
-        "type": "TEMPORAL"
-      },
-      {
-        "entity": "blood",
-        "type": "MEDICATION"
-      },
-      {
-        "entity": "2–4 days ago.",
+        "entity": "about 2 weeks ago, 2–4 days ago.",
         "type": "TEMPORAL"
       }
     ],
-    "DAC_tag": "Request-Etiology",
+    "DAC_tag": "Inform-Existing_Examination_and_Treatment",
     "SLI_tags": []
   },
   "sent_0008": {
@@ -101,7 +84,7 @@
     "sentence": "For about 2 weeks—since the time my blood level dropped",
     "NER_tags": [
       {
-        "entity": "2 weeks—since",
+        "entity": "weeks—since",
         "type": "TEMPORAL"
       },
       {
@@ -116,7 +99,15 @@
     "sentence": "Before this, did you have any known illnesses—like diabetes, blood pressure, thyroid, or anything else?",
     "NER_tags": [
       {
-        "entity": "diabetes, blood pressure, thyroid,",
+        "entity": "diabetes,",
+        "type": "MEDICAL_HISTORY_VALUE"
+      },
+      {
+        "entity": "blood pressure,",
+        "type": "SYMPTOM_VALUE"
+      },
+      {
+        "entity": "thyroid,",
         "type": "MEDICAL_HISTORY_VALUE"
       }
     ],
@@ -132,41 +123,36 @@
   "sent_0012": {
     "sentence": "is medication taken for that?",
     "NER_tags": [],
-    "DAC_tag": "Request-Etiology",
+    "DAC_tag": "Request-Existing_Examination_and_Treatment",
     "SLI_tags": []
   },
   "sent_0013": {
     "sentence": "yes sir I had consulted a doctor earlier, and I had started taking medicines.",
-    "NER_tags": [
-      {
-        "entity": "yes",
-        "type": "POLARITY"
-      }
-    ],
-    "DAC_tag": "Request-Etiology",
+    "NER_tags": [],
+    "DAC_tag": "Request-Existing_Examination_and_Treatment",
     "SLI_tags": []
   },
   "sent_0014": {
     "sentence": "for what?",
     "NER_tags": [],
-    "DAC_tag": "Request-Etiology",
+    "DAC_tag": "Request-Basic_Information",
     "SLI_tags": []
   },
   "sent_0015": {
     "sentence": "Pressure?",
     "NER_tags": [],
-    "DAC_tag": "Request-Etiology",
+    "DAC_tag": "Request-Existing_Examination_and_Treatment",
     "SLI_tags": []
   },
   "sent_0016": {
     "sentence": "for gas and I was not able to sleep.",
     "NER_tags": [
       {
-        "entity": "not able to sleep.",
+        "entity": "able to",
         "type": "SYMPTOM_VALUE"
       }
     ],
-    "DAC_tag": "Request-Basic_Information",
+    "DAC_tag": "Request-Existing_Examination_and_Treatment",
     "SLI_tags": []
   },
   "sent_0017": {
@@ -222,12 +208,7 @@
   },
   "sent_0023": {
     "sentence": "how is the apetite?",
-    "NER_tags": [
-      {
-        "entity": "apetite?",
-        "type": "SYMPTOM_VALUE"
-      }
-    ],
+    "NER_tags": [],
     "DAC_tag": "Request-Basic_Information",
     "SLI_tags": []
   },
@@ -246,7 +227,7 @@
     "sentence": "is it for the past 2 week or before that?",
     "NER_tags": [
       {
-        "entity": "past 2 week",
+        "entity": "2 week",
         "type": "TEMPORAL"
       }
     ],
@@ -256,7 +237,7 @@
   "sent_0026": {
     "sentence": "before that",
     "NER_tags": [],
-    "DAC_tag": "Request-Symptom",
+    "DAC_tag": "Request-Basic_Information",
     "SLI_tags": []
   },
   "sent_0027": {
@@ -323,15 +304,11 @@
     "sentence": "The stool is somewhat blackish in color.",
     "NER_tags": [
       {
-        "entity": "stool",
-        "type": "SYMPTOM_VALUE"
-      },
-      {
         "entity": "somewhat blackish in color.",
         "type": "SYMPTOM_CHARACTERISTICS"
       }
     ],
-    "DAC_tag": "Inform-Symptom",
+    "DAC_tag": "Request-Symptom",
     "SLI_tags": []
   },
   "sent_0034": {
@@ -347,27 +324,13 @@
   },
   "sent_0035": {
     "sentence": "after the blood transfution",
-    "NER_tags": [
-      {
-        "entity": "blood transfution",
-        "type": "MEDICAL_HISTORY_VALUE"
-      }
-    ],
+    "NER_tags": [],
     "DAC_tag": "Inform-Symptom",
     "SLI_tags": []
   },
   "sent_0036": {
     "sentence": "after the blood transfution it became blackish?",
-    "NER_tags": [
-      {
-        "entity": "blood transfution",
-        "type": "MEDICAL_HISTORY_VALUE"
-      },
-      {
-        "entity": "blackish?",
-        "type": "SYMPTOM_VALUE"
-      }
-    ],
+    "NER_tags": [],
     "DAC_tag": "Request-Basic_Information",
     "SLI_tags": []
   },
@@ -379,7 +342,7 @@
         "type": "MEDICATION"
       }
     ],
-    "DAC_tag": "Request-Existing_Examination_and_Treatment",
+    "DAC_tag": "Request-Symptom",
     "SLI_tags": []
   },
   "sent_0038": {
@@ -400,7 +363,7 @@
         "type": "SYMPTOM_CHARACTERISTICS"
       }
     ],
-    "DAC_tag": "Request-Etiology",
+    "DAC_tag": "Inform-Etiology",
     "SLI_tags": []
   },
   "sent_0040": {
@@ -411,7 +374,7 @@
         "type": "SYMPTOM_LOCATION"
       }
     ],
-    "DAC_tag": "Inform-Medical_Advice",
+    "DAC_tag": "Inform-Basic_Information",
     "SLI_tags": []
   },
   "sent_0041": {
@@ -422,36 +385,31 @@
         "type": "SYMPTOM_LOCATION"
       }
     ],
-    "DAC_tag": "Inform-Medical_Advice",
+    "DAC_tag": "Inform-Symptom",
     "SLI_tags": []
   },
   "sent_0042": {
     "sentence": "Only one time of blood was given?",
     "NER_tags": [
       {
-        "entity": "one time",
+        "entity": "time",
         "type": "TEMPORAL"
       }
     ],
-    "DAC_tag": "Other",
+    "DAC_tag": "Request-Symptom",
     "SLI_tags": []
   },
   "sent_0043": {
     "sentence": "And after the transfusion, you haven't done another blood test, right?",
-    "NER_tags": [
-      {
-        "entity": "blood",
-        "type": "MEDICAL_TEST_NAME"
-      }
-    ],
-    "DAC_tag": "Request-Medical_Advice",
+    "NER_tags": [],
+    "DAC_tag": "Request-Existing_Examination_and_Treatment",
     "SLI_tags": []
   },
   "sent_0044": {
     "sentence": "no there was blood test in the hospital and the doctor there told that everything is fine.",
     "NER_tags": [
       {
-        "entity": "no",
+        "entity": "no there",
         "type": "POLARITY"
       },
       {
@@ -459,7 +417,7 @@
         "type": "MEDICAL_TEST_NAME"
       }
     ],
-    "DAC_tag": "Request-Existing_Examination_and_Treatment",
+    "DAC_tag": "Inform-Existing_Examination_and_Treatment",
     "SLI_tags": []
   },
   "sent_0045": {
@@ -476,7 +434,7 @@
         "type": "POLARITY"
       }
     ],
-    "DAC_tag": "Request-Existing_Examination_and_Treatment",
+    "DAC_tag": "Inform-Existing_Examination_and_Treatment",
     "SLI_tags": []
   },
   "sent_0047": {

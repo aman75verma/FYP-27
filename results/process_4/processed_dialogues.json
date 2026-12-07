@@ -22,43 +22,39 @@
         "type": "SYMPTOM_LOCATION"
       },
       {
-        "entity": "pinching trouble; discomfort.",
-        "type": "SYMPTOM_VALUE"
-      }
-    ],
-    "DAC_tag": "Request-Etiology",
-    "SLI_tags": []
-  },
-  "sent_0003": {
-    "sentence": "And I can't tolerate rich food at all—if I eat rich food, even a little meat, it leads to stomach pain",
-    "NER_tags": [
-      {
-        "entity": "rich food food,",
-        "type": "HABIT_VALUE"
-      },
-      {
-        "entity": "stomach pain",
+        "entity": "pinching discomfort.",
         "type": "SYMPTOM_VALUE"
       }
     ],
     "DAC_tag": "Inform-Etiology",
     "SLI_tags": []
   },
+  "sent_0003": {
+    "sentence": "And I can't tolerate rich food at all—if I eat rich food, even a little meat, it leads to stomach pain",
+    "NER_tags": [
+      {
+        "entity": "stomach pain",
+        "type": "SYMPTOM_VALUE"
+      }
+    ],
+    "DAC_tag": "Inform-Symptom",
+    "SLI_tags": []
+  },
   "sent_0004": {
     "sentence": "Since when has this been happening?",
     "NER_tags": [],
-    "DAC_tag": "Request-Etiology",
+    "DAC_tag": "Request-Symptom",
     "SLI_tags": []
   },
   "sent_0005": {
     "sentence": "It has been happening for about two months.",
     "NER_tags": [
       {
-        "entity": "for about two months.",
+        "entity": "for two months.",
         "type": "TEMPORAL"
       }
     ],
-    "DAC_tag": "Request-Etiology",
+    "DAC_tag": "Inform-Symptom",
     "SLI_tags": []
   },
   "sent_0006": {
@@ -67,10 +63,6 @@
       {
         "entity": "mild,",
         "type": "SYMPTOM_CHARACTERISTICS"
-      },
-      {
-        "entity": "irritation",
-        "type": "SYMPTOM_VALUE"
       },
       {
         "entity": "stomach stomach",
@@ -86,13 +78,8 @@
   },
   "sent_0007": {
     "sentence": "Bowel movements and urination?",
-    "NER_tags": [
-      {
-        "entity": "movements",
-        "type": "SYMPTOM_VALUE"
-      }
-    ],
-    "DAC_tag": "Inform-Symptom",
+    "NER_tags": [],
+    "DAC_tag": "Request-Symptom",
     "SLI_tags": []
   },
   "sent_0008": {
@@ -103,10 +90,6 @@
         "type": "SYMPTOM_LOCATION"
       },
       {
-        "entity": "clear—even",
-        "type": "SYMPTOM_CHARACTERISTICS"
-      },
-      {
         "entity": "bowel movement",
         "type": "SYMPTOM_VALUE"
       },
@@ -115,7 +98,7 @@
         "type": "SYMPTOM_CHARACTERISTICS"
       },
       {
-        "entity": "dysentery(loose motion",
+        "entity": "dysentery(loose",
         "type": "SYMPTOM_VALUE"
       }
     ],
@@ -136,18 +119,14 @@
   "sent_0010": {
     "sentence": "no",
     "NER_tags": [],
-    "DAC_tag": "Request-Etiology",
+    "DAC_tag": "Request-Symptom",
     "SLI_tags": []
   },
   "sent_0011": {
     "sentence": "Any other illnesses—like diabetes, blood pressure, or anything else?",
     "NER_tags": [
       {
-        "entity": "diabetes,",
-        "type": "MEDICAL_HISTORY_VALUE"
-      },
-      {
-        "entity": "blood pressure,",
+        "entity": "diabetes, blood pressure,",
         "type": "SYMPTOM_VALUE"
       }
     ],
@@ -184,13 +163,8 @@
   },
   "sent_0015": {
     "sentence": "What gynecological problem is there?",
-    "NER_tags": [
-      {
-        "entity": "gynecological problem",
-        "type": "SYMPTOM_VALUE"
-      }
-    ],
-    "DAC_tag": "Request-Etiology",
+    "NER_tags": [],
+    "DAC_tag": "Request-Basic_Information",
     "SLI_tags": []
   },
   "sent_0016": {
@@ -208,7 +182,7 @@
   "sent_0018": {
     "sentence": "feel like my body has become very weak",
     "NER_tags": [],
-    "DAC_tag": "Inform-Symptom",
+    "DAC_tag": "Request-Basic_Information",
     "SLI_tags": []
   },
   "sent_0019": {
@@ -219,17 +193,12 @@
         "type": "TEMPORAL"
       }
     ],
-    "DAC_tag": "Inform-Etiology",
+    "DAC_tag": "Inform-Existing_Examination_and_Treatment",
     "SLI_tags": []
   },
   "sent_0020": {
     "sentence": "So I'm not giving too many medicines; I'll prescribe a small amount for about 3 weeks.",
-    "NER_tags": [
-      {
-        "entity": "3 weeks.",
-        "type": "TEMPORAL"
-      }
-    ],
+    "NER_tags": [],
     "DAC_tag": "Inform-Drug_Recommendation",
     "SLI_tags": []
   }

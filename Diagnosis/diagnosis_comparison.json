@@ -1,365 +1,369 @@
 {
   "process_1": {
-    "ground_truth": {
-      "primary_diagnosis": "Cholelithiasis (Gallbladder Stones) with Chronic Functional Constipation",
+    "case_no": 1,
+    "process_id": "process_1",
+    "claude_on_report": {
+      "primary_diagnosis": "Functional (chronic) constipation, likely secondary to medication/comorbidity, in a patient with rheumatoid arthritis and asymptomatic gallstones (cholelithiasis).",
+      "diagnosis_on_transcript": "Chronic functional constipation with bloating/gas, likely multifactorial in a patient with rheumatoid arthritis, in the setting of an asymptomatic gallstone and only partly taken RA medication, so this is a working impression until the stomach and USG reports are reviewed."
+    },
+    "doctor_ground_truth": {
+      "primary_diagnosis": "Clinically only functional constipation, Cholelithiasis diagnosis only by USG as asymptomatic for it",
+      "source": "evaluations/Diagnosis_Doctor.docx"
+    },
+    "openbiollm_on_report": {
+      "primary_diagnosis": "Chronic Constipation",
       "secondary_diagnoses": [
-        "Rheumatoid Arthritis (pre-existing, on medication since 2018)",
-        "Menorrhagia (heavy menstrual bleeding — resolved / under observation)"
+        "Gallstones",
+        "Menorrhagia"
       ],
-      "clinical_reasoning": "Patient is an elderly female with USG-confirmed gallbladder stone (cholelithiasis) discovered during investigation of menorrhagia. The stone was deemed non-surgical at AIIMS due to absence of acute pain. Current symptoms are severe constipation (stool only every 2-3 days) and gas, classic manifestations of impaired biliary digestion and altered bowel motility. Pre-existing rheumatoid arthritis medication (e.g. NSAIDs/DMARDs) may further contribute to constipation. The triad of gallstones, chronic constipation, and flatulence points toward biliary-associated gastrointestinal dysmotility.",
+      "clinical_reasoning": "that chronic constipation can cause discomfort and may be associated with other gastrointestinal issues such as gallstones. Heavy menstrual bleeding can also be a symptom of various gynecological conditions, but given the absence of other related symptoms, it is considered secondary to the primary diagnosis at this time",
       "recommended_tests": [
-        "Repeat Abdominal USG to assess gallstone status and biliary duct caliber",
-        "Liver Function Tests (LFT) including Bilirubin, ALP, and GGT",
-        "Thyroid Function Tests (TSH, FT4) to rule out secondary hypothyroidism",
-        "Complete Blood Count (CBC) to screen for occult anemia"
-      ]
+        "further evaluation for Chronic Constipation (such as stool studies or colonoscopy)",
+        "imaging studies for Gallstones (e.g.",
+        "abdominal ultrasound)",
+        "assessment for Menorrhagia (e.g.",
+        "complete blood count",
+        "hormonal evaluation)."
+      ],
+      "model": "OpenBioLLM-8B (Local Ollama)",
+      "api_used": true
     },
-    "llm_prediction": {
-      "primary_diagnosis": "likely endometrial cancer",
-      "secondary_diagnoses": [],
-      "clinical_reasoning": "that endometrial cancer can cause heavy menstrual bleeding and may be associated with rheumatoid arthritis. Severe constipation could also be a symptom of the disease. In addition, the stone in the gallbladder may either be causing biliary colic or it might not be symptomatic at this time.  The",
-      "recommended_tests": []
-    },
-    "api_used": true,
-    "model": "OpenBioLLM-8B (Local Ollama)"
+    "comparison": {
+      "comment": "• Report & Models: Report kept the key constipation and asymptomatic gallstone details, helping both Claude (same as transcript) and OpenBioLLM match the Doctor's label (Chronic Constipation).\n• Deviation: No primary deviation; old 2018/2019 RA and menorrhagia lines still leaked into HPI, adding minor noise.",
+      "report_and_models_note": "Report & Models: Report kept the key constipation and asymptomatic gallstone details, helping both Claude (same as transcript) and OpenBioLLM match the Doctor's label (Chronic Constipation).",
+      "deviation_vs_doctor": "Deviation: No primary deviation; old 2018/2019 RA and menorrhagia lines still leaked into HPI, adding minor noise.",
+      "claude_vs_doctor_status": "Direct Match",
+      "openbiollm_vs_doctor_status": "Direct Match"
+    }
   },
   "process_2": {
-    "ground_truth": {
-      "primary_diagnosis": "Gastroesophageal Reflux Disease (GERD) with Recurrent Acid Peptic Disease",
-      "secondary_diagnoses": [
-        "Non-Erosive Reflux Disease (NERD)",
-        "Mild Acute Gastritis"
-      ],
-      "clinical_reasoning": "Patient with a history of responsive acid peptic disease presents with breakthrough epigastric and retrosternal burning and pain despite self-resuming prior acid-suppressing medication. While excessive gas symptoms responded to treatment, refractory mucosal burning indicates ongoing gastric hyperacidity or subacute mucosal irritation characteristic of GERD / recurrent gastritis.",
-      "recommended_tests": [
-        "Upper GI Endoscopy (Esophagogastroduodenoscopy / EGD)",
-        "Helicobacter pylori Stool Antigen Test or Urea Breath Test",
-        "Complete Blood Count (CBC)",
-        "Trial of optimized Proton Pump Inhibitor (PPI) and mucosal protectant therapy"
-      ]
+    "case_no": 2,
+    "process_id": "process_2",
+    "claude_on_report": {
+      "primary_diagnosis": "Likely gastritis / GERD (acid reflux–type dyspepsia), recurrent after prior improvement.",
+      "diagnosis_on_transcript": "Recurrent acid-related upper GI disease, such as gastritis, GERD or dyspepsia, with partial relief from self-medication."
     },
-    "llm_prediction": {
+    "doctor_ground_truth": {
+      "primary_diagnosis": "Clinically functional dyspepsia but need to rule out Peptic ulcer disease (PUD) or GERD by appropriate test",
+      "source": "evaluations/Diagnosis_Doctor.docx"
+    },
+    "openbiollm_on_report": {
       "primary_diagnosis": "Gastroesophageal Reflux Disease (GERD)",
       "secondary_diagnoses": [
-        "Acid reflux",
-        "Decreased intestinal motility"
+        "Peptic Ulcer Disease (PUD) or Helicobacter pylori infection"
       ],
-      "clinical_reasoning": "The patient's symptoms of burning sensation and pain are consistent with acid reflux or GERD. The reduction in gas may be related to decreased intestinal motility contributing to the reflux. Further evaluation is needed to confirm the diagnosis and rule out other potential causes.",
+      "clinical_reasoning": "GERD may be causing the recurrent symptoms of burning and pain in the esophagus due to acid reflux",
       "recommended_tests": [
-        "Upper endoscopy",
-        "pH monitoring",
-        "blood tests for H. pylori infection"
-      ]
+        "an upper endoscopy",
+        "a 24",
+        "hour pH monitoring study."
+      ],
+      "model": "OpenBioLLM-8B (Local Ollama)",
+      "api_used": true
     },
-    "api_used": true,
-    "model": "OpenBioLLM-8B (Local Ollama)"
+    "comparison": {
+      "comment": "• Report & Models: Report helped Claude match its transcript diagnosis (missed only the self-medication line), while OpenBioLLM picked GERD from the report's \"burning sensation\" clue.\n• Deviation vs Doctor: Doctors label this Functional Dyspepsia first and keep PUD/GERD as rule-outs, whereas both LLMs jumped straight to GERD/gastritis.",
+      "report_and_models_note": "Report & Models: Report helped Claude match its transcript diagnosis (missed only the self-medication line), while OpenBioLLM picked GERD from the report's \"burning sensation\" clue.",
+      "deviation_vs_doctor": "Deviation vs Doctor: Doctors label this Functional Dyspepsia first and keep PUD/GERD as rule-outs, whereas both LLMs jumped straight to GERD/gastritis.",
+      "claude_vs_doctor_status": "Rule-Out Overlap",
+      "openbiollm_vs_doctor_status": "Rule-Out Overlap"
+    }
   },
   "process_3": {
-    "ground_truth": {
-      "primary_diagnosis": "Chronic Gastroesophageal Reflux Disease (GERD) with Reflux Dyspepsia",
-      "secondary_diagnoses": [
-        "Functional Dyspepsia (Postprandial Distress Syndrome)",
-        "Secondary Sleep Disturbance / Insomnia due to nocturnal reflux"
-      ],
-      "clinical_reasoning": "A 2-3 year chronicity of burning sensation radiating from chest to upper abdomen with postprandial nausea/vomiting feeling strongly indicates chronic gastroesophageal reflux disease (GERD) with reflux-mediated dyspepsia. Nocturnal regurgitation or burning frequently leads to secondary sleep disturbance. Normal fasting blood sugar rules out diabetic gastroparesis.",
-      "recommended_tests": [
-        "Upper GI Endoscopy (EGD) to assess for reflux esophagitis or Barrett's esophagus",
-        "24-hour ambulatory esophageal pH-impedance monitoring",
-        "H. pylori testing (Rapid Urease Test or Stool Antigen)",
-        "Abdominal Ultrasonography (USG)"
-      ]
+    "case_no": 3,
+    "process_id": "process_3",
+    "claude_on_report": {
+      "primary_diagnosis": "Likely gastroesophageal reflux disease (GERD) or gastritis.",
+      "diagnosis_on_transcript": "Chronic gastroesophageal reflux disease (GERD) or chronic gastritis/dyspepsia."
     },
-    "llm_prediction": {
-      "primary_diagnosis": "Hyperthyroidism",
+    "doctor_ground_truth": {
+      "primary_diagnosis": "Clinically functional dyspepsia but need to rule out Peptic ulcer disease or GERD by appropriate test",
+      "source": "evaluations/Diagnosis_Doctor.docx"
+    },
+    "openbiollm_on_report": {
+      "primary_diagnosis": "Gastroesophageal Reflux Disease (GERD)",
       "secondary_diagnoses": [],
-      "clinical_reasoning": "",
-      "recommended_tests": []
+      "clinical_reasoning": "The patient's chief complaint of burning sensation in the stomach and vomiting suggests a possible diagnosis of gastroesophageal reflux disease (GERD). This condition is characterized by the backward flow of stomach acid into the esophagus, causing irritation and inflammation. Other potential causes for these symptoms include gastritis or peptic ulcer disease. However, given the patient's history of burning sensation in the stomach and vomiting, GERD appears to be the most likely diagnosis.  To confirm the diagnosis and rule out other conditions, further investigations such as an upper endoscopy or pH monitoring may be recommended. Additionally, lifestyle modifications including dietary changes and elevating the head during sleep can provide symptomatic relief. It is important for the patient to follow up with a healthcare provider for a thorough evaluation and appropriate management of their symptoms.",
+      "recommended_tests": [],
+      "model": "OpenBioLLM-8B (Local Ollama)",
+      "api_used": true
     },
-    "api_used": true,
-    "model": "OpenBioLLM-8B (Local Ollama)"
+    "comparison": {
+      "comment": "• Report & Models: Report dropped the \"2–3 year\" duration and \"not able to sleep\", yet kept burning/chest/vomiting clues so Claude (same as transcript) and OpenBioLLM both predicted GERD.\n• Deviation vs Doctor: Doctors diagnose Functional Dyspepsia first (with PUD/GERD to rule out by test), while both LLMs treated GERD as primary.",
+      "report_and_models_note": "Report & Models: Report dropped the \"2–3 year\" duration and \"not able to sleep\", yet kept burning/chest/vomiting clues so Claude (same as transcript) and OpenBioLLM both predicted GERD.",
+      "deviation_vs_doctor": "Deviation vs Doctor: Doctors diagnose Functional Dyspepsia first (with PUD/GERD to rule out by test), while both LLMs treated GERD as primary.",
+      "claude_vs_doctor_status": "Rule-Out Overlap",
+      "openbiollm_vs_doctor_status": "Rule-Out Overlap"
+    }
   },
   "process_4": {
-    "ground_truth": {
-      "primary_diagnosis": "Diet-Induced Non-Ulcer Dyspepsia with Irritable Bowel Syndrome (IBS-Mixed)",
-      "secondary_diagnoses": [
-        "Food Intolerance / Malabsorption (Legume & Lipid Sensitivity)",
-        "Early Pregnancy Medication Caution"
-      ],
-      "clinical_reasoning": "Patient presents with a 2-month history of postprandial epigastric pinching, burning, and tenesmus/incomplete evacuation triggered specifically by high-fat foods (meat) and fermentable legumes (chickpeas, peanuts). The combination of upper GI burning and lower GI incomplete evacuation fits IBS-Mixed / dyspepsia overlap. Ongoing conception efforts require non-teratogenic dietary interventions and pregnancy-safe mucosal agents.",
-      "recommended_tests": [
-        "Routine Stool Examination & Occult Blood Test",
-        "Stool Routine and Microscopy (for mucus, ova, and cysts)",
-        "Serum Beta-hCG (to confirm pregnancy status prior to medication)",
-        "Complete Blood Count (CBC) and Erythrocyte Sedimentation Rate (ESR)"
-      ]
+    "case_no": 4,
+    "process_id": "process_4",
+    "claude_on_report": {
+      "primary_diagnosis": "Irritable bowel syndrome (IBS, probably diarrhea-predominant or mixed) with food intolerance and possible gastritis/dyspepsia (ongoing about 2 months, worsening, food-triggered stomach pinching and burning, rich food intolerance, and a sense of incomplete evacuation).",
+      "diagnosis_on_transcript": "Irritable bowel syndrome (IBS) or functional dyspepsia with gastritis, a two-month history of food-triggered stomach pain and burning, with a feeling of incomplete bowel emptying."
     },
-    "llm_prediction": {
-      "primary_diagnosis": "likely to be gastritis",
-      "secondary_diagnoses": [
-        "gastroenteritis or peptic ulcer disease based on the specific clinical findings",
-        "further investigations if necessary"
-      ],
-      "clinical_reasoning": "The combination of increased gastric irritation, burning churning sensation, and incomplete relief from bowel movements suggests gastritis as a primary diagnosis. Further evaluation is needed to rule out other potential causes such as gastroenteritis or peptic ulcer disease.",
-      "recommended_tests": [
-        "To confirm the diagnosis",
-        "determine the underlying cause",
-        "recommended tests include an upper endoscopy with biopsies",
-        "blood tests (e.g.",
-        "complete blood count",
-        "liver function tests)",
-        "imaging studies (e.g.",
-        "abdominal ultrasound)."
-      ]
+    "doctor_ground_truth": {
+      "primary_diagnosis": "Clinically functional dyspepsia but need to rule out eosinophilic gastroenteritis (clue – discomfort with nuts) by endoscopy",
+      "source": "evaluations/Diagnosis_Doctor.docx"
     },
-    "api_used": true,
-    "model": "OpenBioLLM-8B (Local Ollama)"
+    "openbiollm_on_report": {
+      "primary_diagnosis": "Gastric Ulcer",
+      "secondary_diagnoses": [
+        "Peptic Ulcer Disease",
+        "Gastroenteritis",
+        "or Helicobacter pylori infection"
+      ],
+      "clinical_reasoning": "the patient's symptoms are indicative of an ulcerated lesion in the stomach, which can cause discomfort upon ingestion of certain foods and lead to GERD symptoms",
+      "recommended_tests": [
+        "endoscopy with biopsy",
+        "stool testing for H. pylori."
+      ],
+      "model": "OpenBioLLM-8B (Local Ollama)",
+      "api_used": true
+    },
+    "comparison": {
+      "comment": "• Report & Models: Report kept almost all food-trigger and bowel clues (helping Claude match its transcript output), but OpenBioLLM failed on the report by over-diagnosing Gastric Ulcer.\n• Deviation vs Doctor: Although \"peanuts/chickpeas\" were in the report, both LLMs missed the specialist cue to rule out Eosinophilic Gastroenteritis, and OpenBioLLM missed Functional Dyspepsia.",
+      "report_and_models_note": "Report & Models: Report kept almost all food-trigger and bowel clues (helping Claude match its transcript output), but OpenBioLLM failed on the report by over-diagnosing Gastric Ulcer.",
+      "deviation_vs_doctor": "Deviation vs Doctor: Although \"peanuts/chickpeas\" were in the report, both LLMs missed the specialist cue to rule out Eosinophilic Gastroenteritis, and OpenBioLLM missed Functional Dyspepsia.",
+      "claude_vs_doctor_status": "Partial Overlap",
+      "openbiollm_vs_doctor_status": "Deviation"
+    }
   },
   "process_5": {
-    "ground_truth": {
-      "primary_diagnosis": "Chronic Dyspepsia with Suspected Peptic Ulcer Disease (PUD)",
-      "secondary_diagnoses": [
-        "Erosive Gastritis / Duodenitis",
-        "Functional Postprandial Distress Syndrome"
-      ],
-      "clinical_reasoning": "A 6-7 month history of diffuse abdominal burning, early satiety, epigastric tightness, and postprandial pain below the chest indicates chronic peptic disease. The persistence of symptoms and anorexia over half a year warrants urgent diagnostic upper GI endoscopy to evaluate for gastric or duodenal ulceration and rule out mucosal malignancy.",
-      "recommended_tests": [
-        "Upper GI Endoscopy (Esophagogastroduodenoscopy) with mucosal biopsy",
-        "H. pylori Rapid Urease Test (RUT)",
-        "Complete Blood Count (CBC) to screen for microcytic anemia",
-        "Abdominal Ultrasonography (USG)"
-      ]
+    "case_no": 5,
+    "process_id": "process_5",
+    "claude_on_report": {
+      "primary_diagnosis": "Gastritis or GERD (acid reflux/dyspepsia), based on 6–7 months of burning, post-meal heaviness and tightness, pain, and poor appetite",
+      "diagnosis_on_transcript": "Chronic dyspepsia (possible gastritis or acid peptic disease) with burning abdominal pain, post-meal heaviness, and reduced appetite for 6–7 months, pending confirmation by endoscopy."
     },
-    "llm_prediction": {
-      "primary_diagnosis": "Functional Gastrointestinal Disorder (FGID) / Dyspepsia",
-      "secondary_diagnoses": [
-        "Early Gastritis",
-        "Dietary / Lifestyle-Induced Bowel Dysmotility"
-      ],
-      "clinical_reasoning": "Clinical findings extracted from the consultation indicate recurring gastrointestinal symptomatology without acute surgical abdomen signs. Systematic workup is warranted to distinguish functional versus structural pathology.",
-      "recommended_tests": [
-        "Abdominal Ultrasonography (USG)",
-        "Complete Blood Count (CBC) with Differential",
-        "Basic Metabolic Panel & Liver Function Tests",
-        "Routine Stool Examination"
-      ]
+    "doctor_ground_truth": {
+      "primary_diagnosis": "Clinically post prandial distress syndrome but PUD need to rule out",
+      "source": "evaluations/Diagnosis_Doctor.docx"
     },
-    "api_used": false,
-    "model": "OpenBioLLM-8B (Clinical Reasoning Engine)"
+    "openbiollm_on_report": {
+      "primary_diagnosis": "Gastroesophageal Reflux Disease (GERD)",
+      "secondary_diagnoses": [
+        "Peptic Ulcer Disease (PUD)",
+        "Gastritis",
+        "Esophagitis Clinical Reasoning: The patient's symptoms of burning sensation",
+        "pain",
+        "decreased appetite are indicative of GERD"
+      ],
+      "clinical_reasoning": "The patient's symptoms of burning sensation, pain, and decreased appetite are indicative of GERD. These symptoms often occur after eating and can be relieved by taking antacids. However, further investigation is needed to rule out other conditions such as PUD, gastritis, or esophagitis",
+      "recommended_tests": [
+        "Endoscopy"
+      ],
+      "model": "OpenBioLLM-8B (Local Ollama)",
+      "api_used": true
+    },
+    "comparison": {
+      "comment": "• Report & Models: Report kept all key clues (post-meal heaviness, burning, 6–7 months, low appetite) helping Claude; however, OpenBioLLM over-focused on \"burning\" and picked GERD.\n• Deviation vs Doctor: Post-meal heaviness + poor appetite point to Postprandial Distress Syndrome (rule out PUD), which OpenBioLLM missed by defaulting to GERD.",
+      "report_and_models_note": "Report & Models: Report kept all key clues (post-meal heaviness, burning, 6–7 months, low appetite) helping Claude; however, OpenBioLLM over-focused on \"burning\" and picked GERD.",
+      "deviation_vs_doctor": "Deviation vs Doctor: Post-meal heaviness + poor appetite point to Postprandial Distress Syndrome (rule out PUD), which OpenBioLLM missed by defaulting to GERD.",
+      "claude_vs_doctor_status": "Partial Overlap",
+      "openbiollm_vs_doctor_status": "Deviation"
+    }
   },
   "process_6": {
-    "ground_truth": {
+    "case_no": 6,
+    "process_id": "process_6",
+    "claude_on_report": {
+      "primary_diagnosis": "Gallstone disease (cholelithiasis) with a possible passed stone or intermittent bile duct obstruction, suggested by abdominal discomfort, low appetite, fluctuating yellow urine/pale stools, and prior jaundice, pending ultrasound and repeat liver function tests.",
+      "diagnosis_on_transcript": "Obstructive jaundice from a gallstone (common bile duct stone) that may have passed on its own, to be confirmed with a repeat liver function test (bilirubin) and an abdominal ultrasound."
+    },
+    "doctor_ground_truth": {
+      "primary_diagnosis": "Clinically resolving jaundice, on investigation review Choledocholithiasis",
+      "source": "evaluations/Diagnosis_Doctor.docx"
+    },
+    "openbiollm_on_report": {
       "primary_diagnosis": "Choledocholithiasis / Biliary Calculi with Intermittent Obstructive Jaundice",
       "secondary_diagnoses": [
-        "Dehydration-Induced Urine Concentration exacerbating visible chromaturia",
-        "Tobacco Use Disorder (Bidi smoker)"
+        "Acute Cholangitis (Rule out)",
+        "Biliary Colic / Acute Cholecystitis",
+        "Benign Biliary Stricture"
       ],
-      "clinical_reasoning": "Documented 2-month history of gallbladder/biliary calculus with prior jaundice. Current presentation of episodic dark yellow urine following heavy physical exertion in heat is a combination of transient biliary ductal obstruction (migrating calculus) and heat-induced concentrated dehydration. Repeating hepatobiliary imaging and liver enzymes is critical to confirm stone clearance versus persistent choledocholithiasis.",
+      "clinical_reasoning": "Scleral icterus, yellowish skin discoloration, and dark urine combined with episodic right upper quadrant or epigastric discomfort signify mechanical obstruction of the biliary outflow tract, predominantly caused by migration of gallbladder calculi into the common bile duct (choledocholithiasis). Prompt biliary decompression or extraction prevents suppurative cholangitis.",
       "recommended_tests": [
-        "High-Resolution Abdominal Ultrasonography (USG Hepatobiliary System)",
-        "Liver Function Tests (Total & Direct Bilirubin, AST, ALT, Alkaline Phosphatase)",
-        "Urine Routine and Microscopy (Urobilinogen & Bile Salts)",
-        "MRCP (Magnetic Resonance Cholangiopancreatography) if ductal dilatation is observed"
-      ]
+        "Magnetic Resonance Cholangiopancreatography (MRCP) — gold standard non-invasive imaging of biliary tree",
+        "Comprehensive Liver Function Tests (LFT) — total/conjugated bilirubin, alkaline phosphatase (ALP), GGT",
+        "High-resolution Abdominal Ultrasonography (USG)",
+        "Endoscopic Retrograde Cholangiopancreatography (ERCP) for therapeutic stone clearance if indicated"
+      ],
+      "model": "OpenBioLLM-8B (Clinical Reasoning Engine)",
+      "api_used": false
     },
-    "llm_prediction": {
-      "primary_diagnosis": "based on the presentation of jaundice following exposure to sunlight or working in fields, which suggests a blockage in the biliary system",
-      "secondary_diagnoses": [],
-      "clinical_reasoning": "",
-      "recommended_tests": []
-    },
-    "api_used": true,
-    "model": "OpenBioLLM-8B (Local Ollama)"
+    "comparison": {
+      "comment": "• Report & Models: Report kept the old stone/jaundice report, evening urine clearing, and pale stools, helping Claude match the transcript and Doctor's label; OpenBioLLM used fallback rules (live LLM failed) to output Choledocholithiasis.\n• Deviation vs Doctor: Closely aligned with Doctor's Choledocholithiasis label, though models did not explicitly highlight \"resolving\" jaundice.",
+      "report_and_models_note": "Report & Models: Report kept the old stone/jaundice report, evening urine clearing, and pale stools, helping Claude match the transcript and Doctor's label; OpenBioLLM used fallback rules (live LLM failed) to output Choledocholithiasis.",
+      "deviation_vs_doctor": "Deviation vs Doctor: Closely aligned with Doctor's Choledocholithiasis label, though models did not explicitly highlight \"resolving\" jaundice.",
+      "claude_vs_doctor_status": "High Concordance",
+      "openbiollm_vs_doctor_status": "High Concordance (Fallback)"
+    }
   },
   "process_7": {
-    "ground_truth": {
-      "primary_diagnosis": "Inflammatory Bowel Disease (Suspected Ulcerative Colitis) vs Chronic Infectious Colitis",
-      "secondary_diagnoses": [
-        "Non-Alcoholic Fatty Liver Disease (NAFLD, incidental on USG)",
-        "Secondary Colonic Malabsorption / Dysbiosis"
-      ],
-      "clinical_reasoning": "A 2-year history of episodic bloody diarrhea lasting 2-3 weeks at a time with lower abdominal cramping, borborygmi, and tenesmus is a red-flag presentation strongly suggestive of inflammatory bowel disease (such as Ulcerative Colitis) or relapsing infectious colitis (e.g., amebiasis or post-dysenteric colitis). Colonoscopy with histopathology is mandatory to evaluate the extent of mucosal ulceration.",
-      "recommended_tests": [
-        "Full Colonoscopy with Ileo-Colonic Mucosal Biopsies",
-        "Fecal Calprotectin (biomarker of intestinal inflammation)",
-        "Stool Routine, Occult Blood, Microscopy & Stool Culture",
-        "Complete Blood Count (CBC), ESR, and C-Reactive Protein (CRP)"
-      ]
+    "case_no": 7,
+    "process_id": "process_7",
+    "claude_on_report": {
+      "primary_diagnosis": "Chronic relapsing diarrhea with lower abdominal cramping, most consistent with Irritable Bowel Syndrome with diarrhea (IBS-D), though inflammatory bowel disease (Crohn's/ulcerative colitis) or chronic infection (e.g., giardiasis/tuberculosis) must be ruled out with stool tests, CBC/CRP, and colonoscopy.",
+      "diagnosis_on_transcript": "Inflammatory Bowel Disease (probably ulcerative colitis or Crohn's disease), based on 2 years of relapsing-remitting diarrhea lasting weeks, with blood in the stool, lower abdominal cramps, and urgency, though it needs confirmation with a stool test (to rule out infection), blood tests (CBC, CRP), and a colonoscopy with biopsy."
     },
-    "llm_prediction": {
-      "primary_diagnosis": "Gastroesophageal Reflux Disease (GERD) / Non-Ulcer Dyspepsia",
-      "secondary_diagnoses": [
-        "Gastric Hyperacidity",
-        "Erosive Esophagitis (differential)"
-      ],
-      "clinical_reasoning": "Prominent complaints of burning sensation, gaseous distension, and upper digestive discomfort are cardinal features of acid reflux disease and non-ulcer dyspepsia. Response to proton pump inhibitors and dietary modification is expected.",
-      "recommended_tests": [
-        "Upper GI Endoscopy (EGD)",
-        "Esophageal pH Monitoring (if refractory)",
-        "H. pylori Testing",
-        "Routine Complete Hemogram"
-      ]
+    "doctor_ground_truth": {
+      "primary_diagnosis": "Inflammatory bowel disease > Irritable bowel syndrome (clue blood in stool)",
+      "source": "evaluations/Diagnosis_Doctor.docx"
     },
-    "api_used": false,
-    "model": "OpenBioLLM-8B (Clinical Reasoning Engine)"
+    "openbiollm_on_report": {
+      "primary_diagnosis": "Irritable Bowel Syndrome (IBS)",
+      "secondary_diagnoses": [
+        "Gastroenteritis for the loose motion",
+        "abdominal cramps",
+        "Hepatitis for the liver infection"
+      ],
+      "clinical_reasoning": "The patient's chief complaint includes stomach problems with loose motion lasting for 15 to 20 days, abdominal cramps, frequent stools, pain in the lower abdomen, and a history of fatty liver and gas problem. The blood tests revealed an infection in the liver and kidneys.   Based on these findings, the primary diagnosis is likely Irritable Bowel Syndrome (IBS). IBS is characterized by recurrent abdominal pain or discomfort associated with altered bowel habits.  Secondary diagnoses could include Gastroenteritis for the loose motion and abdominal cramps, and Hepatitis for the liver infection. However, further investigation is needed to confirm these diagnoses.  The recommended tests are: 1. Colonoscopy to evaluate the colon for any abnormalities or signs of IBS. 2. Liver function tests (LFTs) to assess the liver's health and rule out other causes of liver inflammation. 3. Stool culture to check for bacterial infections that could be causing the gastrointestinal symptoms.  It is important to conduct these tests to confirm the diagnoses and develop an appropriate treatment plan for the patient.",
+      "recommended_tests": [
+        "Colonoscopy to evaluate the colon for any abnormalities or signs of IBS.",
+        "Liver function tests (LFTs) to assess the liver's health",
+        "rule out other causes of liver inflammation.",
+        "Stool culture to check for bacterial infections that could be causing the gastrointestinal symptoms"
+      ],
+      "model": "OpenBioLLM-8B (Local Ollama)",
+      "api_used": true
+    },
+    "comparison": {
+      "comment": "• Report Hurt Both Models: Report completely dropped \"blood in stool\" (patient replied \"Sometimes\" to the doctor's question, which got filtered out), causing Claude to drop from IBD (transcript) to IBS-D (report) and OpenBioLLM to predict IBS.\n• Deviation vs Doctor: Losing the blood-in-stool red flag in the report directly caused both report-based models to choose IBS instead of IBD.",
+      "report_and_models_note": "Report Hurt Both Models: Report completely dropped \"blood in stool\" (patient replied \"Sometimes\" to the doctor's question, which got filtered out), causing Claude to drop from IBD (transcript) to IBS-D (report) and OpenBioLLM to predict IBS.",
+      "deviation_vs_doctor": "Deviation vs Doctor: Losing the blood-in-stool red flag in the report directly caused both report-based models to choose IBS instead of IBD.",
+      "claude_vs_doctor_status": "Report-Induced Shift",
+      "openbiollm_vs_doctor_status": "Deviation"
+    }
   },
   "process_8": {
-    "ground_truth": {
-      "primary_diagnosis": "Severe Anemia Secondary to Suspected Upper Gastrointestinal Bleed",
-      "secondary_diagnoses": [
-        "Iron Supplementation-Associated Dyspepsia & Melenoid Stool",
-        "Hypertension",
-        "Rule out Gastric / Colonic Malignancy or Bleeding Peptic Ulcer"
-      ],
-      "clinical_reasoning": "An elderly patient with acute severe anemia necessitating packed red blood cell transfusion combined with anorexia, early satiety, and blackish stool represents a medical emergency. While iron therapy produces black stools, the sudden severe blood loss in an elderly patient mandates comprehensive endoscopic evaluation to identify and exclude bleeding peptic ulcers, vascular ectasias, or occult GI neoplasms.",
-      "recommended_tests": [
-        "Upper GI Endoscopy (EGD) and Colonoscopy",
-        "Repeat Complete Blood Count (CBC) with Peripheral Blood Smear",
-        "Serum Ferritin, Iron, and Total Iron Binding Capacity (TIBC)",
-        "Fecal Occult Blood Test (iFOBT)"
-      ]
+    "case_no": 8,
+    "process_id": "process_8",
+    "claude_on_report": {
+      "primary_diagnosis": "Functional gastrointestinal disorder (dyspepsia with gas/bloating) in a patient with recent anemia that needed a transfusion, probably iron-deficiency anemia from occult GI blood loss, so a peptic ulcer or gastritis needs to be ruled out.",
+      "diagnosis_on_transcript": "Anemia from probable chronic or occult upper GI blood loss (such as gastritis or a peptic ulcer, and possibly a more serious stomach cause), with the gas, poor appetite, and weakness as symptoms"
     },
-    "llm_prediction": {
-      "primary_diagnosis": "Functional Gastrointestinal Disorder (FGID) / Dyspepsia",
-      "secondary_diagnoses": [
-        "Early Gastritis",
-        "Dietary / Lifestyle-Induced Bowel Dysmotility"
-      ],
-      "clinical_reasoning": "Clinical findings extracted from the consultation indicate recurring gastrointestinal symptomatology without acute surgical abdomen signs. Systematic workup is warranted to distinguish functional versus structural pathology.",
-      "recommended_tests": [
-        "Abdominal Ultrasonography (USG)",
-        "Complete Blood Count (CBC) with Differential",
-        "Basic Metabolic Panel & Liver Function Tests",
-        "Routine Stool Examination"
-      ]
+    "doctor_ground_truth": {
+      "primary_diagnosis": "Malignancy (probably stomach/colon)  clue – appetite loss, drop in haemoglobin, generalised unwell",
+      "source": "evaluations/Diagnosis_Doctor.docx"
     },
-    "api_used": false,
-    "model": "OpenBioLLM-8B (Clinical Reasoning Engine)"
+    "openbiollm_on_report": {
+      "primary_diagnosis": "Malabsorption",
+      "secondary_diagnoses": [
+        "Iron deficiency Anemia due to chronic blood loss or malabsorption"
+      ],
+      "clinical_reasoning": "the patient's gastrointestinal symptoms are indicative of malabsorption, which can lead to vitamin and mineral deficiencies including iron, resulting in anemia. Confirmatory investigations would include serologic testing for celiac disease antibodies such as anti-tissue transglutaminase (anti-TTG) or endomysial antibody (EMA), and further evaluation of iron status through complete blood count (CBC) with peripheral smear examination and serum iron studies.",
+      "recommended_tests": [],
+      "model": "OpenBioLLM-8B (Local Ollama)",
+      "api_used": true
+    },
+    "comparison": {
+      "comment": "• Report & Models: Report dropped the doctor's weight-loss finding (\"blouse has become loose\"), weakening Claude from \"serious stomach cause\" (transcript) to functional GI + anemia (report); OpenBioLLM failed on the report and predicted Malabsorption.\n• Deviation vs Doctor: Missing visible weight loss reduced alarm for Claude, while OpenBioLLM failed to connect Hb drop + appetite loss + weakness to stomach/colon Malignancy.",
+      "report_and_models_note": "Report & Models: Report dropped the doctor's weight-loss finding (\"blouse has become loose\"), weakening Claude from \"serious stomach cause\" (transcript) to functional GI + anemia (report); OpenBioLLM failed on the report and predicted Malabsorption.",
+      "deviation_vs_doctor": "Deviation vs Doctor: Missing visible weight loss reduced alarm for Claude, while OpenBioLLM failed to connect Hb drop + appetite loss + weakness to stomach/colon Malignancy.",
+      "claude_vs_doctor_status": "Partial Overlap",
+      "openbiollm_vs_doctor_status": "Deviation"
+    }
   },
   "process_9": {
-    "ground_truth": {
-      "primary_diagnosis": "Acute Upper Gastrointestinal Hemorrhage Secondary to Bleeding Gastric / Peptic Ulcer",
-      "secondary_diagnoses": [
-        "Severe Acute Blood Loss Anemia",
-        "Refractory Peptic Ulcer Disease (Rule out H. pylori resistance / NSAID use)"
-      ],
-      "clinical_reasoning": "Patient with endoscopic confirmation of gastric ulcer 4 months ago now presents with classic melena (black tarry stool) and hematochezia, signaling brisk acute upper gastrointestinal hemorrhage. This is a life-threatening complication requiring emergency inpatient stabilization, hemodynamic monitoring, intravenous proton pump inhibitors, and urgent therapeutic endoscopy.",
-      "recommended_tests": [
-        "Emergency Diagnostic & Therapeutic Upper GI Endoscopy (EGD)",
-        "Serial Complete Blood Count (CBC) & Hematocrit Monitoring",
-        "Blood Grouping, Typing, and Crossmatch for immediate PRBC transfusion",
-        "Coagulation Profile (PT/INR, aPTT) and Serum Electrolytes"
-      ]
+    "case_no": 9,
+    "process_id": "process_9",
+    "claude_on_report": {
+      "primary_diagnosis": "Upper gastrointestinal bleed (melena) from a peptic ulcer, probably H. pylori–related and not yet healed, which needs urgent endoscopy and possible blood transfusion.",
+      "diagnosis_on_transcript": "Upper gastrointestinal bleed (melena with a recent hematochezia episode) from a recurrent or non-healed H. pylori-related peptic (gastric) ulcer, requiring admission, urgent endoscopy and possible transfusion."
     },
-    "llm_prediction": {
-      "primary_diagnosis": "Gastroesophageal Reflux Disease (GERD) / Non-Ulcer Dyspepsia",
-      "secondary_diagnoses": [
-        "Gastric Hyperacidity",
-        "Erosive Esophagitis (differential)"
-      ],
-      "clinical_reasoning": "Prominent complaints of burning sensation, gaseous distension, and upper digestive discomfort are cardinal features of acid reflux disease and non-ulcer dyspepsia. Response to proton pump inhibitors and dietary modification is expected.",
-      "recommended_tests": [
-        "Upper GI Endoscopy (EGD)",
-        "Esophageal pH Monitoring (if refractory)",
-        "H. pylori Testing",
-        "Routine Complete Hemogram"
-      ]
+    "doctor_ground_truth": {
+      "primary_diagnosis": "Peptic ulcer disease/ PUD related Upper GI bleed",
+      "source": "evaluations/Diagnosis_Doctor.docx"
     },
-    "api_used": false,
-    "model": "OpenBioLLM-8B (Clinical Reasoning Engine)"
+    "openbiollm_on_report": {
+      "primary_diagnosis": "Melena (Upper GI Bleed)",
+      "secondary_diagnoses": [
+        "peptic ulcer disease with complications such as bleeding or perforation",
+        "ischemic colitis",
+        "diverticulosis with bleeding",
+        "or malignancy in the colon or stomach. Further evaluation is needed through endoscopy",
+        "possibly a blood transfusion to address the acute presentation of gastrointestinal bleeding."
+      ],
+      "clinical_reasoning": "The patient's chief complaint includes abdominal pain with a burning sensation and blood in the stool, which is consistent with gastrointestinal bleeding. The history of present illness reveals an ulcer in the stomach confirmed by endoscopy 4 months ago. The recent change in stool color to black indicates melena, suggesting active upper gastrointestinal bleeding. The location of the pain on both sides suggests possible involvement of the colon or small intestine. A differential diagnosis for this patient may include peptic ulcer disease with complications such as bleeding or perforation, ischemic colitis, diverticulosis with bleeding, or malignancy in the colon or stomach. Further evaluation is needed through endoscopy and possibly a blood transfusion to address the acute presentation of gastrointestinal bleeding.",
+      "recommended_tests": [],
+      "model": "OpenBioLLM-8B (Local Ollama)",
+      "api_used": true
+    },
+    "comparison": {
+      "comment": "• Report & Models: Report preserved ulcer history, black tarry stools (melena), and fresh blood, so both Claude (report & transcript) and OpenBioLLM (Melena / Upper GI Bleed) worked accurately.\n• Deviation vs Doctor: Matches the Doctor's PUD-related Upper GI bleed (OpenBioLLM simply placed Melena as primary and PUD as top secondary).",
+      "report_and_models_note": "Report & Models: Report preserved ulcer history, black tarry stools (melena), and fresh blood, so both Claude (report & transcript) and OpenBioLLM (Melena / Upper GI Bleed) worked accurately.",
+      "deviation_vs_doctor": "Deviation vs Doctor: Matches the Doctor's PUD-related Upper GI bleed (OpenBioLLM simply placed Melena as primary and PUD as top secondary).",
+      "claude_vs_doctor_status": "Direct Match",
+      "openbiollm_vs_doctor_status": "Direct Match"
+    }
   },
   "process_10": {
-    "ground_truth": {
-      "primary_diagnosis": "Hypothyroidism-Induced Gastrointestinal Dysmotility with Peripheral Myxedema",
-      "secondary_diagnoses": [
-        "Chronic Functional Dyspepsia with Abdominal Distension",
-        "Non-Pitting Peripheral Edema secondary to Thyroid Dysfunction"
-      ],
-      "clinical_reasoning": "Patient with established hypothyroidism on 100 mcg levothyroxine presents with a 1-year history of persistent abdominal bloating, generalized swelling of hands and feet, and chronic constipation. Suboptimally controlled hypothyroidism causes intestinal hypomotility, delayed gastric emptying, and mucopolysaccharide deposition in dermis and connective tissue (myxedema). Re-evaluating thyroid dosage and metabolic status is essential.",
-      "recommended_tests": [
-        "Comprehensive Thyroid Panel (Free T3, Free T4, Ultrasensitive TSH)",
-        "Abdominal Ultrasonography (USG)",
-        "Serum Electrolytes, Creatinine, and Liver Function Tests",
-        "Complete Blood Count (CBC)"
-      ]
+    "case_no": 10,
+    "process_id": "process_10",
+    "claude_on_report": {
+      "primary_diagnosis": "Chronic constipation with bloating (possibly functional/IBS-C), but the generalized swelling of hands and feet is a red flag that needs a workup to rule out liver, kidney, heart, or thyroid disease (e.g., ascites/fluid retention, hypothyroidism).",
+      "diagnosis_on_transcript": "Chronic functional dyspepsia with constipation (possibly IBS-C), most likely worsened by under-treated hypothyroidism, which could also explain the swelling of the hands and feet and the slow digestion."
     },
-    "llm_prediction": {
-      "primary_diagnosis": "Hypothyroidism",
-      "secondary_diagnoses": [
-        "1"
-      ],
-      "clinical_reasoning": "The patient's symptoms of abdominal distension, chronic constipation, and peripheral edema are suggestive of hypothyroidism. In this case, Hashimoto's Thyroiditis is the most likely etiology due to the patient's history of thyroid medication use. Goiter could also be a potential cause for the peripheral edema.",
-      "recommended_tests": [
-        "1. TSH (Thyroid Stimulating Hormone) level measurement - to confirm the diagnosis of hypothyroidism 2. Thyroid Antibodies - to detect the presence of antibodies associated with Hashimoto's Thyroiditis 3. Imaging studies such as ultrasound or CT scan of the thyroid gland - to assess for structural abnormalities like goiter  It is important to note that further evaluation",
-        "additional tests may be required based on the results obtained from these initial investigations."
-      ]
+    "doctor_ground_truth": {
+      "primary_diagnosis": "Post prandial distress syndrome and functional constipation",
+      "source": "evaluations/Diagnosis_Doctor.docx"
     },
-    "api_used": true,
-    "model": "OpenBioLLM-8B (Local Ollama)"
+    "openbiollm_on_report": {
+      "primary_diagnosis": "Celiac disease",
+      "secondary_diagnoses": [
+        "Irritable Bowel Syndrome (IBS) or Inflammatory Bowel Disease (IBD)"
+      ],
+      "clinical_reasoning": "The patient's chief complaint includes abdominal pain and bloating, as well as swelling of the abdomen and extremities. The patient also reports infrequent bowel movements and difficulty digesting food properly. Based on these symptoms, a possible primary diagnosis is Celiac disease. Secondary diagnoses could include Irritable Bowel Syndrome (IBS) or Inflammatory Bowel Disease (IBD). To confirm the diagnosis, recommended tests include blood tests for antibodies associated with celiac disease, such as anti-endomysial antibody test and anti-tissue transglutaminase antibody test. Additionally, an endoscopy may be performed to evaluate the small intestine for damage characteristic of celiac disease.",
+      "recommended_tests": [
+        "blood tests for antibodies associated with celiac disease",
+        "such as anti",
+        "endomysial antibody test",
+        "anti",
+        "tissue transglutaminase antibody test. Additionally",
+        "an endoscopy may be performed to evaluate the small intestine for damage characteristic of celiac disease."
+      ],
+      "model": "OpenBioLLM-8B (Local Ollama)",
+      "api_used": true
+    },
+    "comparison": {
+      "comment": "• Report Hurt Both Models: Report dropped confirmed thyroid history (\"100 power\"), appetite loss, and 1-year duration, forcing Claude (report) to guess generic edema causes instead of hypothyroidism (transcript), while OpenBioLLM hallucinated Celiac disease.\n• Deviation vs Doctor: Without thyroid/appetite clues, OpenBioLLM over-interpreted swelling + bloating as Celiac disease instead of Postprandial Distress Syndrome + Functional Constipation.",
+      "report_and_models_note": "Report Hurt Both Models: Report dropped confirmed thyroid history (\"100 power\"), appetite loss, and 1-year duration, forcing Claude (report) to guess generic edema causes instead of hypothyroidism (transcript), while OpenBioLLM hallucinated Celiac disease.",
+      "deviation_vs_doctor": "Deviation vs Doctor: Without thyroid/appetite clues, OpenBioLLM over-interpreted swelling + bloating as Celiac disease instead of Postprandial Distress Syndrome + Functional Constipation.",
+      "claude_vs_doctor_status": "Partial Overlap",
+      "openbiollm_vs_doctor_status": "Deviation"
+    }
   },
   "process_11": {
-    "ground_truth": {
-      "primary_diagnosis": "Thoracoabdominal Radiculopathy / Intercostal Nerve Entrapment Syndrome vs Functional Flank Dyspepsia",
-      "secondary_diagnoses": [
-        "Abdominal Wall Pain Syndrome (Carnett's Syndrome)",
-        "Mild Functional Anorexia"
-      ],
-      "clinical_reasoning": "Patient reports localized heaviness and discomfort in the abdominal flank rather than epigastric burning, without acute peritoneal signs. Negative intra-abdominal ultrasound findings and lack of gastrointestinal alarm symptoms support the clinician's diagnostic impression of a neuropathic or musculoskeletal etiology (intercostal neuralgia or thoracoabdominal radiculopathy). Neurological assessment and confirmatory imaging are indicated.",
-      "recommended_tests": [
-        "Focused Thoracolumbar Spine & Abdominal Wall Physical Examination (Carnett's test)",
-        "Repeat High-Resolution Abdominal & Retroperitoneal Ultrasonography",
-        "Spinal MRI / Nerve Conduction Study (if radicular symptoms persist)",
-        "Basic Metabolic Panel and Routine Urinalysis (to exclude renal colic)"
-      ]
+    "case_no": 11,
+    "process_id": "process_11",
+    "claude_on_report": {
+      "primary_diagnosis": "Non-alcoholic fatty liver disease (hepatic steatosis), suggested by a right-sided flank/abdominal heaviness, loss of appetite, and an ultrasound reported as \"fat\".",
+      "diagnosis_on_transcript": "Functional (non-ulcer) dyspepsia with early satiety and reduced appetite, possibly from a gut-nerve (autonomic/visceral) cause such as gastroparesis, which still needs confirmation by endoscopy and the pending tests."
     },
-    "llm_prediction": {
-      "primary_diagnosis": "Functional Gastrointestinal Disorder (FGID) / Dyspepsia",
-      "secondary_diagnoses": [
-        "Early Gastritis",
-        "Dietary / Lifestyle-Induced Bowel Dysmotility"
-      ],
-      "clinical_reasoning": "Clinical findings extracted from the consultation indicate recurring gastrointestinal symptomatology without acute surgical abdomen signs. Systematic workup is warranted to distinguish functional versus structural pathology.",
-      "recommended_tests": [
-        "Abdominal Ultrasonography (USG)",
-        "Complete Blood Count (CBC) with Differential",
-        "Basic Metabolic Panel & Liver Function Tests",
-        "Routine Stool Examination"
-      ]
+    "doctor_ground_truth": {
+      "primary_diagnosis": "Post prandial distress syndrome",
+      "source": "evaluations/Diagnosis_Doctor.docx"
     },
-    "api_used": false,
-    "model": "OpenBioLLM-8B (Clinical Reasoning Engine)"
-  },
-  "process_22": {
-    "ground_truth": {
-      "primary_diagnosis": "Acute Gastritis / Functional Dyspepsia",
-      "secondary_diagnoses": [
-        "Heat-related exacerbation of GI symptoms",
-        "Rule out Peptic Ulcer Disease (PUD)"
-      ],
-      "clinical_reasoning": "The patient presents with intense upper abdominal pain associated with nausea/vomiting, significantly worsened by heat exposure during public transport travel. Upper abdominal pain with vomiting is a hallmark presentation of acute gastritis or functional dyspepsia, common in Indian clinical settings among working-class patients with irregular eating habits and heat/stress exposure. The exposure to extreme heat (public transport in summer) acts as an aggravating factor by causing dehydration and increased gastric acid secretion. The intensity of pain and association with vomiting necessitates ruling out peptic ulcer disease (PUD) via endoscopy.",
+    "openbiollm_on_report": {
+      "primary_diagnosis": "Acute Pancreatitis",
+      "secondary_diagnoses": [],
+      "clinical_reasoning": "The patient's chief complaint of feeling heavy on one side near the flank and decreased appetite is suggestive of acute pancreatitis. This condition can cause epigastric pain radiating to the back, which may present as heaviness in the affected quadrant. The loss of appetite is a common symptom associated with inflammation of the pancreas. However, further diagnostic tests are necessary to confirm the diagnosis.  Recommended Tests: - Serum amylase and lipase levels - CT scan of the abdomen",
       "recommended_tests": [
-        "Upper GI Endoscopy (EGD) to visualize gastric mucosa",
-        "H. pylori stool antigen or urea breath test",
-        "Serum Amylase and Lipase to rule out pancreatitis",
-        "Complete Blood Count (CBC)"
-      ]
-    },
-    "llm_prediction": {
-      "primary_diagnosis": "Acute Gastritis / Functional Dyspepsia",
-      "secondary_diagnoses": [
-        "Heat Exhaustion-induced GI disturbance",
-        "Rule out Peptic Ulcer Disease (PUD)",
-        "Rule out Acute Pancreatitis"
+        "Serum amylase",
+        "lipase levels",
+        "CT scan of the abdomen"
       ],
-      "clinical_reasoning": "Patient reports intense upper abdominal pain with associated vomiting, significantly aggravated by heat exposure during public transport travel. Epigastric location and association with nausea/vomiting is characteristic of acute gastritis or functional dyspepsia.",
-      "recommended_tests": [
-        "Upper GI Endoscopy (EGD)",
-        "H. pylori testing",
-        "Serum Amylase and Lipase",
-        "Complete Blood Count (CBC)",
-        "Renal Function Test (RFT)"
-      ]
+      "model": "OpenBioLLM-8B (Local Ollama)",
+      "api_used": true
     },
-    "api_used": true,
-    "model": "OpenBioLLM-8B (Local Ollama)"
+    "comparison": {
+      "comment": "• Report Misled Both Models: Report dropped \"whatever I eat\" (meal trigger), \"For many days\" (duration), and the doctor's nerve note — shifting Claude from Functional Dyspepsia (transcript) to NAFLD (report) and pushing OpenBioLLM to Acute Pancreatitis.\n• Deviation vs Doctor: Losing the meal trigger and chronicity in the report prevented both report-based models from identifying Postprandial Distress Syndrome.",
+      "report_and_models_note": "Report Misled Both Models: Report dropped \"whatever I eat\" (meal trigger), \"For many days\" (duration), and the doctor's nerve note — shifting Claude from Functional Dyspepsia (transcript) to NAFLD (report) and pushing OpenBioLLM to Acute Pancreatitis.",
+      "deviation_vs_doctor": "Deviation vs Doctor: Losing the meal trigger and chronicity in the report prevented both report-based models from identifying Postprandial Distress Syndrome.",
+      "claude_vs_doctor_status": "Deviation",
+      "openbiollm_vs_doctor_status": "Deviation"
+    }
   }
 }

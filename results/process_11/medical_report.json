@@ -23,10 +23,6 @@
       "sentence": "yes But I feel very little hunger—I hardly feel hungry at all.",
       "NER_tags": [
         {
-          "entity": "yes",
-          "type": "POLARITY"
-        },
-        {
           "entity": "hunger—I hungry",
           "type": "SYMPTOM_VALUE"
         }
@@ -59,10 +55,6 @@
       "sentence": "yes But I feel very little hunger—I hardly feel hungry at all.",
       "NER_tags": [
         {
-          "entity": "yes",
-          "type": "POLARITY"
-        },
-        {
           "entity": "hunger—I hungry",
           "type": "SYMPTOM_VALUE"
         }
@@ -72,29 +64,7 @@
     }
   ],
   "suggestions": [],
-  "diagnosis": [
-    {
-      "sentence_id": "sent_0023",
-      "speaker": "Doctor",
-      "sentence": "okay, I don't think it is a stomach problem specific, I think it is a problem related to nerve , later you need to get checked up by a nerve doctor , 1st the report should be done here then",
-      "NER_tags": [
-        {
-          "entity": "don't think",
-          "type": "POLARITY"
-        },
-        {
-          "entity": "stomach problem",
-          "type": "SYMPTOM_VALUE"
-        },
-        {
-          "entity": "nerve",
-          "type": "SYMPTOM_LOCATION"
-        }
-      ],
-      "DAC_tag": "Inform-Medical_Advice",
-      "SLI_tags": []
-    }
-  ],
+  "diagnosis": [],
   "past_medical_history": [
     {
       "sentence_id": "sent_0011",
@@ -106,7 +76,7 @@
           "type": "MEDICAL_TEST_NAME"
         }
       ],
-      "DAC_tag": "Request-Existing_Examination_and_Treatment",
+      "DAC_tag": "Request-Basic_Information",
       "SLI_tags": []
     }
   ],

@@ -20,8 +20,12 @@
     "sentence": "But recently, for the past few days, I'm noticing a slight burning sensation and some pain again.",
     "NER_tags": [
       {
-        "entity": "recently, for few days,",
+        "entity": "recently,",
         "type": "TEMPORAL"
+      },
+      {
+        "entity": "slight",
+        "type": "SYMPTOM_CHARACTERISTICS"
       },
       {
         "entity": "burning sensation pain",
@@ -46,7 +50,7 @@
   "sent_0006": {
     "sentence": "hmm",
     "NER_tags": [],
-    "DAC_tag": "Other",
+    "DAC_tag": "Inform-Symptom",
     "SLI_tags": []
   },
   "sent_0007": {

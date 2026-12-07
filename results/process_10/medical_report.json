@@ -12,10 +12,6 @@
         {
           "entity": "swollen",
           "type": "SYMPTOM_CHARACTERISTICS"
-        },
-        {
-          "entity": "bloated.",
-          "type": "SYMPTOM_VALUE"
         }
       ],
       "DAC_tag": "Request-Symptom",
@@ -37,13 +33,9 @@
         {
           "entity": "body—hands feet—also",
           "type": "SYMPTOM_LOCATION"
-        },
-        {
-          "entity": "swollen",
-          "type": "SYMPTOM_VALUE"
         }
       ],
-      "DAC_tag": "Inform-Symptom",
+      "DAC_tag": "Request-Symptom",
       "SLI_tags": []
     },
     {
@@ -73,11 +65,11 @@
           "type": "SYMPTOM_VALUE"
         },
         {
-          "entity": "for 3 to 4 moths",
+          "entity": "moths",
           "type": "TEMPORAL"
         }
       ],
-      "DAC_tag": "Inform-Symptom",
+      "DAC_tag": "Request-Basic_Information",
       "SLI_tags": []
     },
     {
@@ -86,7 +78,7 @@
       "sentence": "okay , And I'm not able to digest food properly; my stomach stays bloated",
       "NER_tags": [
         {
-          "entity": "not able to",
+          "entity": "able to",
           "type": "SYMPTOM_VALUE"
         },
         {
@@ -115,10 +107,6 @@
         {
           "entity": "swollen",
           "type": "SYMPTOM_CHARACTERISTICS"
-        },
-        {
-          "entity": "bloated.",
-          "type": "SYMPTOM_VALUE"
         }
       ],
       "DAC_tag": "Request-Symptom",
@@ -140,26 +128,9 @@
         {
           "entity": "body—hands feet—also",
           "type": "SYMPTOM_LOCATION"
-        },
-        {
-          "entity": "swollen",
-          "type": "SYMPTOM_VALUE"
         }
       ],
-      "DAC_tag": "Inform-Symptom",
-      "SLI_tags": []
-    },
-    {
-      "sentence_id": "sent_0006",
-      "speaker": "Patient",
-      "sentence": "near about 1 year",
-      "NER_tags": [
-        {
-          "entity": "near about 1 year",
-          "type": "TEMPORAL"
-        }
-      ],
-      "DAC_tag": "Inform-Symptom",
+      "DAC_tag": "Request-Symptom",
       "SLI_tags": []
     },
     {
@@ -189,11 +160,11 @@
           "type": "SYMPTOM_VALUE"
         },
         {
-          "entity": "for 3 to 4 moths",
+          "entity": "moths",
           "type": "TEMPORAL"
         }
       ],
-      "DAC_tag": "Inform-Symptom",
+      "DAC_tag": "Request-Basic_Information",
       "SLI_tags": []
     },
     {
@@ -202,7 +173,7 @@
       "sentence": "okay , And I'm not able to digest food properly; my stomach stays bloated",
       "NER_tags": [
         {
-          "entity": "not able to",
+          "entity": "able to",
           "type": "SYMPTOM_VALUE"
         },
         {

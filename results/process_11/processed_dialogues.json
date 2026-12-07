@@ -36,7 +36,7 @@
     "sentence": "Since when has this been happening?",
     "NER_tags": [
       {
-        "entity": "Since when",
+        "entity": "when",
         "type": "TEMPORAL"
       }
     ],
@@ -80,7 +80,7 @@
   "sent_0010": {
     "sentence": "what report?",
     "NER_tags": [],
-    "DAC_tag": "Request-Existing_Examination_and_Treatment",
+    "DAC_tag": "Request-Basic_Information",
     "SLI_tags": []
   },
   "sent_0011": {
@@ -91,7 +91,7 @@
         "type": "MEDICAL_TEST_NAME"
       }
     ],
-    "DAC_tag": "Request-Existing_Examination_and_Treatment",
+    "DAC_tag": "Request-Basic_Information",
     "SLI_tags": []
   },
   "sent_0012": {
@@ -113,25 +113,25 @@
         "type": "MEDICAL_TEST_NAME"
       }
     ],
-    "DAC_tag": "Inform-Existing_Examination_and_Treatment",
+    "DAC_tag": "Request-Basic_Information",
     "SLI_tags": []
   },
   "sent_0014": {
     "sentence": "no there was not",
     "NER_tags": [],
-    "DAC_tag": "Request-Symptom",
+    "DAC_tag": "Inform-Existing_Examination_and_Treatment",
     "SLI_tags": []
   },
   "sent_0015": {
     "sentence": "any other deaseses , sugar , pressure, anything?",
     "NER_tags": [],
-    "DAC_tag": "Request-Etiology",
+    "DAC_tag": "Request-Basic_Information",
     "SLI_tags": []
   },
   "sent_0016": {
     "sentence": "nothing",
     "NER_tags": [],
-    "DAC_tag": "Request-Etiology",
+    "DAC_tag": "Request-Basic_Information",
     "SLI_tags": []
   },
   "sent_0017": {
@@ -157,30 +157,14 @@
       {
         "entity": "appetite,",
         "type": "SYMPTOM_VALUE"
-      },
-      {
-        "entity": "bowel",
-        "type": "SYMPTOM_LOCATION"
-      },
-      {
-        "entity": "movements,",
-        "type": "SYMPTOM_VALUE"
-      },
-      {
-        "entity": "urination?",
-        "type": "SYMPTOM_LOCATION"
       }
     ],
-    "DAC_tag": "Request-Etiology",
+    "DAC_tag": "Request-Symptom",
     "SLI_tags": []
   },
   "sent_0020": {
     "sentence": "yes But I feel very little hunger—I hardly feel hungry at all.",
     "NER_tags": [
-      {
-        "entity": "yes",
-        "type": "POLARITY"
-      },
       {
         "entity": "hunger—I hungry",
         "type": "SYMPTOM_VALUE"
@@ -192,20 +176,20 @@
   "sent_0021": {
     "sentence": "okay, I will do the test and all once",
     "NER_tags": [],
-    "DAC_tag": "Other",
+    "DAC_tag": "Request-Basic_Information",
     "SLI_tags": []
   },
   "sent_0022": {
     "sentence": "cannot eat anything also",
     "NER_tags": [],
-    "DAC_tag": "Inform-Symptom",
+    "DAC_tag": "Request-Symptom",
     "SLI_tags": []
   },
   "sent_0023": {
     "sentence": "okay, I don't think it is a stomach problem specific, I think it is a problem related to nerve , later you need to get checked up by a nerve doctor , 1st the report should be done here then",
     "NER_tags": [
       {
-        "entity": "don't think",
+        "entity": "think",
         "type": "POLARITY"
       },
       {
@@ -217,13 +201,13 @@
         "type": "SYMPTOM_LOCATION"
       }
     ],
-    "DAC_tag": "Inform-Medical_Advice",
+    "DAC_tag": "Request-Basic_Information",
     "SLI_tags": []
   },
   "sent_0024": {
     "sentence": "okay",
     "NER_tags": [],
-    "DAC_tag": "Inform-Basic_Information",
+    "DAC_tag": "Request-Basic_Information",
     "SLI_tags": []
   },
   "sent_0025": {

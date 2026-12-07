@@ -18,12 +18,7 @@
   },
   "sent_0003": {
     "sentence": "What kind of problem are you having?",
-    "NER_tags": [
-      {
-        "entity": "problem",
-        "type": "SYMPTOM_VALUE"
-      }
-    ],
+    "NER_tags": [],
     "DAC_tag": "Request-Basic_Information",
     "SLI_tags": []
   },
@@ -35,12 +30,7 @@
   },
   "sent_0005": {
     "sentence": "Please tell me what problem you are experiencing",
-    "NER_tags": [
-      {
-        "entity": "problem",
-        "type": "SYMPTOM_VALUE"
-      }
-    ],
+    "NER_tags": [],
     "DAC_tag": "Request-Basic_Information",
     "SLI_tags": []
   },
@@ -52,11 +42,11 @@
         "type": "SYMPTOM_VALUE"
       },
       {
-        "entity": "low at",
+        "entity": "low",
         "type": "SYMPTOM_CHARACTERISTICS"
       },
       {
-        "entity": "urine yellow",
+        "entity": "urine",
         "type": "SYMPTOM_VALUE"
       }
     ],
@@ -71,7 +61,7 @@
         "type": "TEMPORAL"
       }
     ],
-    "DAC_tag": "Request-Symptom",
+    "DAC_tag": "Request-Basic_Information",
     "SLI_tags": []
   },
   "sent_0008": {
@@ -82,7 +72,7 @@
         "type": "TEMPORAL"
       }
     ],
-    "DAC_tag": "Inform-Symptom",
+    "DAC_tag": "Request-Symptom",
     "SLI_tags": []
   },
   "sent_0009": {
@@ -112,7 +102,7 @@
         "type": "TEMPORAL"
       }
     ],
-    "DAC_tag": "Inform-Symptom",
+    "DAC_tag": "Request-Symptom",
     "SLI_tags": []
   },
   "sent_0011": {
@@ -123,20 +113,7 @@
   },
   "sent_0012": {
     "sentence": "When you stay out in the sun or work in the fields, your urine becomes yellow—but otherwise, it doesn't happen, right?",
-    "NER_tags": [
-      {
-        "entity": "sun fields,",
-        "type": "EXPOSURE_VALUE"
-      },
-      {
-        "entity": "urine",
-        "type": "SYMPTOM_VALUE"
-      },
-      {
-        "entity": "yellow—but",
-        "type": "SYMPTOM_CHARACTERISTICS"
-      }
-    ],
+    "NER_tags": [],
     "DAC_tag": "Inform-Symptom",
     "SLI_tags": []
   },
@@ -184,7 +161,7 @@
   "sent_0016": {
     "sentence": "yes there is report",
     "NER_tags": [],
-    "DAC_tag": "Request-Etiology",
+    "DAC_tag": "Request-Symptom",
     "SLI_tags": []
   },
   "sent_0017": {
@@ -224,7 +201,7 @@
   "sent_0021": {
     "sentence": "any deaseses?",
     "NER_tags": [],
-    "DAC_tag": "Request-Basic_Information",
+    "DAC_tag": "Request-Etiology",
     "SLI_tags": []
   },
   "sent_0022": {
@@ -252,13 +229,8 @@
   },
   "sent_0025": {
     "sentence": "I don't feel hungry immediately at mealtimes.",
-    "NER_tags": [
-      {
-        "entity": "hungry",
-        "type": "SYMPTOM_VALUE"
-      }
-    ],
-    "DAC_tag": "Request-Basic_Information",
+    "NER_tags": [],
+    "DAC_tag": "Request-Symptom",
     "SLI_tags": []
   },
   "sent_0026": {
@@ -275,22 +247,18 @@
   "sent_0027": {
     "sentence": "okay.",
     "NER_tags": [],
-    "DAC_tag": "Inform-Symptom",
+    "DAC_tag": "Request-Symptom",
     "SLI_tags": []
   },
   "sent_0028": {
     "sentence": "in this report there is joundice but it is 2 month old report.",
     "NER_tags": [
       {
-        "entity": "joundice",
-        "type": "SYMPTOM_VALUE"
-      },
-      {
         "entity": "2 month old",
         "type": "TEMPORAL"
       }
     ],
-    "DAC_tag": "Inform-Symptom",
+    "DAC_tag": "Inform-Basic_Information",
     "SLI_tags": []
   },
   "sent_0029": {
@@ -305,16 +273,12 @@
         "type": "SYMPTOM_VALUE"
       }
     ],
-    "DAC_tag": "Inform-Basic_Information",
+    "DAC_tag": "Request-Basic_Information",
     "SLI_tags": []
   },
   "sent_0030": {
     "sentence": "Then if you're saying that sometimes it is becoming pale/whitish, it could mean the stone has passed.",
     "NER_tags": [
-      {
-        "entity": "sometimes",
-        "type": "SYMPTOM_FREQUENCY"
-      },
       {
         "entity": "pale/whitish,",
         "type": "SYMPTOM_CHARACTERISTICS"
@@ -324,7 +288,7 @@
         "type": "SYMPTOM_VALUE"
       }
     ],
-    "DAC_tag": "Diagnose",
+    "DAC_tag": "Inform-Basic_Information",
     "SLI_tags": []
   },
   "sent_0031": {

@@ -27,10 +27,6 @@
     "sentence": "So right now, the problem is that sometimes there is a burning sensation.",
     "NER_tags": [
       {
-        "entity": "sometimes",
-        "type": "SYMPTOM_FREQUENCY"
-      },
-      {
         "entity": "burning sensation.",
         "type": "SYMPTOM_VALUE"
       }
@@ -41,7 +37,7 @@
   "sent_0006": {
     "sentence": "Which area?",
     "NER_tags": [],
-    "DAC_tag": "Request-Symptom",
+    "DAC_tag": "Request-Basic_Information",
     "SLI_tags": []
   },
   "sent_0007": {
@@ -52,18 +48,13 @@
         "type": "SYMPTOM_LOCATION"
       }
     ],
-    "DAC_tag": "Request-Basic_Information",
+    "DAC_tag": "Request-Symptom",
     "SLI_tags": []
   },
   "sent_0008": {
     "sentence": "In the whole abdomen",
-    "NER_tags": [
-      {
-        "entity": "whole",
-        "type": "SYMPTOM_LOCATION"
-      }
-    ],
-    "DAC_tag": "Request-Etiology",
+    "NER_tags": [],
+    "DAC_tag": "Request-Basic_Information",
     "SLI_tags": []
   },
   "sent_0009": {
@@ -84,7 +75,7 @@
   "sent_0010": {
     "sentence": "\"How long has this been happening?",
     "NER_tags": [],
-    "DAC_tag": "Request-Basic_Information",
+    "DAC_tag": "Request-Symptom",
     "SLI_tags": []
   },
   "sent_0011": {
@@ -95,7 +86,7 @@
         "type": "TEMPORAL"
       }
     ],
-    "DAC_tag": "Request-Basic_Information",
+    "DAC_tag": "Request-Symptom",
     "SLI_tags": []
   },
   "sent_0012": {
@@ -113,7 +104,7 @@
     "sentence": "yes, Yes, yes—after eating, this whole area feels heavy and tight, like it's stiff or swollen like dhi...",
     "NER_tags": [
       {
-        "entity": "Yes, yes—after",
+        "entity": "Yes,",
         "type": "POLARITY"
       },
       {
@@ -154,15 +145,11 @@
     "sentence": "I mean, earlier you had a problem and you were advised to get an endoscopy—have you done it?",
     "NER_tags": [
       {
-        "entity": "problem",
-        "type": "SYMPTOM_VALUE"
-      },
-      {
         "entity": "endoscopy—have",
         "type": "MEDICAL_TEST_NAME"
       }
     ],
-    "DAC_tag": "Request-Basic_Information",
+    "DAC_tag": "Request-Symptom",
     "SLI_tags": []
   },
   "sent_0017": {
@@ -179,13 +166,13 @@
   "sent_0018": {
     "sentence": "it need to be done now",
     "NER_tags": [],
-    "DAC_tag": "Request-Existing_Examination_and_Treatment",
+    "DAC_tag": "Request-Basic_Information",
     "SLI_tags": []
   },
   "sent_0019": {
     "sentence": "okay",
     "NER_tags": [],
-    "DAC_tag": "Other",
+    "DAC_tag": "Request-Basic_Information",
     "SLI_tags": []
   },
   "sent_0020": {
@@ -196,12 +183,7 @@
   },
   "sent_0021": {
     "sentence": "Like sugar?",
-    "NER_tags": [
-      {
-        "entity": "sugar?",
-        "type": "HABIT_VALUE"
-      }
-    ],
+    "NER_tags": [],
     "DAC_tag": "Request-Basic_Information",
     "SLI_tags": []
   },
@@ -228,8 +210,13 @@
   },
   "sent_0024": {
     "sentence": "no no",
-    "NER_tags": [],
-    "DAC_tag": "Request-Etiology",
+    "NER_tags": [
+      {
+        "entity": "no",
+        "type": "POLARITY"
+      }
+    ],
+    "DAC_tag": "Request-Basic_Information",
     "SLI_tags": []
   },
   "sent_0025": {
@@ -240,7 +227,7 @@
         "type": "SYMPTOM_VALUE"
       }
     ],
-    "DAC_tag": "Request-Etiology",
+    "DAC_tag": "Request-Basic_Information",
     "SLI_tags": []
   },
   "sent_0026": {
@@ -251,7 +238,7 @@
         "type": "SYMPTOM_VALUE"
       }
     ],
-    "DAC_tag": "Request-Basic_Information",
+    "DAC_tag": "Request-Symptom",
     "SLI_tags": []
   },
   "sent_0027": {
@@ -262,7 +249,7 @@
         "type": "SYMPTOM_VALUE"
       }
     ],
-    "DAC_tag": "Request-Basic_Information",
+    "DAC_tag": "Request-Symptom",
     "SLI_tags": []
   },
   "sent_0028": {
@@ -275,11 +262,11 @@
     "sentence": "that endroscopy is needed For now, I'm prescribing medicines for 3 weeks.",
     "NER_tags": [
       {
-        "entity": "for 3 weeks.",
+        "entity": "weeks.",
         "type": "TEMPORAL"
       }
     ],
-    "DAC_tag": "Other",
+    "DAC_tag": "Inform-Symptom",
     "SLI_tags": []
   },
   "sent_0030": {

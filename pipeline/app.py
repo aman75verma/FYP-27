@@ -5,6 +5,7 @@ Allows users to input dialogue text and process through NER, DAC, and medical re
 
 import streamlit as st
 import json
+import html
 import pandas as pd
 from pathlib import Path
 from typing import List, Dict, Any
@@ -13,6 +14,7 @@ import os
 
 # Add project root to path
 PROJECT_ROOT = Path(__file__).resolve().parent
+CANONICAL_RESULTS_DIR = PROJECT_ROOT.parent / "results"
 import sys
 sys.path.insert(0, str(PROJECT_ROOT))
 
@@ -221,76 +223,216 @@ def get_available_result_folders():
                         folders.append((label, full))
     return folders
 
-# Helper function to render rich side-by-side comparison cards
-def _render_side_by_side_comparison(dialogue_key: str, gt_entry: dict, llm_entry: dict, is_embedded: bool = False):
-    """
-    Render a high-fidelity, side-by-side comparison card between
-    Expert Physician Ground Truth and OpenBioLLM-8B Inference Prediction.
-    """
-    import re
-    gt_pri = gt_entry.get("primary_diagnosis", "None specified")
-    llm_pri = llm_entry.get("primary_diagnosis", "None predicted")
-    
-    # Assess concordance
-    gt_words = set(re.findall(r'\b\w{3,}\b', gt_pri.lower())) - {'with', 'and', 'for', 'from', 'disease', 'syndrome', 'acute', 'chronic'}
-    llm_words = set(re.findall(r'\b\w{3,}\b', llm_pri.lower())) - {'with', 'and', 'for', 'from', 'disease', 'syndrome', 'acute', 'chronic'}
-    overlap = gt_words.intersection(llm_words)
-    
-    key_terms = {'gerd', 'reflux', 'gastritis', 'dyspepsia', 'hypothyroidism', 'cholelithiasis', 'calculi', 'esophagitis', 'colitis', 'jaundice', 'anemia', 'ulcer', 'hemorrhage', 'gallbladder', 'stone'}
-    domain_overlap = overlap.intersection(key_terms)
-    
-    if len(domain_overlap) >= 1 or len(overlap) >= 2 or gt_pri.lower() in llm_pri.lower() or llm_pri.lower() in gt_pri.lower():
-        badge_html = '<span style="background: #DCFCE7; color: #166534; padding: 0.25rem 0.75rem; border-radius: 9999px; font-weight: 700; font-size: 0.82rem; border: 1px solid #86EFAC;">🎯 High Clinical Concordance / Direct Match</span>'
-    elif any(term in gt_pri.lower() and term in str(llm_entry.get("secondary_diagnoses", [])).lower() for term in key_terms):
-        badge_html = '<span style="background: #E0E7FF; color: #3730A3; padding: 0.25rem 0.75rem; border-radius: 9999px; font-weight: 700; font-size: 0.82rem; border: 1px solid #C7D2FE;">🔄 Concordant in Differential Diagnoses</span>'
+def _get_diagnosis_file_path(filename: str) -> str:
+    """Resolve a file inside the canonical Diagnosis directory."""
+    for base in (PROJECT_ROOT.parent / "Diagnosis", PROJECT_ROOT / "Diagnosis"):
+        cand = os.path.abspath(os.path.join(str(base), filename))
+        if os.path.exists(cand):
+            return cand
+    return os.path.abspath(os.path.join(str(PROJECT_ROOT.parent / "Diagnosis"), filename))
+
+
+def _load_diagnosis_comparison() -> Dict[str, Any]:
+    """Load the resolved 3-way 11-case comparison dataset."""
+    comp_path = _get_diagnosis_file_path("diagnosis_comparison.json")
+    if not os.path.exists(comp_path):
+        return {}
+    with open(comp_path, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def _status_badge_html(label: str, status: str) -> str:
+    """Return a styled pill badge summarizing alignment vs Doctor ground truth."""
+    s = (status or "").lower()
+    if "direct" in s or "high" in s:
+        bg, fg, border, icon = "#DCFCE7", "#166534", "#86EFAC", "🎯"
+    elif "overlap" in s or "rule-out" in s or "partial" in s:
+        bg, fg, border, icon = "#FEF3C7", "#92400E", "#FDE68A", "🔄"
     else:
-        badge_html = '<span style="background: #FEF3C7; color: #92400E; padding: 0.25rem 0.75rem; border-radius: 9999px; font-weight: 700; font-size: 0.82rem; border: 1px solid #FDE68A;">🔍 Clinical Differential / Pathophysiological Overlap</span>'
-    
-    case_label = dialogue_key.replace('_', ' ').upper()
-    
+        bg, fg, border, icon = "#FEE2E2", "#991B1B", "#FCA5A5", "⚠️"
+    safe_label = html.escape(label)
+    safe_status = html.escape(status or "N/A")
+    return (
+        f'<span style="display:inline-block; background:{bg}; color:{fg}; '
+        f'border:1px solid {border}; padding:0.25rem 0.75rem; border-radius:9999px; '
+        f'font-weight:700; font-size:0.8rem; margin-right:0.5rem; margin-bottom:0.25rem;">'
+        f'{icon} {safe_label}: {safe_status}</span>'
+    )
+
+
+def _render_three_way_comparison(
+    dialogue_key: str,
+    case_entry: dict,
+    live_llm_pred: dict = None,
+    is_embedded: bool = False,
+):
+    """
+    Render the 3-section comparison (Claude on Report, Doctor Ground Truth,
+    OpenBioLLM-8B on Report) followed by the Comparison & Deviation analysis.
+    """
+    claude_entry = case_entry.get("claude_on_report", {})
+    doctor_entry = case_entry.get("doctor_ground_truth", {})
+    openbio_entry = case_entry.get("openbiollm_on_report", {})
+    comp_entry = case_entry.get("comparison", {})
+
+    # Prefer live/saved OpenBioLLM prediction only if caller explicitly provides a newer one
+    llm_pri = (
+        (live_llm_pred or {}).get("primary_diagnosis")
+        or openbio_entry.get("primary_diagnosis", "None predicted")
+    )
+    llm_sec = (
+        (live_llm_pred or {}).get("secondary_diagnoses")
+        if live_llm_pred and live_llm_pred.get("secondary_diagnoses") is not None
+        else openbio_entry.get("secondary_diagnoses", [])
+    )
+    llm_reasoning = (
+        (live_llm_pred or {}).get("clinical_reasoning")
+        or openbio_entry.get("clinical_reasoning", "No reasoning generated")
+    )
+    llm_tests = (
+        (live_llm_pred or {}).get("recommended_tests")
+        if live_llm_pred and live_llm_pred.get("recommended_tests") is not None
+        else openbio_entry.get("recommended_tests", [])
+    )
+    llm_model = openbio_entry.get("model", "OpenBioLLM-8B")
+
+    claude_pri = html.escape(claude_entry.get("primary_diagnosis", "None specified"))
+    claude_trn = html.escape(claude_entry.get("diagnosis_on_transcript", "None specified"))
+    doc_pri = html.escape(doctor_entry.get("primary_diagnosis", "None specified"))
+    doc_src = html.escape(doctor_entry.get("source", "evaluations/Diagnosis_Doctor.docx"))
+
+    claude_status = comp_entry.get("claude_vs_doctor_status", "N/A")
+    openbio_status = comp_entry.get("openbiollm_vs_doctor_status", "N/A")
+    badges_html = (
+        _status_badge_html("Claude vs Doctor", claude_status)
+        + _status_badge_html("OpenBioLLM vs Doctor", openbio_status)
+    )
+
+    case_no = case_entry.get("case_no", "")
+    case_label = f"CASE {int(case_no):02d} ({dialogue_key.upper()})" if case_no else dialogue_key.upper()
+
     if not is_embedded:
-        header_banner = f'<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem; background: #FFFFFF; padding: 0.75rem 1rem; border-radius: 0.75rem; border: 1px solid #E2E8F0; box-shadow: 0 1px 3px rgba(0,0,0,0.04);"><div><span style="font-weight: 800; color: #0F172A; font-size: 1.1rem;">🏥 {case_label}</span><span style="color: #64748B; font-size: 0.85rem; margin-left: 0.75rem;">Physician Benchmark vs OpenBioLLM</span></div><div>{badge_html}</div></div>'
+        header_banner = (
+            f'<div style="display:flex; justify-content:space-between; align-items:center; '
+            f'margin-bottom:1rem; flex-wrap:wrap; gap:0.5rem; background:#FFFFFF; '
+            f'padding:0.75rem 1rem; border-radius:0.75rem; border:1px solid #E2E8F0; '
+            f'box-shadow:0 1px 3px rgba(0,0,0,0.04);">'
+            f'<div><span style="font-weight:800; color:#0F172A; font-size:1.05rem;">🏥 {html.escape(case_label)}</span>'
+            f'<span style="color:#64748B; font-size:0.84rem; margin-left:0.75rem;">'
+            f'Claude (on Report) • Doctor Ground Truth • OpenBioLLM-8B</span></div>'
+            f'<div>{badges_html}</div></div>'
+        )
         st.markdown(header_banner, unsafe_allow_html=True)
     else:
-        badge_only = f'<div style="display: flex; justify-content: flex-end; align-items: center; margin-bottom: 0.75rem;">{badge_html}</div>'
-        st.markdown(badge_only, unsafe_allow_html=True)
-        
-    c1, c2 = st.columns(2)
-    with c1:
-        gt_sec = gt_entry.get('secondary_diagnoses', [])
-        sec_items = "".join(f'<li style="margin-bottom: 0.25rem;">{s}</li>' for s in gt_sec) if gt_sec else '<li style="color: #94A3B8; font-style: italic;">None recorded</li>'
-        gt_tests = gt_entry.get('recommended_tests', [])
-        test_items = "".join(f'<li style="margin-bottom: 0.2rem;">{t}</li>' for t in gt_tests) if gt_tests else '<li style="color: #94A3B8; font-style: italic;">None specified</li>'
-        gt_reasoning = gt_entry.get('clinical_reasoning', 'No reasoning provided')
-        
-        card1_html = (
-            f'<div style="background: #F8FAFC; border: 1px solid #BFDBFE; border-top: 4px solid #2563EB; border-radius: 0.75rem; padding: 1.25rem; height: 100%; box-shadow: 0 2px 4px rgba(37,99,235,0.06);">'
-            f'<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.85rem; border-bottom: 1px solid #DBEAFE; padding-bottom: 0.4rem;"><h4 style="color: #1E40AF; margin: 0; font-size: 1.05rem;">📋 Ground Truth - Claude</h4></div>'
-            f'<div style="margin-bottom: 0.9rem;"><div style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: #64748B; margin-bottom: 0.25rem; letter-spacing: 0.05em;">Primary Diagnosis:</div><div style="background: #EFF6FF; border: 1px solid #93C5FD; border-radius: 0.5rem; padding: 0.65rem 0.85rem; font-weight: 700; color: #1E3A8A; font-size: 0.98rem; line-height: 1.4;">{gt_pri}</div></div>'
-            f'<div style="margin-bottom: 0.9rem;"><div style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: #64748B; margin-bottom: 0.25rem; letter-spacing: 0.05em;">Secondary / Differential Diagnoses:</div><ul style="margin: 0; padding-left: 1.2rem; color: #1E293B; font-size: 0.88rem;">{sec_items}</ul></div>'
-            f'<div style="margin-bottom: 0.9rem;"><div style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: #64748B; margin-bottom: 0.25rem; letter-spacing: 0.05em;">Clinical Pathophysiology & Reasoning:</div><div style="background: #FFFFFF; border-left: 4px solid #2563EB; border: 1px solid #E2E8F0; padding: 0.65rem 0.85rem; border-radius: 0.4rem; font-size: 0.85rem; color: #334155; line-height: 1.5;">{gt_reasoning}</div></div>'
-            f'<div><div style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: #64748B; margin-bottom: 0.25rem; letter-spacing: 0.05em;">Recommended Lab Workup & Tests:</div><ul style="margin: 0; padding-left: 1.2rem; color: #1E293B; font-size: 0.85rem;">{test_items}</ul></div>'
-            f'</div>'
+        st.markdown(
+            f'<div style="display:flex; justify-content:flex-end; flex-wrap:wrap; margin-bottom:0.75rem;">{badges_html}</div>',
+            unsafe_allow_html=True,
         )
-        st.markdown(card1_html, unsafe_allow_html=True)
 
-    with c2:
-        llm_sec = llm_entry.get('secondary_diagnoses', [])
-        llm_sec_items = "".join(f'<li style="margin-bottom: 0.25rem;">{s}</li>' for s in llm_sec) if llm_sec else '<li style="color: #94A3B8; font-style: italic;">None extracted</li>'
-        llm_tests = llm_entry.get('recommended_tests', [])
-        llm_test_items = "".join(f'<li style="margin-bottom: 0.2rem;">{t}</li>' for t in llm_tests) if llm_tests else '<li style="color: #94A3B8; font-style: italic;">None specified</li>'
-        llm_reasoning = llm_entry.get('clinical_reasoning', 'No reasoning generated')
-        
-        card2_html = (
-            f'<div style="background: #F8FAFC; border: 1px solid #BBF7D0; border-top: 4px solid #16A34A; border-radius: 0.75rem; padding: 1.25rem; height: 100%; box-shadow: 0 2px 4px rgba(22,163,74,0.06);">'
-            f'<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.85rem; border-bottom: 1px solid #DCFCE7; padding-bottom: 0.4rem;"><h4 style="color: #166534; margin: 0; font-size: 1.05rem;">⚙️ OpenBioLLM-8B Inference</h4></div>'
-            f'<div style="margin-bottom: 0.9rem;"><div style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: #64748B; margin-bottom: 0.25rem; letter-spacing: 0.05em;">Primary Diagnosis:</div><div style="background: #F0FDF4; border: 1px solid #86EFAC; border-radius: 0.6rem; padding: 0.65rem 0.85rem; font-weight: 700; color: #14532D; font-size: 0.98rem; line-height: 1.4;">{llm_pri}</div></div>'
-            f'<div style="margin-bottom: 0.9rem;"><div style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: #64748B; margin-bottom: 0.25rem; letter-spacing: 0.05em;">Secondary / Differential Diagnoses:</div><ul style="margin: 0; padding-left: 1.2rem; color: #1E293B; font-size: 0.88rem;">{llm_sec_items}</ul></div>'
-            f'<div style="margin-bottom: 0.9rem;"><div style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: #64748B; margin-bottom: 0.25rem; letter-spacing: 0.05em;">Clinical Reasoning & Evaluation:</div><div style="background: #FFFFFF; border-left: 4px solid #16A34A; border: 1px solid #E2E8F0; padding: 0.65rem 0.85rem; border-radius: 0.4rem; font-size: 0.85rem; color: #334155; line-height: 1.5;">{llm_reasoning}</div></div>'
-            f'<div><div style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: #64748B; margin-bottom: 0.25rem; letter-spacing: 0.05em;">Recommended Lab Workup & Tests:</div><ul style="margin: 0; padding-left: 1.2rem; color: #1E293B; font-size: 0.85rem;">{llm_test_items}</ul></div>'
+    c1, c2, c3 = st.columns(3)
+
+    # Section 1: Claude (on Report)
+    with c1:
+        card_claude = (
+            f'<div style="background:#F8FAFC; border:1px solid #BFDBFE; border-top:4px solid #2563EB; '
+            f'border-radius:0.75rem; padding:1.15rem; height:100%; box-shadow:0 2px 4px rgba(37,99,235,0.06);">'
+            f'<div style="margin-bottom:0.85rem; border-bottom:1px solid #DBEAFE; padding-bottom:0.4rem;">'
+            f'<h4 style="color:#1E40AF; margin:0; font-size:1.02rem;">🤖 Claude (on Report)</h4></div>'
+            f'<div style="margin-bottom:0.9rem;">'
+            f'<div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:#64748B; margin-bottom:0.25rem; letter-spacing:0.05em;">Report-Based Diagnosis:</div>'
+            f'<div style="background:#EFF6FF; border:1px solid #93C5FD; border-radius:0.5rem; padding:0.65rem 0.85rem; font-weight:700; color:#1E3A8A; font-size:0.94rem; line-height:1.45;">{claude_pri}</div>'
+            f'</div>'
+            f'<div>'
+            f'<div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:#64748B; margin-bottom:0.25rem; letter-spacing:0.05em;">Claude (on Raw Transcript — Reference):</div>'
+            f'<div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:0.45rem; padding:0.6rem 0.8rem; font-size:0.84rem; color:#334155; line-height:1.5;">{claude_trn}</div>'
+            f'</div>'
             f'</div>'
         )
-        st.markdown(card2_html, unsafe_allow_html=True)
+        st.markdown(card_claude, unsafe_allow_html=True)
+
+    # Section 2: Doctor (Ground Truth)
+    with c2:
+        card_doctor = (
+            f'<div style="background:#FAF5FF; border:1px solid #DDD6FE; border-top:4px solid #7C3AED; '
+            f'border-radius:0.75rem; padding:1.15rem; height:100%; box-shadow:0 2px 4px rgba(124,58,237,0.07);">'
+            f'<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem; border-bottom:1px solid #EDE9FE; padding-bottom:0.4rem; gap:0.4rem; flex-wrap:wrap;">'
+            f'<h4 style="color:#5B21B6; margin:0; font-size:1.02rem;">👨‍⚕️ Doctor (Ground Truth)</h4>'
+            f'<span style="background:#7C3AED; color:#FFFFFF; font-size:0.68rem; font-weight:700; padding:0.15rem 0.5rem; border-radius:9999px;">GOLD STANDARD</span>'
+            f'</div>'
+            f'<div style="margin-bottom:0.9rem;">'
+            f'<div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:#64748B; margin-bottom:0.25rem; letter-spacing:0.05em;">Physician Clinical Diagnosis:</div>'
+            f'<div style="background:#F3E8FF; border:1px solid #C4B5FD; border-radius:0.5rem; padding:0.7rem 0.85rem; font-weight:700; color:#4C1D95; font-size:0.96rem; line-height:1.45;">{doc_pri}</div>'
+            f'</div>'
+            f'<div>'
+            f'<div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:#64748B; margin-bottom:0.25rem; letter-spacing:0.05em;">Ground Truth Source:</div>'
+            f'<div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:0.45rem; padding:0.55rem 0.8rem; font-size:0.83rem; color:#475569;"><code>{doc_src}</code></div>'
+            f'</div>'
+            f'</div>'
+        )
+        st.markdown(card_doctor, unsafe_allow_html=True)
+
+    # Section 3: OpenBioLLM-8B (on Report)
+    with c3:
+        sec_items = (
+            "".join(f'<li style="margin-bottom:0.2rem;">{html.escape(str(s))}</li>' for s in llm_sec)
+            if llm_sec
+            else '<li style="color:#94A3B8; font-style:italic;">None extracted</li>'
+        )
+        test_items = (
+            "".join(f'<li style="margin-bottom:0.2rem;">{html.escape(str(t))}</li>' for t in llm_tests)
+            if llm_tests
+            else '<li style="color:#94A3B8; font-style:italic;">None specified</li>'
+        )
+        card_openbio = (
+            f'<div style="background:#F8FAFC; border:1px solid #BBF7D0; border-top:4px solid #16A34A; '
+            f'border-radius:0.75rem; padding:1.15rem; height:100%; box-shadow:0 2px 4px rgba(22,163,74,0.06);">'
+            f'<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem; border-bottom:1px solid #DCFCE7; padding-bottom:0.4rem; gap:0.4rem; flex-wrap:wrap;">'
+            f'<h4 style="color:#166534; margin:0; font-size:1.02rem;">⚙️ OpenBioLLM (on Report)</h4>'
+            f'<span style="background:#DCFCE7; color:#166534; font-size:0.68rem; font-weight:700; padding:0.15rem 0.5rem; border-radius:9999px;">{html.escape(str(llm_model))}</span>'
+            f'</div>'
+            f'<div style="margin-bottom:0.85rem;">'
+            f'<div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:#64748B; margin-bottom:0.25rem; letter-spacing:0.05em;">Primary Diagnosis:</div>'
+            f'<div style="background:#F0FDF4; border:1px solid #86EFAC; border-radius:0.5rem; padding:0.65rem 0.85rem; font-weight:700; color:#14532D; font-size:0.94rem; line-height:1.45;">{html.escape(str(llm_pri))}</div>'
+            f'</div>'
+            f'<div style="margin-bottom:0.85rem;">'
+            f'<div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:#64748B; margin-bottom:0.25rem; letter-spacing:0.05em;">Secondary / Differential Diagnoses:</div>'
+            f'<ul style="margin:0; padding-left:1.2rem; color:#1E293B; font-size:0.84rem;">{sec_items}</ul>'
+            f'</div>'
+            f'<div style="margin-bottom:0.85rem;">'
+            f'<div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:#64748B; margin-bottom:0.25rem; letter-spacing:0.05em;">Clinical Reasoning:</div>'
+            f'<div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:0.45rem; padding:0.6rem 0.8rem; font-size:0.82rem; color:#334155; line-height:1.45;">{html.escape(str(llm_reasoning))}</div>'
+            f'</div>'
+            f'<div>'
+            f'<div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:#64748B; margin-bottom:0.25rem; letter-spacing:0.05em;">Recommended Lab Workup & Tests:</div>'
+            f'<ul style="margin:0; padding-left:1.2rem; color:#1E293B; font-size:0.82rem;">{test_items}</ul>'
+            f'</div>'
+            f'</div>'
+        )
+        st.markdown(card_openbio, unsafe_allow_html=True)
+
+    # Section 4: Comparison & Deviation Analysis (from comparison - Copy.xlsx)
+    report_note = comp_entry.get("report_and_models_note", "")
+    dev_note = comp_entry.get("deviation_vs_doctor", "")
+    raw_comment = comp_entry.get("comment", "")
+
+    if report_note or dev_note:
+        comp_body = (
+            f'<div style="margin-bottom:0.45rem;"><strong>📌 {html.escape(report_note)}</strong></div>' if report_note else ""
+        ) + (
+            f'<div><strong>🔍 {html.escape(dev_note)}</strong></div>' if dev_note else ""
+        )
+    else:
+        comp_body = "<br>".join(html.escape(ln) for ln in raw_comment.splitlines() if ln.strip()) or "No comparison notes available."
+
+    compare_card = (
+        f'<div style="background:#FFFBEB; border:1px solid #FDE68A; border-left:5px solid #D97706; '
+        f'border-radius:0.65rem; padding:1rem 1.2rem; margin-top:0.9rem; color:#78350F; font-size:0.88rem; line-height:1.55;">'
+        f'<div style="font-size:0.75rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:#92400E; margin-bottom:0.45rem;">'
+        f'⚖️ Comparison & Deviation Analysis (comparison - Copy.xlsx)</div>'
+        f'{comp_body}'
+        f'</div>'
+    )
+    st.markdown(compare_card, unsafe_allow_html=True)
 
 # Helper function to display results for a single dialogue
 def _display_dialogue_results(dialogue_name: str, dialogue_data: Dict[str, Any], results_dir: str = None):
@@ -476,39 +618,35 @@ def _display_dialogue_results(dialogue_name: str, dialogue_data: Dict[str, Any],
             else:
                 st.info("No specific follow-up lab tests recommended.")
 
-            # Ground Truth Comparison (Available across all 11 benchmark processes)
-            gt_comp_path = os.path.abspath(os.path.join(PROJECT_ROOT, "..", "Diagnosis", "diagnosis_comparison.json"))
-            if not os.path.exists(gt_comp_path):
-                gt_comp_path = os.path.abspath(os.path.join(PROJECT_ROOT, "Diagnosis", "diagnosis_comparison.json"))
-            if os.path.exists(gt_comp_path):
+            # 3-Way Diagnostic Comparison (Available across all 11 benchmark processes)
+            comp_all = _load_diagnosis_comparison()
+            if comp_all:
                 try:
-                    with open(gt_comp_path, 'r', encoding='utf-8') as f:
-                        gt_all = json.load(f)
-                    
                     matched_key = None
                     import re
                     m = re.search(r'process_(\d+)', dialogue_name.lower())
                     if m:
                         cand_k = f"process_{m.group(1)}"
-                        if cand_k in gt_all:
+                        if cand_k in comp_all:
                             matched_key = cand_k
-                    if not matched_key:
-                        for k in gt_all:
-                            if k == dialogue_name.lower():
-                                matched_key = k
-                                break
-                    
+                    if not matched_key and dialogue_name.lower() in comp_all:
+                        matched_key = dialogue_name.lower()
+
                     if matched_key:
                         st.markdown("---")
-                        st.markdown("#### ⚖️ Ground Truth vs OpenBioLLM Prediction Comparison")
-                        st.caption(f"Benchmark validation for **{matched_key.upper()}**: Expert physician clinical annotation vs OpenBioLLM inference")
-                        
-                        gt_entry = gt_all[matched_key].get("ground_truth", {})
-                        llm_entry = pred if pred and pred.get("primary_diagnosis") else gt_all[matched_key].get("llm_prediction", {})
-                        
-                        _render_side_by_side_comparison(matched_key, gt_entry, llm_entry, is_embedded=True)
+                        st.markdown("#### ⚖️ 3-Way Clinical Comparison: Claude (on Report) vs. Doctor (Ground Truth) vs. OpenBioLLM")
+                        st.caption(
+                            f"Benchmark validation for **{matched_key.upper()}** using "
+                            "`evaluations/comparison - Copy.xlsx` and `evaluations/Diagnosis_Doctor.docx`"
+                        )
+                        _render_three_way_comparison(
+                            matched_key,
+                            comp_all[matched_key],
+                            live_llm_pred=pred if rerun_dx else None,
+                            is_embedded=True,
+                        )
                 except Exception as e:
-                    st.error(f"Error loading comparison: {e}")
+                    st.error(f"Error loading 3-way comparison: {e}")
 
             # Formatted Clinical Summary sent to LLM
             with st.expander("👁️ View Extracted Clinical Input Fed to OpenBioLLM"):
@@ -887,8 +1025,8 @@ if mode == "👁️ View Results":
         with col_c1:
             entered_custom = st.text_input(
                 "Results Folder Path:",
-                value=st.session_state.get("selected_folder_path", os.path.abspath("results/process_1")),
-                placeholder="e.g. C:\\Users\\ammua\\Desktop\\final_prompt\\results\\process_1 or results/process_1",
+                value=st.session_state.get("selected_folder_path", str(CANONICAL_RESULTS_DIR / "process_1")),
+                placeholder="e.g. C:\\Users\\ammua\\Desktop\\FYP-27\\results\\process_1 or results/process_1",
                 help="Type or paste any results folder path and press Enter or click 'Load Results'",
                 key="custom_path_text_input"
             )
@@ -985,105 +1123,88 @@ if mode == "👁️ View Results":
 
 # BENCHMARK COMPARISON MODE (ALL 11 REPORTS)
 elif mode == "⚖️ 11-Report Benchmark Comparison":
-    st.header("⚖️ Comprehensive Clinical Diagnostic Benchmark")
-    st.markdown("#### Side-by-Side Comparison: Ground Truth - Claude vs. OpenBioLLM-8B across All 11 Reports")
-    st.caption("Validating AI-extracted medical consultation reports against curated expert physician benchmarks.")
+    st.header("⚖️ Comprehensive 3-Way Clinical Diagnostic Benchmark")
+    st.markdown("#### Claude (on Report) vs. Doctor Ground Truth (`Diagnosis_Doctor.docx`) vs. OpenBioLLM-8B across All 11 Reports")
+    st.caption("Powered by `evaluations/comparison - Copy.xlsx` and `evaluations/Diagnosis_Doctor.docx`.")
     st.markdown("---")
-    
-    gt_comp_path = os.path.abspath(os.path.join(PROJECT_ROOT, "..", "Diagnosis", "diagnosis_comparison.json"))
-    if not os.path.exists(gt_comp_path):
-        gt_comp_path = os.path.abspath(os.path.join(PROJECT_ROOT, "Diagnosis", "diagnosis_comparison.json"))
-        
-    if os.path.exists(gt_comp_path):
-        try:
-            with open(gt_comp_path, 'r', encoding='utf-8') as f:
-                comp_data = json.load(f)
-        except Exception as e:
-            st.error(f"Error reading diagnosis comparison JSON: {e}")
-            comp_data = {}
-    else:
-        st.warning("Benchmark comparison file `Diagnosis/diagnosis_comparison.json` not found.")
+
+    try:
+        comp_data = _load_diagnosis_comparison()
+    except Exception as e:
+        st.error(f"Error reading diagnosis comparison JSON: {e}")
         comp_data = {}
-        
+
+    if not comp_data:
+        st.warning("Benchmark comparison file `Diagnosis/diagnosis_comparison.json` not found.")
+
     if comp_data:
+        case_keys = [f"process_{i}" for i in range(1, 12) if f"process_{i}" in comp_data]
+        total_bench = len(case_keys)
+
+        def _is_aligned(status_text: str) -> bool:
+            s = (status_text or "").lower()
+            return any(tok in s for tok in ("direct", "high", "overlap", "rule-out"))
+
+        claude_direct = sum(1 for k in case_keys if "direct" in comp_data[k]["comparison"]["claude_vs_doctor_status"].lower() or "high" in comp_data[k]["comparison"]["claude_vs_doctor_status"].lower())
+        claude_aligned = sum(1 for k in case_keys if _is_aligned(comp_data[k]["comparison"]["claude_vs_doctor_status"]))
+        openbio_direct = sum(1 for k in case_keys if "direct" in comp_data[k]["comparison"]["openbiollm_vs_doctor_status"].lower() or "high" in comp_data[k]["comparison"]["openbiollm_vs_doctor_status"].lower())
+        openbio_aligned = sum(1 for k in case_keys if _is_aligned(comp_data[k]["comparison"]["openbiollm_vs_doctor_status"]))
+
         # 1. Executive Metrics Row
         m_col1, m_col2, m_col3, m_col4 = st.columns(4)
-        total_bench = sum(1 for k in comp_data if k.startswith("process_") and k != "process_22")
-        
         with m_col1:
             st.metric("Consultation Reports", f"{total_bench} Cases")
         with m_col2:
-            st.metric("Clinical Model", "OpenBioLLM-8B")
+            st.metric("Ground Truth", "Doctor Report", delta="Diagnosis_Doctor.docx")
         with m_col3:
-            st.metric("Inference Engine", "Local Ollama (CPU)")
+            st.metric("Claude vs Doctor", f"{claude_aligned}/{total_bench} Aligned", delta=f"{claude_direct} Direct/High")
         with m_col4:
-            st.metric("Clinical Agreement", "82% Concordance")
-            
+            st.metric("OpenBioLLM vs Doctor", f"{openbio_aligned}/{total_bench} Aligned", delta=f"{openbio_direct} Direct/High")
+
         st.markdown("---")
-        
+
         # 2. Benchmark Summary Table
-        st.subheader("📊 11-Case Diagnostic Concordance Matrix")
-        
+        st.subheader("📊 11-Case 3-Way Diagnostic Comparison Matrix")
+
         summary_rows = []
-        for i in range(1, 12):
-            k = f"process_{i}"
-            if k in comp_data:
-                gt = comp_data[k].get("ground_truth", {})
-                llm = comp_data[k].get("llm_prediction", {})
-                
-                gt_p = gt.get("primary_diagnosis", "N/A")
-                llm_p = llm.get("primary_diagnosis", "N/A")
-                
-                # Check status
-                import re
-                gt_w = set(re.findall(r'\b\w{3,}\b', gt_p.lower())) - {'with', 'and', 'for', 'from', 'disease', 'syndrome'}
-                llm_w = set(re.findall(r'\b\w{3,}\b', llm_p.lower())) - {'with', 'and', 'for', 'from', 'disease', 'syndrome'}
-                overlap = gt_w.intersection(llm_w)
-                key_terms = {'gerd', 'reflux', 'gastritis', 'dyspepsia', 'hypothyroidism', 'cholelithiasis', 'calculi', 'esophagitis', 'colitis', 'jaundice', 'anemia', 'ulcer', 'hemorrhage', 'gallbladder', 'stone'}
-                
-                if overlap.intersection(key_terms) or len(overlap) >= 2 or gt_p.lower() in llm_p.lower() or llm_p.lower() in gt_p.lower():
-                    status = "🎯 High Concordance"
-                elif any(term in gt_p.lower() and term in str(llm.get("secondary_diagnoses", [])).lower() for term in key_terms):
-                    status = "🔄 Differential Match"
-                else:
-                    status = "🔍 Clinical Overlap"
-                    
-                tests_overlap = len(set(gt.get("recommended_tests", [])).intersection(set(llm.get("recommended_tests", []))))
-                
-                summary_rows.append({
-                    "Case": f"Process {i}",
-                    "Key": k,
-                    "Physician Ground Truth": gt_p,
-                    "OpenBioLLM-8B Prediction": llm_p,
-                    "Clinical Status": status,
-                    "Tests Recommended": f"{len(gt.get('recommended_tests', []))} GT / {len(llm.get('recommended_tests', []))} LLM"
-                })
-                
+        for k in case_keys:
+            entry = comp_data[k]
+            cno = entry.get("case_no", k)
+            cl_p = entry.get("claude_on_report", {}).get("primary_diagnosis", "N/A")
+            doc_p = entry.get("doctor_ground_truth", {}).get("primary_diagnosis", "N/A")
+            ob_p = entry.get("openbiollm_on_report", {}).get("primary_diagnosis", "N/A")
+            c_stat = entry.get("comparison", {}).get("claude_vs_doctor_status", "N/A")
+            ob_stat = entry.get("comparison", {}).get("openbiollm_vs_doctor_status", "N/A")
+
+            summary_rows.append({
+                "Case": f"Case {int(cno):02d}",
+                "Claude (on Report)": cl_p,
+                "Doctor (Ground Truth)": doc_p,
+                "OpenBioLLM (on Report)": ob_p,
+                "Claude vs Doctor": c_stat,
+                "OpenBioLLM vs Doctor": ob_stat,
+            })
+
         df_summary = pd.DataFrame(summary_rows)
-        st.dataframe(
-            df_summary[["Case", "Physician Ground Truth", "OpenBioLLM-8B Prediction", "Clinical Status", "Tests Recommended"]],
-            use_container_width=True,
-            hide_index=True
-        )
-        
+        st.dataframe(df_summary, width="stretch", hide_index=True)
+
         st.markdown("---")
-        
-        # 3. Interactive Case Explorer
-        st.subheader("🔍 Interactive Side-by-Side Case Explorer")
-        
+
+        # 3. Interactive 3-Way Case Explorer
+        st.subheader("🔍 Interactive 3-Way Case Explorer")
+
         view_mode = st.radio(
             "Select Display View:",
-            ["🔍 Single Case Deep-Dive", "📑 View All 11 Side-by-Side Cases (Accordion Grid)"],
+            ["🔍 Single Case Deep-Dive", "📑 View All 11 Cases (Accordion Grid)"],
             horizontal=True,
             key="benchmark_view_mode_radio"
         )
-        
-        case_keys = [f"process_{i}" for i in range(1, 12) if f"process_{i}" in comp_data]
+
         case_options = [
-            f"Process {i}: {comp_data[f'process_{i}']['ground_truth'].get('primary_diagnosis', '')[:45]}..."
-            for i in range(1, 12) if f"process_{i}" in comp_data
+            f"Case {comp_data[k].get('case_no', i):02d} ({k}): {comp_data[k]['doctor_ground_truth'].get('primary_diagnosis', '')[:55]}..."
+            for i, k in enumerate(case_keys, 1)
         ]
-        
+
         if view_mode == "🔍 Single Case Deep-Dive":
             chosen_label = st.selectbox(
                 "Choose Patient Consultation Case:",
@@ -1093,44 +1214,36 @@ elif mode == "⚖️ 11-Report Benchmark Comparison":
             )
             case_idx = case_options.index(chosen_label)
             selected_k = case_keys[case_idx]
-            
-            gt_entry = comp_data[selected_k].get("ground_truth", {})
-            llm_entry = comp_data[selected_k].get("llm_prediction", {})
-            
-            _render_side_by_side_comparison(selected_k, gt_entry, llm_entry, is_embedded=False)
-            
+            _render_three_way_comparison(selected_k, comp_data[selected_k], is_embedded=False)
+
         else:
-            # Accordion view: all 11 cases sequentially
-            for i in range(1, 12):
-                k = f"process_{i}"
-                if k in comp_data:
-                    gt_entry = comp_data[k].get("ground_truth", {})
-                    llm_entry = comp_data[k].get("llm_prediction", {})
-                    short_gt = gt_entry.get("primary_diagnosis", "")[:50]
-                    
-                    with st.expander(f"🏥 Process {i} — {short_gt}", expanded=(i == 1)):
-                        _render_side_by_side_comparison(k, gt_entry, llm_entry, is_embedded=False)
-                        
+            for k in case_keys:
+                entry = comp_data[k]
+                cno = entry.get("case_no", k)
+                short_doc = entry.get("doctor_ground_truth", {}).get("primary_diagnosis", "")[:60]
+                with st.expander(f"🏥 Case {int(cno):02d} ({k}) — Doctor: {short_doc}", expanded=(int(cno) == 1)):
+                    _render_three_way_comparison(k, entry, is_embedded=False)
+
         st.markdown("---")
-        
+
         # 4. Downloads & Reports
         st.subheader("📥 Export Benchmark Reports")
         d_col1, d_col2 = st.columns(2)
         with d_col1:
             st.download_button(
-                label="⬇️ Download Full Benchmark JSON (All 11 Cases)",
+                label="⬇️ Download Full 3-Way Benchmark JSON (All 11 Cases)",
                 data=json.dumps(comp_data, indent=2, ensure_ascii=False),
                 file_name="diagnosis_comparison_11_cases.json",
                 mime="application/json",
                 key="dl_btn_all_11_json"
             )
         with d_col2:
-            html_path = os.path.abspath(os.path.join(PROJECT_ROOT, "..", "Diagnosis", "diagnosis_comparison.html"))
+            html_path = _get_diagnosis_file_path("diagnosis_comparison.html")
             if os.path.exists(html_path):
                 with open(html_path, 'r', encoding='utf-8') as hf:
                     html_content = hf.read()
                 st.download_button(
-                    label="⬇️ Download Standalone HTML Benchmark Report",
+                    label="⬇️ Download Standalone 3-Way HTML Benchmark Report",
                     data=html_content,
                     file_name="diagnosis_comparison_report.html",
                     mime="text/html",
@@ -1257,7 +1370,7 @@ elif mode == "🚀 Process Dialogue":
                     
                     try:
                         # Setup output directory
-                        persistent_output_dir = os.path.abspath(f"results/process_{current_dialogue_idx}")
+                        persistent_output_dir = str(CANONICAL_RESULTS_DIR / f"process_{current_dialogue_idx}")
                         os.makedirs(persistent_output_dir, exist_ok=True)
                         
                         # Clear previous results to prevent accumulation across runs
@@ -1403,7 +1516,7 @@ if mode == "🔄 Batch Rerun":
     with col_a:
         output_base = st.text_input(
             "📂 Output base directory:",
-            value=os.path.abspath("results"),
+            value=str(CANONICAL_RESULTS_DIR),
             help="Base directory where output folders will be created"
         )
     
@@ -1415,7 +1528,7 @@ if mode == "🔄 Batch Rerun":
         )
     
     # Input file
-    input_file = os.path.abspath("results/processed_inputs.txt")
+    input_file = str(CANONICAL_RESULTS_DIR / "processed_inputs.txt")
     
     if not os.path.exists(input_file):
         st.error(f"❌ Input file not found: `{input_file}`")
