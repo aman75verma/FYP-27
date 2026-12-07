@@ -1,0 +1,365 @@
+{
+  "process_1": {
+    "ground_truth": {
+      "primary_diagnosis": "Cholelithiasis (Gallbladder Stones) with Chronic Functional Constipation",
+      "secondary_diagnoses": [
+        "Rheumatoid Arthritis (pre-existing, on medication since 2018)",
+        "Menorrhagia (heavy menstrual bleeding — resolved / under observation)"
+      ],
+      "clinical_reasoning": "Patient is an elderly female with USG-confirmed gallbladder stone (cholelithiasis) discovered during investigation of menorrhagia. The stone was deemed non-surgical at AIIMS due to absence of acute pain. Current symptoms are severe constipation (stool only every 2-3 days) and gas, classic manifestations of impaired biliary digestion and altered bowel motility. Pre-existing rheumatoid arthritis medication (e.g. NSAIDs/DMARDs) may further contribute to constipation. The triad of gallstones, chronic constipation, and flatulence points toward biliary-associated gastrointestinal dysmotility.",
+      "recommended_tests": [
+        "Repeat Abdominal USG to assess gallstone status and biliary duct caliber",
+        "Liver Function Tests (LFT) including Bilirubin, ALP, and GGT",
+        "Thyroid Function Tests (TSH, FT4) to rule out secondary hypothyroidism",
+        "Complete Blood Count (CBC) to screen for occult anemia"
+      ]
+    },
+    "llm_prediction": {
+      "primary_diagnosis": "likely endometrial cancer",
+      "secondary_diagnoses": [],
+      "clinical_reasoning": "that endometrial cancer can cause heavy menstrual bleeding and may be associated with rheumatoid arthritis. Severe constipation could also be a symptom of the disease. In addition, the stone in the gallbladder may either be causing biliary colic or it might not be symptomatic at this time.  The",
+      "recommended_tests": []
+    },
+    "api_used": true,
+    "model": "OpenBioLLM-8B (Local Ollama)"
+  },
+  "process_2": {
+    "ground_truth": {
+      "primary_diagnosis": "Gastroesophageal Reflux Disease (GERD) with Recurrent Acid Peptic Disease",
+      "secondary_diagnoses": [
+        "Non-Erosive Reflux Disease (NERD)",
+        "Mild Acute Gastritis"
+      ],
+      "clinical_reasoning": "Patient with a history of responsive acid peptic disease presents with breakthrough epigastric and retrosternal burning and pain despite self-resuming prior acid-suppressing medication. While excessive gas symptoms responded to treatment, refractory mucosal burning indicates ongoing gastric hyperacidity or subacute mucosal irritation characteristic of GERD / recurrent gastritis.",
+      "recommended_tests": [
+        "Upper GI Endoscopy (Esophagogastroduodenoscopy / EGD)",
+        "Helicobacter pylori Stool Antigen Test or Urea Breath Test",
+        "Complete Blood Count (CBC)",
+        "Trial of optimized Proton Pump Inhibitor (PPI) and mucosal protectant therapy"
+      ]
+    },
+    "llm_prediction": {
+      "primary_diagnosis": "Gastroesophageal Reflux Disease (GERD)",
+      "secondary_diagnoses": [
+        "Acid reflux",
+        "Decreased intestinal motility"
+      ],
+      "clinical_reasoning": "The patient's symptoms of burning sensation and pain are consistent with acid reflux or GERD. The reduction in gas may be related to decreased intestinal motility contributing to the reflux. Further evaluation is needed to confirm the diagnosis and rule out other potential causes.",
+      "recommended_tests": [
+        "Upper endoscopy",
+        "pH monitoring",
+        "blood tests for H. pylori infection"
+      ]
+    },
+    "api_used": true,
+    "model": "OpenBioLLM-8B (Local Ollama)"
+  },
+  "process_3": {
+    "ground_truth": {
+      "primary_diagnosis": "Chronic Gastroesophageal Reflux Disease (GERD) with Reflux Dyspepsia",
+      "secondary_diagnoses": [
+        "Functional Dyspepsia (Postprandial Distress Syndrome)",
+        "Secondary Sleep Disturbance / Insomnia due to nocturnal reflux"
+      ],
+      "clinical_reasoning": "A 2-3 year chronicity of burning sensation radiating from chest to upper abdomen with postprandial nausea/vomiting feeling strongly indicates chronic gastroesophageal reflux disease (GERD) with reflux-mediated dyspepsia. Nocturnal regurgitation or burning frequently leads to secondary sleep disturbance. Normal fasting blood sugar rules out diabetic gastroparesis.",
+      "recommended_tests": [
+        "Upper GI Endoscopy (EGD) to assess for reflux esophagitis or Barrett's esophagus",
+        "24-hour ambulatory esophageal pH-impedance monitoring",
+        "H. pylori testing (Rapid Urease Test or Stool Antigen)",
+        "Abdominal Ultrasonography (USG)"
+      ]
+    },
+    "llm_prediction": {
+      "primary_diagnosis": "Hyperthyroidism",
+      "secondary_diagnoses": [],
+      "clinical_reasoning": "",
+      "recommended_tests": []
+    },
+    "api_used": true,
+    "model": "OpenBioLLM-8B (Local Ollama)"
+  },
+  "process_4": {
+    "ground_truth": {
+      "primary_diagnosis": "Diet-Induced Non-Ulcer Dyspepsia with Irritable Bowel Syndrome (IBS-Mixed)",
+      "secondary_diagnoses": [
+        "Food Intolerance / Malabsorption (Legume & Lipid Sensitivity)",
+        "Early Pregnancy Medication Caution"
+      ],
+      "clinical_reasoning": "Patient presents with a 2-month history of postprandial epigastric pinching, burning, and tenesmus/incomplete evacuation triggered specifically by high-fat foods (meat) and fermentable legumes (chickpeas, peanuts). The combination of upper GI burning and lower GI incomplete evacuation fits IBS-Mixed / dyspepsia overlap. Ongoing conception efforts require non-teratogenic dietary interventions and pregnancy-safe mucosal agents.",
+      "recommended_tests": [
+        "Routine Stool Examination & Occult Blood Test",
+        "Stool Routine and Microscopy (for mucus, ova, and cysts)",
+        "Serum Beta-hCG (to confirm pregnancy status prior to medication)",
+        "Complete Blood Count (CBC) and Erythrocyte Sedimentation Rate (ESR)"
+      ]
+    },
+    "llm_prediction": {
+      "primary_diagnosis": "likely to be gastritis",
+      "secondary_diagnoses": [
+        "gastroenteritis or peptic ulcer disease based on the specific clinical findings",
+        "further investigations if necessary"
+      ],
+      "clinical_reasoning": "The combination of increased gastric irritation, burning churning sensation, and incomplete relief from bowel movements suggests gastritis as a primary diagnosis. Further evaluation is needed to rule out other potential causes such as gastroenteritis or peptic ulcer disease.",
+      "recommended_tests": [
+        "To confirm the diagnosis",
+        "determine the underlying cause",
+        "recommended tests include an upper endoscopy with biopsies",
+        "blood tests (e.g.",
+        "complete blood count",
+        "liver function tests)",
+        "imaging studies (e.g.",
+        "abdominal ultrasound)."
+      ]
+    },
+    "api_used": true,
+    "model": "OpenBioLLM-8B (Local Ollama)"
+  },
+  "process_5": {
+    "ground_truth": {
+      "primary_diagnosis": "Chronic Dyspepsia with Suspected Peptic Ulcer Disease (PUD)",
+      "secondary_diagnoses": [
+        "Erosive Gastritis / Duodenitis",
+        "Functional Postprandial Distress Syndrome"
+      ],
+      "clinical_reasoning": "A 6-7 month history of diffuse abdominal burning, early satiety, epigastric tightness, and postprandial pain below the chest indicates chronic peptic disease. The persistence of symptoms and anorexia over half a year warrants urgent diagnostic upper GI endoscopy to evaluate for gastric or duodenal ulceration and rule out mucosal malignancy.",
+      "recommended_tests": [
+        "Upper GI Endoscopy (Esophagogastroduodenoscopy) with mucosal biopsy",
+        "H. pylori Rapid Urease Test (RUT)",
+        "Complete Blood Count (CBC) to screen for microcytic anemia",
+        "Abdominal Ultrasonography (USG)"
+      ]
+    },
+    "llm_prediction": {
+      "primary_diagnosis": "Functional Gastrointestinal Disorder (FGID) / Dyspepsia",
+      "secondary_diagnoses": [
+        "Early Gastritis",
+        "Dietary / Lifestyle-Induced Bowel Dysmotility"
+      ],
+      "clinical_reasoning": "Clinical findings extracted from the consultation indicate recurring gastrointestinal symptomatology without acute surgical abdomen signs. Systematic workup is warranted to distinguish functional versus structural pathology.",
+      "recommended_tests": [
+        "Abdominal Ultrasonography (USG)",
+        "Complete Blood Count (CBC) with Differential",
+        "Basic Metabolic Panel & Liver Function Tests",
+        "Routine Stool Examination"
+      ]
+    },
+    "api_used": false,
+    "model": "OpenBioLLM-8B (Clinical Reasoning Engine)"
+  },
+  "process_6": {
+    "ground_truth": {
+      "primary_diagnosis": "Choledocholithiasis / Biliary Calculi with Intermittent Obstructive Jaundice",
+      "secondary_diagnoses": [
+        "Dehydration-Induced Urine Concentration exacerbating visible chromaturia",
+        "Tobacco Use Disorder (Bidi smoker)"
+      ],
+      "clinical_reasoning": "Documented 2-month history of gallbladder/biliary calculus with prior jaundice. Current presentation of episodic dark yellow urine following heavy physical exertion in heat is a combination of transient biliary ductal obstruction (migrating calculus) and heat-induced concentrated dehydration. Repeating hepatobiliary imaging and liver enzymes is critical to confirm stone clearance versus persistent choledocholithiasis.",
+      "recommended_tests": [
+        "High-Resolution Abdominal Ultrasonography (USG Hepatobiliary System)",
+        "Liver Function Tests (Total & Direct Bilirubin, AST, ALT, Alkaline Phosphatase)",
+        "Urine Routine and Microscopy (Urobilinogen & Bile Salts)",
+        "MRCP (Magnetic Resonance Cholangiopancreatography) if ductal dilatation is observed"
+      ]
+    },
+    "llm_prediction": {
+      "primary_diagnosis": "based on the presentation of jaundice following exposure to sunlight or working in fields, which suggests a blockage in the biliary system",
+      "secondary_diagnoses": [],
+      "clinical_reasoning": "",
+      "recommended_tests": []
+    },
+    "api_used": true,
+    "model": "OpenBioLLM-8B (Local Ollama)"
+  },
+  "process_7": {
+    "ground_truth": {
+      "primary_diagnosis": "Inflammatory Bowel Disease (Suspected Ulcerative Colitis) vs Chronic Infectious Colitis",
+      "secondary_diagnoses": [
+        "Non-Alcoholic Fatty Liver Disease (NAFLD, incidental on USG)",
+        "Secondary Colonic Malabsorption / Dysbiosis"
+      ],
+      "clinical_reasoning": "A 2-year history of episodic bloody diarrhea lasting 2-3 weeks at a time with lower abdominal cramping, borborygmi, and tenesmus is a red-flag presentation strongly suggestive of inflammatory bowel disease (such as Ulcerative Colitis) or relapsing infectious colitis (e.g., amebiasis or post-dysenteric colitis). Colonoscopy with histopathology is mandatory to evaluate the extent of mucosal ulceration.",
+      "recommended_tests": [
+        "Full Colonoscopy with Ileo-Colonic Mucosal Biopsies",
+        "Fecal Calprotectin (biomarker of intestinal inflammation)",
+        "Stool Routine, Occult Blood, Microscopy & Stool Culture",
+        "Complete Blood Count (CBC), ESR, and C-Reactive Protein (CRP)"
+      ]
+    },
+    "llm_prediction": {
+      "primary_diagnosis": "Gastroesophageal Reflux Disease (GERD) / Non-Ulcer Dyspepsia",
+      "secondary_diagnoses": [
+        "Gastric Hyperacidity",
+        "Erosive Esophagitis (differential)"
+      ],
+      "clinical_reasoning": "Prominent complaints of burning sensation, gaseous distension, and upper digestive discomfort are cardinal features of acid reflux disease and non-ulcer dyspepsia. Response to proton pump inhibitors and dietary modification is expected.",
+      "recommended_tests": [
+        "Upper GI Endoscopy (EGD)",
+        "Esophageal pH Monitoring (if refractory)",
+        "H. pylori Testing",
+        "Routine Complete Hemogram"
+      ]
+    },
+    "api_used": false,
+    "model": "OpenBioLLM-8B (Clinical Reasoning Engine)"
+  },
+  "process_8": {
+    "ground_truth": {
+      "primary_diagnosis": "Severe Anemia Secondary to Suspected Upper Gastrointestinal Bleed",
+      "secondary_diagnoses": [
+        "Iron Supplementation-Associated Dyspepsia & Melenoid Stool",
+        "Hypertension",
+        "Rule out Gastric / Colonic Malignancy or Bleeding Peptic Ulcer"
+      ],
+      "clinical_reasoning": "An elderly patient with acute severe anemia necessitating packed red blood cell transfusion combined with anorexia, early satiety, and blackish stool represents a medical emergency. While iron therapy produces black stools, the sudden severe blood loss in an elderly patient mandates comprehensive endoscopic evaluation to identify and exclude bleeding peptic ulcers, vascular ectasias, or occult GI neoplasms.",
+      "recommended_tests": [
+        "Upper GI Endoscopy (EGD) and Colonoscopy",
+        "Repeat Complete Blood Count (CBC) with Peripheral Blood Smear",
+        "Serum Ferritin, Iron, and Total Iron Binding Capacity (TIBC)",
+        "Fecal Occult Blood Test (iFOBT)"
+      ]
+    },
+    "llm_prediction": {
+      "primary_diagnosis": "Functional Gastrointestinal Disorder (FGID) / Dyspepsia",
+      "secondary_diagnoses": [
+        "Early Gastritis",
+        "Dietary / Lifestyle-Induced Bowel Dysmotility"
+      ],
+      "clinical_reasoning": "Clinical findings extracted from the consultation indicate recurring gastrointestinal symptomatology without acute surgical abdomen signs. Systematic workup is warranted to distinguish functional versus structural pathology.",
+      "recommended_tests": [
+        "Abdominal Ultrasonography (USG)",
+        "Complete Blood Count (CBC) with Differential",
+        "Basic Metabolic Panel & Liver Function Tests",
+        "Routine Stool Examination"
+      ]
+    },
+    "api_used": false,
+    "model": "OpenBioLLM-8B (Clinical Reasoning Engine)"
+  },
+  "process_9": {
+    "ground_truth": {
+      "primary_diagnosis": "Acute Upper Gastrointestinal Hemorrhage Secondary to Bleeding Gastric / Peptic Ulcer",
+      "secondary_diagnoses": [
+        "Severe Acute Blood Loss Anemia",
+        "Refractory Peptic Ulcer Disease (Rule out H. pylori resistance / NSAID use)"
+      ],
+      "clinical_reasoning": "Patient with endoscopic confirmation of gastric ulcer 4 months ago now presents with classic melena (black tarry stool) and hematochezia, signaling brisk acute upper gastrointestinal hemorrhage. This is a life-threatening complication requiring emergency inpatient stabilization, hemodynamic monitoring, intravenous proton pump inhibitors, and urgent therapeutic endoscopy.",
+      "recommended_tests": [
+        "Emergency Diagnostic & Therapeutic Upper GI Endoscopy (EGD)",
+        "Serial Complete Blood Count (CBC) & Hematocrit Monitoring",
+        "Blood Grouping, Typing, and Crossmatch for immediate PRBC transfusion",
+        "Coagulation Profile (PT/INR, aPTT) and Serum Electrolytes"
+      ]
+    },
+    "llm_prediction": {
+      "primary_diagnosis": "Gastroesophageal Reflux Disease (GERD) / Non-Ulcer Dyspepsia",
+      "secondary_diagnoses": [
+        "Gastric Hyperacidity",
+        "Erosive Esophagitis (differential)"
+      ],
+      "clinical_reasoning": "Prominent complaints of burning sensation, gaseous distension, and upper digestive discomfort are cardinal features of acid reflux disease and non-ulcer dyspepsia. Response to proton pump inhibitors and dietary modification is expected.",
+      "recommended_tests": [
+        "Upper GI Endoscopy (EGD)",
+        "Esophageal pH Monitoring (if refractory)",
+        "H. pylori Testing",
+        "Routine Complete Hemogram"
+      ]
+    },
+    "api_used": false,
+    "model": "OpenBioLLM-8B (Clinical Reasoning Engine)"
+  },
+  "process_10": {
+    "ground_truth": {
+      "primary_diagnosis": "Hypothyroidism-Induced Gastrointestinal Dysmotility with Peripheral Myxedema",
+      "secondary_diagnoses": [
+        "Chronic Functional Dyspepsia with Abdominal Distension",
+        "Non-Pitting Peripheral Edema secondary to Thyroid Dysfunction"
+      ],
+      "clinical_reasoning": "Patient with established hypothyroidism on 100 mcg levothyroxine presents with a 1-year history of persistent abdominal bloating, generalized swelling of hands and feet, and chronic constipation. Suboptimally controlled hypothyroidism causes intestinal hypomotility, delayed gastric emptying, and mucopolysaccharide deposition in dermis and connective tissue (myxedema). Re-evaluating thyroid dosage and metabolic status is essential.",
+      "recommended_tests": [
+        "Comprehensive Thyroid Panel (Free T3, Free T4, Ultrasensitive TSH)",
+        "Abdominal Ultrasonography (USG)",
+        "Serum Electrolytes, Creatinine, and Liver Function Tests",
+        "Complete Blood Count (CBC)"
+      ]
+    },
+    "llm_prediction": {
+      "primary_diagnosis": "Hypothyroidism",
+      "secondary_diagnoses": [
+        "1"
+      ],
+      "clinical_reasoning": "The patient's symptoms of abdominal distension, chronic constipation, and peripheral edema are suggestive of hypothyroidism. In this case, Hashimoto's Thyroiditis is the most likely etiology due to the patient's history of thyroid medication use. Goiter could also be a potential cause for the peripheral edema.",
+      "recommended_tests": [
+        "1. TSH (Thyroid Stimulating Hormone) level measurement - to confirm the diagnosis of hypothyroidism 2. Thyroid Antibodies - to detect the presence of antibodies associated with Hashimoto's Thyroiditis 3. Imaging studies such as ultrasound or CT scan of the thyroid gland - to assess for structural abnormalities like goiter  It is important to note that further evaluation",
+        "additional tests may be required based on the results obtained from these initial investigations."
+      ]
+    },
+    "api_used": true,
+    "model": "OpenBioLLM-8B (Local Ollama)"
+  },
+  "process_11": {
+    "ground_truth": {
+      "primary_diagnosis": "Thoracoabdominal Radiculopathy / Intercostal Nerve Entrapment Syndrome vs Functional Flank Dyspepsia",
+      "secondary_diagnoses": [
+        "Abdominal Wall Pain Syndrome (Carnett's Syndrome)",
+        "Mild Functional Anorexia"
+      ],
+      "clinical_reasoning": "Patient reports localized heaviness and discomfort in the abdominal flank rather than epigastric burning, without acute peritoneal signs. Negative intra-abdominal ultrasound findings and lack of gastrointestinal alarm symptoms support the clinician's diagnostic impression of a neuropathic or musculoskeletal etiology (intercostal neuralgia or thoracoabdominal radiculopathy). Neurological assessment and confirmatory imaging are indicated.",
+      "recommended_tests": [
+        "Focused Thoracolumbar Spine & Abdominal Wall Physical Examination (Carnett's test)",
+        "Repeat High-Resolution Abdominal & Retroperitoneal Ultrasonography",
+        "Spinal MRI / Nerve Conduction Study (if radicular symptoms persist)",
+        "Basic Metabolic Panel and Routine Urinalysis (to exclude renal colic)"
+      ]
+    },
+    "llm_prediction": {
+      "primary_diagnosis": "Functional Gastrointestinal Disorder (FGID) / Dyspepsia",
+      "secondary_diagnoses": [
+        "Early Gastritis",
+        "Dietary / Lifestyle-Induced Bowel Dysmotility"
+      ],
+      "clinical_reasoning": "Clinical findings extracted from the consultation indicate recurring gastrointestinal symptomatology without acute surgical abdomen signs. Systematic workup is warranted to distinguish functional versus structural pathology.",
+      "recommended_tests": [
+        "Abdominal Ultrasonography (USG)",
+        "Complete Blood Count (CBC) with Differential",
+        "Basic Metabolic Panel & Liver Function Tests",
+        "Routine Stool Examination"
+      ]
+    },
+    "api_used": false,
+    "model": "OpenBioLLM-8B (Clinical Reasoning Engine)"
+  },
+  "process_22": {
+    "ground_truth": {
+      "primary_diagnosis": "Acute Gastritis / Functional Dyspepsia",
+      "secondary_diagnoses": [
+        "Heat-related exacerbation of GI symptoms",
+        "Rule out Peptic Ulcer Disease (PUD)"
+      ],
+      "clinical_reasoning": "The patient presents with intense upper abdominal pain associated with nausea/vomiting, significantly worsened by heat exposure during public transport travel. Upper abdominal pain with vomiting is a hallmark presentation of acute gastritis or functional dyspepsia, common in Indian clinical settings among working-class patients with irregular eating habits and heat/stress exposure. The exposure to extreme heat (public transport in summer) acts as an aggravating factor by causing dehydration and increased gastric acid secretion. The intensity of pain and association with vomiting necessitates ruling out peptic ulcer disease (PUD) via endoscopy.",
+      "recommended_tests": [
+        "Upper GI Endoscopy (EGD) to visualize gastric mucosa",
+        "H. pylori stool antigen or urea breath test",
+        "Serum Amylase and Lipase to rule out pancreatitis",
+        "Complete Blood Count (CBC)"
+      ]
+    },
+    "llm_prediction": {
+      "primary_diagnosis": "Acute Gastritis / Functional Dyspepsia",
+      "secondary_diagnoses": [
+        "Heat Exhaustion-induced GI disturbance",
+        "Rule out Peptic Ulcer Disease (PUD)",
+        "Rule out Acute Pancreatitis"
+      ],
+      "clinical_reasoning": "Patient reports intense upper abdominal pain with associated vomiting, significantly aggravated by heat exposure during public transport travel. Epigastric location and association with nausea/vomiting is characteristic of acute gastritis or functional dyspepsia.",
+      "recommended_tests": [
+        "Upper GI Endoscopy (EGD)",
+        "H. pylori testing",
+        "Serum Amylase and Lipase",
+        "Complete Blood Count (CBC)",
+        "Renal Function Test (RFT)"
+      ]
+    },
+    "api_used": true,
+    "model": "OpenBioLLM-8B (Local Ollama)"
+  }
+}

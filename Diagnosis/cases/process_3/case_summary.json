@@ -1,0 +1,32 @@
+{
+  "process_id": "process_3",
+  "dialogue_index": 3,
+  "transcript_summary": {
+    "num_characters": 900,
+    "preview": "Doctor: please tell me whats the problem ? Patient: burning sensation in the stomach Doctor: Which area ? Patient: From ..."
+  },
+  "ground_truth": {
+    "primary_diagnosis": "Chronic Gastroesophageal Reflux Disease (GERD) with Reflux Dyspepsia",
+    "secondary_diagnoses": [
+      "Functional Dyspepsia (Postprandial Distress Syndrome)",
+      "Secondary Sleep Disturbance / Insomnia due to nocturnal reflux"
+    ],
+    "clinical_reasoning": "A 2-3 year chronicity of burning sensation radiating from chest to upper abdomen with postprandial nausea/vomiting feeling strongly indicates chronic gastroesophageal reflux disease (GERD) with reflux-mediated dyspepsia. Nocturnal regurgitation or burning frequently leads to secondary sleep disturbance. Normal fasting blood sugar rules out diabetic gastroparesis.",
+    "recommended_tests": [
+      "Upper GI Endoscopy (EGD) to assess for reflux esophagitis or Barrett's esophagus",
+      "24-hour ambulatory esophageal pH-impedance monitoring",
+      "H. pylori testing (Rapid Urease Test or Stool Antigen)",
+      "Abdominal Ultrasonography (USG)"
+    ]
+  },
+  "openllm_prediction": {
+    "primary_diagnosis": "Hyperthyroidism",
+    "secondary_diagnoses": [],
+    "clinical_reasoning": "",
+    "recommended_tests": []
+  },
+  "model_metadata": {
+    "model": "OpenBioLLM-8B (Local Ollama)",
+    "api_used": true
+  }
+}

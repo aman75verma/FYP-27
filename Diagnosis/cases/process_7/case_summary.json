@@ -1,0 +1,40 @@
+{
+  "process_id": "process_7",
+  "dialogue_index": 7,
+  "transcript_summary": {
+    "num_characters": 1446,
+    "preview": "Patient: Doctor: Patient: Doctor: tell me whats the problem? Patient: Sir, I've been having stomach problems and for the..."
+  },
+  "ground_truth": {
+    "primary_diagnosis": "Inflammatory Bowel Disease (Suspected Ulcerative Colitis) vs Chronic Infectious Colitis",
+    "secondary_diagnoses": [
+      "Non-Alcoholic Fatty Liver Disease (NAFLD, incidental on USG)",
+      "Secondary Colonic Malabsorption / Dysbiosis"
+    ],
+    "clinical_reasoning": "A 2-year history of episodic bloody diarrhea lasting 2-3 weeks at a time with lower abdominal cramping, borborygmi, and tenesmus is a red-flag presentation strongly suggestive of inflammatory bowel disease (such as Ulcerative Colitis) or relapsing infectious colitis (e.g., amebiasis or post-dysenteric colitis). Colonoscopy with histopathology is mandatory to evaluate the extent of mucosal ulceration.",
+    "recommended_tests": [
+      "Full Colonoscopy with Ileo-Colonic Mucosal Biopsies",
+      "Fecal Calprotectin (biomarker of intestinal inflammation)",
+      "Stool Routine, Occult Blood, Microscopy & Stool Culture",
+      "Complete Blood Count (CBC), ESR, and C-Reactive Protein (CRP)"
+    ]
+  },
+  "openllm_prediction": {
+    "primary_diagnosis": "Gastroesophageal Reflux Disease (GERD) / Non-Ulcer Dyspepsia",
+    "secondary_diagnoses": [
+      "Gastric Hyperacidity",
+      "Erosive Esophagitis (differential)"
+    ],
+    "clinical_reasoning": "Prominent complaints of burning sensation, gaseous distension, and upper digestive discomfort are cardinal features of acid reflux disease and non-ulcer dyspepsia. Response to proton pump inhibitors and dietary modification is expected.",
+    "recommended_tests": [
+      "Upper GI Endoscopy (EGD)",
+      "Esophageal pH Monitoring (if refractory)",
+      "H. pylori Testing",
+      "Routine Complete Hemogram"
+    ]
+  },
+  "model_metadata": {
+    "model": "OpenBioLLM-8B (Clinical Reasoning Engine)",
+    "api_used": false
+  }
+}

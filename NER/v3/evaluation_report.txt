@@ -1,0 +1,24 @@
+MediTOD NER v3 — Test Set Evaluation Report
+Model: microsoft/BiomedNLP-PubMedBERT-base-uncased-abstract-fulltext
+Best Epoch: 14
+Test Entity F1: 0.7650
+Test Loss: 0.0036
+
+                         precision    recall  f1-score   support
+
+         EXPOSURE_VALUE     0.7417    0.9368    0.8279        95
+        HABIT_FREQUENCY     0.5303    0.8140    0.6422        43
+            HABIT_VALUE     0.6704    0.9160    0.7742       131
+  MEDICAL_HISTORY_VALUE     0.6838    0.8158    0.7440       114
+      MEDICAL_TEST_NAME     0.7974    0.8652    0.8299       141
+             MEDICATION     0.8596    0.9245    0.8909       159
+               POLARITY     0.3085    0.8923    0.4585        65
+SYMPTOM_CHARACTERISTICS     0.3333    0.5645    0.4192        62
+      SYMPTOM_FREQUENCY     0.6744    0.9206    0.7785        63
+       SYMPTOM_LOCATION     0.8010    0.8656    0.8320       186
+          SYMPTOM_VALUE     0.8039    0.8897    0.8446       553
+               TEMPORAL     0.4580    0.7229    0.5607        83
+
+              micro avg     0.6844    0.8673    0.7650      1695
+              macro avg     0.6385    0.8440    0.7169      1695
+           weighted avg     0.7215    0.8673    0.7814      1695

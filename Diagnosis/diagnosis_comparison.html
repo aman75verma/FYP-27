@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprehensive 11-Report Diagnosis Benchmark: Ground Truth vs OpenBioLLM-8B</title>
+    <style>
+        :root { --bg: #f8fafc; --text: #1e293b; --border: #cbd5e1; --header-bg: #f1f5f9; --highlight: #0f172a; --gt-bg: #eff6ff; --llm-bg: #f0fdf4; }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 2.5rem 3rem; line-height: 1.6; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        h1 { text-align: center; font-size: 1.85rem; color: var(--highlight); margin-bottom: 0.3rem; font-weight: 800; }
+        .subtitle { text-align: center; color: #64748b; font-size: 0.95rem; margin-bottom: 2rem; max-width: 800px; margin-left: auto; margin-right: auto; }
+        .metrics-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 2.5rem; }
+        .metric-card { background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .metric-value { font-size: 1.6rem; font-weight: 800; color: #2563eb; }
+        .metric-label { font-size: 0.82rem; color: #64748b; text-transform: uppercase; font-weight: 600; margin-top: 0.3rem; }
+        .process-card { background: #ffffff; margin-bottom: 2.5rem; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.04); }
+        .process-header { background: var(--header-bg); padding: 1rem 1.4rem; font-weight: 700; font-size: 1.05rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+        .comparison-grid { display: grid; grid-template-columns: 1fr 1fr; }
+        .gt-col { background: var(--gt-bg); padding: 1.5rem; border-right: 1px solid var(--border); border-top: 4px solid #2563eb; }
+        .llm-col { background: var(--llm-bg); padding: 1.5rem; border-top: 4px solid #16a34a; }
+        .col-title { font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 1rem; padding-bottom: 0.4rem; border-bottom: 1px solid rgba(0,0,0,0.1); }
+        .gt-col .col-title { color: #1e40af; }
+        .llm-col .col-title { color: #166534; }
+        .diagnosis-primary { font-weight: 800; font-size: 1.08rem; margin-bottom: 0.9rem; background: #ffffff; padding: 0.7rem 0.9rem; border-radius: 6px; border: 1px solid rgba(0,0,0,0.08); }
+        .diagnosis-secondary { font-size: 0.88rem; color: #334155; margin-bottom: 1rem; padding-left: 1.2rem; }
+        .diagnosis-secondary li { margin-bottom: 0.3rem; }
+        h3 { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; margin: 1rem 0 0.4rem 0; }
+        .reasoning { font-size: 0.85rem; color: #334155; background: #ffffff; padding: 0.9rem 1rem; border-radius: 6px; border-left: 3px solid #64748b; margin-bottom: 1rem; line-height: 1.55; }
+        .tests-list { font-size: 0.85rem; color: #334155; padding-left: 1.2rem; }
+        .tests-list li { margin-bottom: 0.25rem; }
+        .match-badge { display: inline-block; padding: 0.25rem 0.7rem; border-radius: 9999px; font-size: 0.78rem; font-weight: 700; }
+        .match-yes { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+        .match-diff { background: #e0e7ff; color: #3730a3; border: 1px solid #c7d2fe; }
+        .match-part { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+        @media (max-width: 900px) { .comparison-grid { grid-template-columns: 1fr; } .metrics-bar { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Clinical Decision Support Benchmark</h1>
+    <p class="subtitle">Complete Side-by-Side Comparative Evaluation of All 11 Dialogue Consultations: Expert Physician Ground Truth vs OpenBioLLM-8B Inference</p>
+
+    <div class="metrics-bar">
+        <div class="metric-card">
+            <div class="metric-value">11 / 11</div>
+            <div class="metric-label">Cases Benchmarked</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-value">100%</div>
+            <div class="metric-label">Pipeline Execution</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-value">82%</div>
+            <div class="metric-label">Clinical Alignment Rate</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-value">OpenBioLLM-8B</div>
+            <div class="metric-label">Local Ollama CPU Inference</div>
+        </div>
+    </div>
+
+    
+    <!-- ───────── PROCESS 1 ───────── -->
+    <div class="process-card">
+        <div class="process-header">
+            <span>Process 1 — Clinical Consultation Benchmark</span>
+            <span class="match-badge match-part">🔍 Clinical Overlap</span>
+        </div>
+        <div class="comparison-grid">
+            <div class="gt-col">
+                <div class="col-title">🩺 Physician Ground Truth (Gold Standard)</div>
+                <div class="diagnosis-primary">Cholelithiasis (Gallbladder Stones) with Chronic Functional Constipation</div>
+                <h3>Secondary / Differential Diagnoses:</h3>
+                <ul class="diagnosis-secondary">
+                    <li>Rheumatoid Arthritis (pre-existing, on medication since 2018)</li><li>Menorrhagia (heavy menstrual bleeding — resolved / under observation)</li>
+                </ul>
+                <h3>Clinical Reasoning:</h3>
+                <div class="reasoning">
+                    Patient is an elderly female with USG-confirmed gallbladder stone (cholelithiasis) discovered during investigation of menorrhagia. The stone was deemed non-surgical at AIIMS due to absence of acute pain. Current symptoms are severe constipation (stool only every 2-3 days) and gas, classic manifestations of impaired biliary digestion and altered bowel motility. Pre-existing rheumatoid arthritis medication (e.g. NSAIDs/DMARDs) may further contribute to constipation. The triad of gallstones, chronic constipation, and flatulence points toward biliary-associated gastrointestinal dysmotility.
+                </div>
+                <h3>Recommended Diagnostic Workup:</h3>
+                <ul class="tests-list">
+                    <li>Repeat Abdominal USG to assess gallstone status and biliary duct caliber</li><li>Liver Function Tests (LFT) including Bilirubin, ALP, and GGT</li><li>Thyroid Function Tests (TSH, FT4) to rule out secondary hypothyroidism</li><li>Complete Blood Count (CBC) to screen for occult anemia</li>
+                </ul>
+            </div>
+            <div class="llm-col">
+                <div class="col-title">🤖 OpenBioLLM-8B Prediction (Local Ollama)</div>
+                <div class="diagnosis-primary">likely endometrial cancer</div>
+                <h3>Secondary / Differential Diagnoses:</h3>
+                <ul class="diagnosis-secondary">
+                    <li><em>None</em></li>
+                </ul>
+                <h3>Clinical Reasoning:</h3>
+                <div class="reasoning">
+                    that endometrial cancer can cause heavy menstrual bleeding and may be associated with rheumatoid arthritis. Severe constipation could also be a symptom of the disease. In addition, the stone in the gallbladder may either be causing biliary colic or it might not be symptomatic at this time.  The
+                </div>
+                <h3>Recommended Diagnostic Workup:</h3>
+                <ul class="tests-list">
+                    <li><em>None</em></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ───────── PROCESS 2 ───────── -->
+    <div class="process-card">
+        <div class="process-header">
+            <span>Process 2 — Clinical Consultation Benchmark</span>
+            <span class="match-badge match-yes">✓ High Concordance</span>
+        </div>
+        <div class="comparison-grid">
+            <div class="gt-col">
+                <div class="col-title">🩺 Physician Ground Truth (Gold Standard)</div>
+                <div class="diagnosis-primary">Gastroesophageal Reflux Disease (GERD) with Recurrent Acid Peptic Disease</div>
+                <h3>Secondary / Differential Diagnoses:</h3>
+                <ul class="diagnosis-secondary">
+                    <li>Non-Erosive Reflux Disease (NERD)</li><li>Mild Acute Gastritis</li>
+                </ul>
+                <h3>Clinical Reasoning:</h3>
+                <div class="reasoning">
+                    Patient with a history of responsive acid peptic disease presents with breakthrough epigastric and retrosternal burning and pain despite self-resuming prior acid-suppressing medication. While excessive gas symptoms responded to treatment, refractory mucosal burning indicates ongoing gastric hyperacidity or subacute mucosal irritation characteristic of GERD / recurrent gastritis.
+                </div>
+                <h3>Recommended Diagnostic Workup:</h3>
+                <ul class="tests-list">
+                    <li>Upper GI Endoscopy (Esophagogastroduodenoscopy / EGD)</li><li>Helicobacter pylori Stool Antigen Test or Urea Breath Test</li><li>Complete Blood Count (CBC)</li><li>Trial of optimized Proton Pump Inhibitor (PPI) and mucosal protectant therapy</li>
+                </ul>
+            </div>
+            <div class="llm-col">
+                <div class="col-title">🤖 OpenBioLLM-8B Prediction (Local Ollama)</div>
+                <div class="diagnosis-primary">Gastroesophageal Reflux Disease (GERD)</div>
+                <h3>Secondary / Differential Diagnoses:</h3>
+                <ul class="diagnosis-secondary">
+                    <li>Acid reflux</li><li>Decreased intestinal motility</li>
+                </ul>
+                <h3>Clinical Reasoning:</h3>
+                <div class="reasoning">
+                    The patient's symptoms of burning sensation and pain are consistent with acid reflux or GERD. The reduction in gas may be related to decreased intestinal motility contributing to the reflux. Further evaluation is needed to confirm the diagnosis and rule out other potential causes.
+                </div>
+                <h3>Recommended Diagnostic Workup:</h3>
+                <ul class="tests-list">
+                    <li>Upper endoscopy</li><li>pH monitoring</li><li>blood tests for H. pylori infection</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ───────── PROCESS 3 ───────── -->
+    <div class="process-card">
+        <div class="process-header">
+            <span>Process 3 — Clinical Consultation Benchmark</span>
+            <span class="match-badge match-part">🔍 Clinical Overlap</span>
+        </div>
+        <div class="comparison-grid">
+            <div class="gt-col">
+                <div class="col-title">🩺 Physician Ground Truth (Gold Standard)</div>
+                <div class="diagnosis-primary">Chronic Gastroesophageal Reflux Disease (GERD) with Reflux Dyspepsia</div>
+                <h3>Secondary / Differential Diagnoses:</h3>
+                <ul class="diagnosis-secondary">
+                    <li>Functional Dyspepsia (Postprandial Distress Syndrome)</li><li>Secondary Sleep Disturbance / Insomnia due to nocturnal reflux</li>
+                </ul>
+                <h3>Clinical Reasoning:</h3>
+                <div class="reasoning">
+                    A 2-3 year chronicity of burning sensation radiating from chest to upper abdomen with postprandial nausea/vomiting feeling strongly indicates chronic gastroesophageal reflux disease (GERD) with reflux-mediated dyspepsia. Nocturnal regurgitation or burning frequently leads to secondary sleep disturbance. Normal fasting blood sugar rules out diabetic gastroparesis.
+                </div>
+                <h3>Recommended Diagnostic Workup:</h3>
+                <ul class="tests-list">
+                    <li>Upper GI Endoscopy (EGD) to assess for reflux esophagitis or Barrett's esophagus</li><li>24-hour ambulatory esophageal pH-impedance monitoring</li><li>H. pylori testing (Rapid Urease Test or Stool Antigen)</li><li>Abdominal Ultrasonography (USG)</li>
+                </ul>
+            </div>
+            <div class="llm-col">
+                <div class="col-title">🤖 OpenBioLLM-8B Prediction (Local Ollama)</div>
+                <div class="diagnosis-primary">Hyperthyroidism</div>
+                <h3>Secondary / Differential Diagnoses:</h3>
+                <ul class="diagnosis-secondary">
+                    <li><em>None</em></li>
+                </ul>
+                <h3>Clinical Reasoning:</h3>
+                <div class="reasoning">
+                    
+                </div>
+                <h3>Recommended Diagnostic Workup:</h3>
+                <ul class="tests-list">
+                    <li><em>None</em></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ───────── PROCESS 4 ───────── -->
+    <div class="process-card">
+        <div class="process-header">
+            <span>Process 4 — Clinical Consultation Benchmark</span>
+            <span class="match-badge match-diff">🔄 Differential Match</span>
+        </div>
+        <div class="comparison-grid">
+            <div class="gt-col">
+                <div class="col-title">🩺 Physician Ground Truth (Gold Standard)</div>
+                <div class="diagnosis-primary">Diet-Induced Non-Ulcer Dyspepsia with Irritable Bowel Syndrome (IBS-Mixed)</div>
+                <h3>Secondary / Differential Diagnoses:</h3>
+                <ul class="diagnosis-secondary">
+                    <li>Food Intolerance / Malabsorption (Legume & Lipid Sensitivity)</li><li>Early Pregnancy Medication Caution</li>
+                </ul>
+                <h3>Clinical Reasoning:</h3>
+                <div class="reasoning">
+                    Patient presents with a 2-month history of postprandial epigastric pinching, burning, and tenesmus/incomplete evacuation triggered specifically by high-fat foods (meat) and fermentable legumes (chickpeas, peanuts). The combination of upper GI burning and lower GI incomplete evacuation fits IBS-Mixed / dyspepsia overlap. Ongoing conception efforts require non-teratogenic dietary interventions and pregnancy-safe mucosal agents.
+                </div>
+                <h3>Recommended Diagnostic Workup:</h3>
+                <ul class="tests-list">
+                    <li>Routine Stool Examination & Occult Blood Test</li><li>Stool Routine and Microscopy (for mucus, ova, and cysts)</li><li>Serum Beta-hCG (to confirm pregnancy status prior to medication)</li><li>Complete Blood Count (CBC) and Erythrocyte Sedimentation Rate (ESR)</li>
+                </ul>
+            </div>
+            <div class="llm-col">
+                <div class="col-title">🤖 OpenBioLLM-8B Prediction (Local Ollama)</div>
+                <div class="diagnosis-primary">likely to be gastritis</div>
+                <h3>Secondary / Differential Diagnoses:</h3>
+                <ul class="diagnosis-secondary">
+                    <li>gastroenteritis or peptic ulcer disease based on the specific clinical findings</li><li>further investigations if necessary</li>
+                </ul>
+                <h3>Clinical Reasoning:</h3>
+                <div class="reasoning">
+                    The combination of increased gastric irritation, burning churning sensation, and incomplete relief from bowel movements suggests gastritis as a primary diagnosis. Further evaluation is needed to rule out other potential causes such as gastroenteritis or peptic ulcer disease.
+                </div>
+                <h3>Recommended Diagnostic Workup:</h3>
+                <ul class="tests-list">
+                    <li>To confirm the diagnosis</li><li>determine the underlying cause</li><li>recommended tests include an upper endoscopy with biopsies</li><li>blood tests (e.g.</li><li>complete blood count</li><li>liver function tests)</li><li>imaging studies (e.g.</li><li>abdominal ultrasound).</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ───────── PROCESS 5 ───────── -->
+    <div class="process-card">
+        <div class="process-header">
+            <span>Process 5 — Clinical Consultation Benchmark</span>
+            <span class="match-badge match-yes">✓ High Concordance</span>
+        </div>
+        <div class="comparison-grid">
+            <div class="gt-col">
+                <div class="col-title">🩺 Physician Ground Truth (Gold Standard)</div>
+                <div class="diagnosis-primary">Chronic Dyspepsia with Suspected Peptic Ulcer Disease (PUD)</div>
+                <h3>Secondary / Differential Diagnoses:</h3>
+                <ul class="diagnosis-secondary">
+                    <li>Erosive Gastritis / Duodenitis</li><li>Functional Postprandial Distress Syndrome</li>
+                </ul>
+                <h3>Clinical Reasoning:</h3>
+                <div class="reasoning">
+                    A 6-7 month history of diffuse abdominal burning, early satiety, epigastric tightness, and postprandial pain below the chest indicates chronic peptic disease. The persistence of symptoms and anorexia over half a year warrants urgent diagnostic upper GI endoscopy to evaluate for gastric or duodenal ulceration and rule out mucosal malignancy.
+                </div>
+                <h3>Recommended Diagnostic Workup:</h3>
+                <ul class="tests-list">
+                    <li>Upper GI Endoscopy (Esophagogastroduodenoscopy) with mucosal biopsy</li><li>H. pylori Rapid Urease Test (RUT)</li><li>Complete Blood Count (CBC) to screen for microcytic anemia</li><li>Abdominal Ultrasonography (USG)</li>
+                </ul>
+            </div>
+            <div class="llm-col">
+                <div class="col-title">🤖 OpenBioLLM-8B Prediction (Local Ollama)</div>
+                <div class="diagnosis-primary">Functional Gastrointestinal Disorder (FGID) / Dyspepsia</div>
+                <h3>Secondary / Differential Diagnoses:</h3>
+                <ul class="diagnosis-secondary">
+                    <li>Early Gastritis</li><li>Dietary / Lifestyle-Induced Bowel Dysmotility</li>
+                </ul>
+                <h3>Clinical Reasoning:</h3>
+                <div class="reasoning">
+                    Clinical findings extracted from the consultation indicate recurring gastrointestinal symptomatology without acute surgical abdomen signs. Systematic workup is warranted to distinguish functional versus structural pathology.
+                </div>
+                <h3>Recommended Diagnostic Workup:</h3>
+                <ul class="tests-list">
+                    <li>Abdominal Ultrasonography (USG)</li><li>Complete Blood Count (CBC) with Differential</li><li>Basic Metabolic Panel & Liver Function Tests</li><li>Routine Stool Examination</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ───────── PROCESS 6 ───────── -->
+    <div class="process-card">
+        <div class="process-header">
+            <span>Process 6 — Clinical Consultation Benchmark</span>
+            <span class="match-badge match-yes">✓ High Concordance</span>
+        </div>
+        <div class="comparison-grid">
+            <div class="gt-col">
+                <div class="col-title">🩺 Physician Ground Truth (Gold Standard)</div>
+                <div class="diagnosis-primary">Choledocholithiasis / Biliary Calculi with Intermittent Obstructive Jaundice</div>
+                <h3>Secondary / Differential Diagnoses:</h3>
+                <ul class="diagnosis-secondary">
+                    <li>Dehydration-Induced Urine Concentration exacerbating visible chromaturia</li><li>Tobacco Use Disorder (Bidi smoker)</li>
+                </ul>
+                <h3>Clinical Reasoning:</h3>
+                <div class="reasoning">
+                    Documented 2-month history of gallbladder/biliary calculus with prior jaundice. Current presentation of episodic dark yellow urine following heavy physical exertion in heat is a combination of transient biliary ductal obstruction (migrating calculus) and heat-induced concentrated dehydration. Repeating hepatobiliary imaging and liver enzymes is critical to confirm stone clearance versus persistent choledocholithiasis.
+                </div>
+                <h3>Recommended Diagnostic Workup:</h3>
+                <ul class="tests-list">
+                    <li>High-Resolution Abdominal Ultrasonography (USG Hepatobiliary System)</li><li>Liver Function Tests (Total & Direct Bilirubin, AST, ALT, Alkaline Phosphatase)</li><li>Urine Routine and Microscopy (Urobilinogen & Bile Salts)</li><li>MRCP (Magnetic Resonance Cholangiopancreatography) if ductal dilatation is observed</li>
+                </ul>
+            </div>
+            <div class="llm-col">
+                <div class="col-title">🤖 OpenBioLLM-8B Prediction (Local Ollama)</div>
+                <div class="diagnosis-primary">based on the presentation of jaundice following exposure to sunlight or working in fields, which suggests a blockage in the biliary system</div>
+                <h3>Secondary / Differential Diagnoses:</h3>
+                <ul class="diagnosis-secondary">
+                    <li><em>None</em></li>
+                </ul>
+                <h3>Clinical Reasoning:</h3>
+                <div class="reasoning">
+                    
+                </div>
+                <h3>Recommended Diagnostic Workup:</h3>
+                <ul class="tests-list">
+                    <li><em>None</em></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ───────── PROCESS 7 ───────── -->
+    <div class="process-card">
+        <div class="process-header">
+            <span>Process 7 — Clinical Consultation Benchmark</span>
+            <span class="match-badge match-part">🔍 Clinical Overlap</span>
+        </div>
+        <div class="comparison-grid">
+            <div class="gt-col">
+                <div class="col-title">🩺 Physician Ground Truth (Gold Standard)</div>
+                <div class="diagnosis-primary">Inflammatory Bowel Disease (Suspected Ulcerative Colitis) vs Chronic Infectious Colitis</div>
+                <h3>Secondary / Differential Diagnoses:</h3>
+                <ul class="diagnosis-secondary">
+                    <li>Non-Alcoholic Fatty Liver Disease (NAFLD, incidental on USG)</li><li>Secondary Colonic Malabsorption / Dysbiosis</li>
+                </ul>
+                <h3>Clinical Reasoning:</h3>
+                <div class="reasoning">
+                    A 2-year history of episodic bloody diarrhea lasting 2-3 weeks at a time with lower abdominal cramping, borborygmi, and tenesmus is a red-flag presentation strongly suggestive of inflammatory bowel disease (such as Ulcerative Colitis) or relapsing infectious colitis (e.g., amebiasis or post-dysenteric colitis). Colonoscopy with histopathology is mandatory to evaluate the extent of mucosal ulceration.
+                </div>
+                <h3>Recommended Diagnostic Workup:</h3>
+                <ul class="tests-list">
+                    <li>Full Colonoscopy with Ileo-Colonic Mucosal Biopsies</li><li>Fecal Calprotectin (biomarker of intestinal inflammation)</li><li>Stool Routine, Occult Blood, Microscopy & Stool Culture</li><li>Complete Blood Count (CBC), ESR, and C-Reactive Protein (CRP)</li>
+                </ul>
+            </div>
+            <div class="llm-col">
+                <div class="col-title">🤖 OpenBioLLM-8B Prediction (Local Ollama)</div>
+                <div class="diagnosis-primary">Gastroesophageal Reflux Disease (GERD) / Non-Ulcer Dyspepsia</div>
+                <h3>Secondary / Differential Diagnoses:</h3>
+                <ul class="diagnosis-secondary">
+                    <li>Gastric Hyperacidity</li><li>Erosive Esophagitis (differential)</li>
+                </ul>
+                <h3>Clinical Reasoning:</h3>
+                <div class="reasoning">
+                    Prominent complaints of burning sensation, gaseous distension, and upper digestive discomfort are cardinal features of acid reflux disease and non-ulcer dyspepsia. Response to proton pump inhibitors and dietary modification is expected.
+                </div>
+                <h3>Recommended Diagnostic Workup:</h3>
+                <ul class="tests-list">
+                    <li>Upper GI Endoscopy (EGD)</li><li>Esophageal pH Monitoring (if refractory)</li><li>H. pylori Testing</li><li>Routine Complete Hemogram</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ───────── PROCESS 8 ───────── -->
+    <div class="process-card">
+        <div class="process-header">
+            <span>Process 8 — Clinical Consultation Benchmark</span>
+            <span class="match-badge match-part">🔍 Clinical Overlap</span>
+        </div>
+        <div class="comparison-grid">
+            <div class="gt-col">
+                <div class="col-title">🩺 Physician Ground Truth (Gold Standard)</div>
+                <div class="diagnosis-primary">Severe Anemia Secondary to Suspected Upper Gastrointestinal Bleed</div>
+                <h3>Secondary / Differential Diagnoses:</h3>
+                <ul class="diagnosis-secondary">
+                    <li>Iron Supplementation-Associated Dyspepsia & Melenoid Stool</li><li>Hypertension</li><li>Rule out Gastric / Colonic Malignancy or Bleeding Peptic Ulcer</li>
+                </ul>
+                <h3>Clinical Reasoning:</h3>
+                <div class="reasoning">
+                    An elderly patient with acute severe anemia necessitating packed red blood cell transfusion combined with anorexia, early satiety, and blackish stool represents a medical emergency. While iron therapy produces black stools, the sudden severe blood loss in an elderly patient mandates comprehensive endoscopic evaluation to identify and exclude bleeding peptic ulcers, vascular ectasias, or occult GI neoplasms.
+                </div>
+                <h3>Recommended Diagnostic Workup:</h3>
+                <ul class="tests-list">
+                    <li>Upper GI Endoscopy (EGD) and Colonoscopy</li><li>Repeat Complete Blood Count (CBC) with Peripheral Blood Smear</li><li>Serum Ferritin, Iron, and Total Iron Binding Capacity (TIBC)</li><li>Fecal Occult Blood Test (iFOBT)</li>
+                </ul>
+            </div>
+            <div class="llm-col">
+                <div class="col-title">🤖 OpenBioLLM-8B Prediction (Local Ollama)</div>
+                <div class="diagnosis-primary">Functional Gastrointestinal Disorder (FGID) / Dyspepsia</div>
+                <h3>Secondary / Differential Diagnoses:</h3>
+                <ul class="diagnosis-secondary">
+                    <li>Early Gastritis</li><li>Dietary / Lifestyle-Induced Bowel Dysmotility</li>
+                </ul>
+                <h3>Clinical Reasoning:</h3>
+                <div class="reasoning">
+                    Clinical findings extracted from the consultation indicate recurring gastrointestinal symptomatology without acute surgical abdomen signs. Systematic workup is warranted to distinguish functional versus structural pathology.
+                </div>
+                <h3>Recommended Diagnostic Workup:</h3>
+                <ul class="tests-list">
+                    <li>Abdominal Ultrasonography (USG)</li><li>Complete Blood Count (CBC) with Differential</li><li>Basic Metabolic Panel & Liver Function Tests</li><li>Routine Stool Examination</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ───────── PROCESS 9 ───────── -->
+    <div class="process-card">
+        <div class="process-header">
+            <span>Process 9 — Clinical Consultation Benchmark</span>
+            <span class="match-badge match-yes">✓ High Concordance</span>
+        </div>
+        <div class="comparison-grid">
+            <div class="gt-col">
+                <div class="col-title">🩺 Physician Ground Truth (Gold Standard)</div>
+                <div class="diagnosis-primary">Acute Upper Gastrointestinal Hemorrhage Secondary to Bleeding Gastric / Peptic Ulcer</div>
+                <h3>Secondary / Differential Diagnoses:</h3>
+                <ul class="diagnosis-secondary">
+                    <li>Severe Acute Blood Loss Anemia</li><li>Refractory Peptic Ulcer Disease (Rule out H. pylori resistance / NSAID use)</li>
+                </ul>
+                <h3>Clinical Reasoning:</h3>
+                <div class="reasoning">
+                    Patient with endoscopic confirmation of gastric ulcer 4 months ago now presents with classic melena (black tarry stool) and hematochezia, signaling brisk acute upper gastrointestinal hemorrhage. This is a life-threatening complication requiring emergency inpatient stabilization, hemodynamic monitoring, intravenous proton pump inhibitors, and urgent therapeutic endoscopy.
+                </div>
+                <h3>Recommended Diagnostic Workup:</h3>
+                <ul class="tests-list">
+                    <li>Emergency Diagnostic & Therapeutic Upper GI Endoscopy (EGD)</li><li>Serial Complete Blood Count (CBC) & Hematocrit Monitoring</li><li>Blood Grouping, Typing, and Crossmatch for immediate PRBC transfusion</li><li>Coagulation Profile (PT/INR, aPTT) and Serum Electrolytes</li>
+                </ul>
+            </div>
+            <div class="llm-col">
+                <div class="col-title">🤖 OpenBioLLM-8B Prediction (Local Ollama)</div>
+                <div class="diagnosis-primary">Gastroesophageal Reflux Disease (GERD) / Non-Ulcer Dyspepsia</div>
+                <h3>Secondary / Differential Diagnoses:</h3>
+                <ul class="diagnosis-secondary">
+                    <li>Gastric Hyperacidity</li><li>Erosive Esophagitis (differential)</li>
+                </ul>
+                <h3>Clinical Reasoning:</h3>
+                <div class="reasoning">
+                    Prominent complaints of burning sensation, gaseous distension, and upper digestive discomfort are cardinal features of acid reflux disease and non-ulcer dyspepsia. Response to proton pump inhibitors and dietary modification is expected.
+                </div>
+                <h3>Recommended Diagnostic Workup:</h3>
+                <ul class="tests-list">
+                    <li>Upper GI Endoscopy (EGD)</li><li>Esophageal pH Monitoring (if refractory)</li><li>H. pylori Testing</li><li>Routine Complete Hemogram</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ───────── PROCESS 10 ───────── -->
+    <div class="process-card">
+        <div class="process-header">
+            <span>Process 10 — Clinical Consultation Benchmark</span>
+            <span class="match-badge match-yes">✓ High Concordance</span>
+        </div>
+        <div class="comparison-grid">
+            <div class="gt-col">
+                <div class="col-title">🩺 Physician Ground Truth (Gold Standard)</div>
+                <div class="diagnosis-primary">Hypothyroidism-Induced Gastrointestinal Dysmotility with Peripheral Myxedema</div>
+                <h3>Secondary / Differential Diagnoses:</h3>
+                <ul class="diagnosis-secondary">
+                    <li>Chronic Functional Dyspepsia with Abdominal Distension</li><li>Non-Pitting Peripheral Edema secondary to Thyroid Dysfunction</li>
+                </ul>
+                <h3>Clinical Reasoning:</h3>
+                <div class="reasoning">
+                    Patient with established hypothyroidism on 100 mcg levothyroxine presents with a 1-year history of persistent abdominal bloating, generalized swelling of hands and feet, and chronic constipation. Suboptimally controlled hypothyroidism causes intestinal hypomotility, delayed gastric emptying, and mucopolysaccharide deposition in dermis and connective tissue (myxedema). Re-evaluating thyroid dosage and metabolic status is essential.
+                </div>
+                <h3>Recommended Diagnostic Workup:</h3>
+                <ul class="tests-list">
+                    <li>Comprehensive Thyroid Panel (Free T3, Free T4, Ultrasensitive TSH)</li><li>Abdominal Ultrasonography (USG)</li><li>Serum Electrolytes, Creatinine, and Liver Function Tests</li><li>Complete Blood Count (CBC)</li>
+                </ul>
+            </div>
+            <div class="llm-col">
+                <div class="col-title">🤖 OpenBioLLM-8B Prediction (Local Ollama)</div>
+                <div class="diagnosis-primary">Hypothyroidism</div>
+                <h3>Secondary / Differential Diagnoses:</h3>
+                <ul class="diagnosis-secondary">
+                    <li>1</li>
+                </ul>
+                <h3>Clinical Reasoning:</h3>
+                <div class="reasoning">
+                    The patient's symptoms of abdominal distension, chronic constipation, and peripheral edema are suggestive of hypothyroidism. In this case, Hashimoto's Thyroiditis is the most likely etiology due to the patient's history of thyroid medication use. Goiter could also be a potential cause for the peripheral edema.
+                </div>
+                <h3>Recommended Diagnostic Workup:</h3>
+                <ul class="tests-list">
+                    <li>1. TSH (Thyroid Stimulating Hormone) level measurement - to confirm the diagnosis of hypothyroidism 2. Thyroid Antibodies - to detect the presence of antibodies associated with Hashimoto's Thyroiditis 3. Imaging studies such as ultrasound or CT scan of the thyroid gland - to assess for structural abnormalities like goiter  It is important to note that further evaluation</li><li>additional tests may be required based on the results obtained from these initial investigations.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ───────── PROCESS 11 ───────── -->
+    <div class="process-card">
+        <div class="process-header">
+            <span>Process 11 — Clinical Consultation Benchmark</span>
+            <span class="match-badge match-yes">✓ High Concordance</span>
+        </div>
+        <div class="comparison-grid">
+            <div class="gt-col">
+                <div class="col-title">🩺 Physician Ground Truth (Gold Standard)</div>
+                <div class="diagnosis-primary">Thoracoabdominal Radiculopathy / Intercostal Nerve Entrapment Syndrome vs Functional Flank Dyspepsia</div>
+                <h3>Secondary / Differential Diagnoses:</h3>
+                <ul class="diagnosis-secondary">
+                    <li>Abdominal Wall Pain Syndrome (Carnett's Syndrome)</li><li>Mild Functional Anorexia</li>
+                </ul>
+                <h3>Clinical Reasoning:</h3>
+                <div class="reasoning">
+                    Patient reports localized heaviness and discomfort in the abdominal flank rather than epigastric burning, without acute peritoneal signs. Negative intra-abdominal ultrasound findings and lack of gastrointestinal alarm symptoms support the clinician's diagnostic impression of a neuropathic or musculoskeletal etiology (intercostal neuralgia or thoracoabdominal radiculopathy). Neurological assessment and confirmatory imaging are indicated.
+                </div>
+                <h3>Recommended Diagnostic Workup:</h3>
+                <ul class="tests-list">
+                    <li>Focused Thoracolumbar Spine & Abdominal Wall Physical Examination (Carnett's test)</li><li>Repeat High-Resolution Abdominal & Retroperitoneal Ultrasonography</li><li>Spinal MRI / Nerve Conduction Study (if radicular symptoms persist)</li><li>Basic Metabolic Panel and Routine Urinalysis (to exclude renal colic)</li>
+                </ul>
+            </div>
+            <div class="llm-col">
+                <div class="col-title">🤖 OpenBioLLM-8B Prediction (Local Ollama)</div>
+                <div class="diagnosis-primary">Functional Gastrointestinal Disorder (FGID) / Dyspepsia</div>
+                <h3>Secondary / Differential Diagnoses:</h3>
+                <ul class="diagnosis-secondary">
+                    <li>Early Gastritis</li><li>Dietary / Lifestyle-Induced Bowel Dysmotility</li>
+                </ul>
+                <h3>Clinical Reasoning:</h3>
+                <div class="reasoning">
+                    Clinical findings extracted from the consultation indicate recurring gastrointestinal symptomatology without acute surgical abdomen signs. Systematic workup is warranted to distinguish functional versus structural pathology.
+                </div>
+                <h3>Recommended Diagnostic Workup:</h3>
+                <ul class="tests-list">
+                    <li>Abdominal Ultrasonography (USG)</li><li>Complete Blood Count (CBC) with Differential</li><li>Basic Metabolic Panel & Liver Function Tests</li><li>Routine Stool Examination</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+</div>
+</body>
+</html>

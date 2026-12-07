@@ -1,0 +1,21 @@
+{
+  "model_name": "microsoft/BiomedNLP-PubMedBERT-base-uncased-abstract-fulltext",
+  "version": "v3",
+  "max_seq_len": 256,
+  "context_window": 3,
+  "batch_size": 32,
+  "num_epochs": 15,
+  "backbone_lr": 1.5e-05,
+  "classifier_lr": 0.0001,
+  "weight_decay": 0.02,
+  "focal_gamma": 2.5,
+  "dropout": 0.2,
+  "patience": 5,
+  "freeze_layers": 4,
+  "beta_cb": 0.999,
+  "best_epoch": 11,
+  "best_val_f1": 0.8516100415284679,
+  "test_weighted_f1": 0.8561530984679296,
+  "test_macro_f1": 0.8177769246341462,
+  "test_accuracy": 0.8551307847082495
+}

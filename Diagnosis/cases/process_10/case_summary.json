@@ -1,0 +1,37 @@
+{
+  "process_id": "process_10",
+  "dialogue_index": 10,
+  "transcript_summary": {
+    "num_characters": 1299,
+    "preview": "Doctor: tell me whats the problem? Patient: There is abdominal pain, and when food stays here, it feels swollen or bloat..."
+  },
+  "ground_truth": {
+    "primary_diagnosis": "Hypothyroidism-Induced Gastrointestinal Dysmotility with Peripheral Myxedema",
+    "secondary_diagnoses": [
+      "Chronic Functional Dyspepsia with Abdominal Distension",
+      "Non-Pitting Peripheral Edema secondary to Thyroid Dysfunction"
+    ],
+    "clinical_reasoning": "Patient with established hypothyroidism on 100 mcg levothyroxine presents with a 1-year history of persistent abdominal bloating, generalized swelling of hands and feet, and chronic constipation. Suboptimally controlled hypothyroidism causes intestinal hypomotility, delayed gastric emptying, and mucopolysaccharide deposition in dermis and connective tissue (myxedema). Re-evaluating thyroid dosage and metabolic status is essential.",
+    "recommended_tests": [
+      "Comprehensive Thyroid Panel (Free T3, Free T4, Ultrasensitive TSH)",
+      "Abdominal Ultrasonography (USG)",
+      "Serum Electrolytes, Creatinine, and Liver Function Tests",
+      "Complete Blood Count (CBC)"
+    ]
+  },
+  "openllm_prediction": {
+    "primary_diagnosis": "Hypothyroidism",
+    "secondary_diagnoses": [
+      "1"
+    ],
+    "clinical_reasoning": "The patient's symptoms of abdominal distension, chronic constipation, and peripheral edema are suggestive of hypothyroidism. In this case, Hashimoto's Thyroiditis is the most likely etiology due to the patient's history of thyroid medication use. Goiter could also be a potential cause for the peripheral edema.",
+    "recommended_tests": [
+      "1. TSH (Thyroid Stimulating Hormone) level measurement - to confirm the diagnosis of hypothyroidism 2. Thyroid Antibodies - to detect the presence of antibodies associated with Hashimoto's Thyroiditis 3. Imaging studies such as ultrasound or CT scan of the thyroid gland - to assess for structural abnormalities like goiter  It is important to note that further evaluation",
+      "additional tests may be required based on the results obtained from these initial investigations."
+    ]
+  },
+  "model_metadata": {
+    "model": "OpenBioLLM-8B (Local Ollama)",
+    "api_used": true
+  }
+}

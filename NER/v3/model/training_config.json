@@ -1,0 +1,17 @@
+{
+  "model_name": "microsoft/BiomedNLP-PubMedBERT-base-uncased-abstract-fulltext",
+  "version": "v3",
+  "max_seq_len": 256,
+  "context_window": 2,
+  "freeze_layers": 4,
+  "focal_gamma": 2.0,
+  "beta_cb": 0.999,
+  "learning_rate_backbone": 2e-05,
+  "learning_rate_head": 0.0001,
+  "batch_size": 16,
+  "grad_accum_steps": 2,
+  "best_epoch": 14,
+  "best_val_f1": 0.74206672091131,
+  "test_f1": 0.7650273224043717,
+  "num_labels": 25
+}

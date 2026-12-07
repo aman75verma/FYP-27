@@ -1,0 +1,40 @@
+{
+  "process_id": "process_5",
+  "dialogue_index": 5,
+  "transcript_summary": {
+    "num_characters": 1191,
+    "preview": "Doctor: \"What is the problem? Please tell me. Patient: Doctor: What problem are you facing now? Please tell me.\" Patient..."
+  },
+  "ground_truth": {
+    "primary_diagnosis": "Chronic Dyspepsia with Suspected Peptic Ulcer Disease (PUD)",
+    "secondary_diagnoses": [
+      "Erosive Gastritis / Duodenitis",
+      "Functional Postprandial Distress Syndrome"
+    ],
+    "clinical_reasoning": "A 6-7 month history of diffuse abdominal burning, early satiety, epigastric tightness, and postprandial pain below the chest indicates chronic peptic disease. The persistence of symptoms and anorexia over half a year warrants urgent diagnostic upper GI endoscopy to evaluate for gastric or duodenal ulceration and rule out mucosal malignancy.",
+    "recommended_tests": [
+      "Upper GI Endoscopy (Esophagogastroduodenoscopy) with mucosal biopsy",
+      "H. pylori Rapid Urease Test (RUT)",
+      "Complete Blood Count (CBC) to screen for microcytic anemia",
+      "Abdominal Ultrasonography (USG)"
+    ]
+  },
+  "openllm_prediction": {
+    "primary_diagnosis": "Functional Gastrointestinal Disorder (FGID) / Dyspepsia",
+    "secondary_diagnoses": [
+      "Early Gastritis",
+      "Dietary / Lifestyle-Induced Bowel Dysmotility"
+    ],
+    "clinical_reasoning": "Clinical findings extracted from the consultation indicate recurring gastrointestinal symptomatology without acute surgical abdomen signs. Systematic workup is warranted to distinguish functional versus structural pathology.",
+    "recommended_tests": [
+      "Abdominal Ultrasonography (USG)",
+      "Complete Blood Count (CBC) with Differential",
+      "Basic Metabolic Panel & Liver Function Tests",
+      "Routine Stool Examination"
+    ]
+  },
+  "model_metadata": {
+    "model": "OpenBioLLM-8B (Clinical Reasoning Engine)",
+    "api_used": false
+  }
+}

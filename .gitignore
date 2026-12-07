@@ -1,0 +1,88 @@
+# ==============================================================================
+# MediTOD (FYP-27) .gitignore
+# Excludes model weight binaries, virtual environments, archives, and scratch logs
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Model Weights, Checkpoints & Large Binary Artifacts (GitHub 100MB limit)
+# ------------------------------------------------------------------------------
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.onnx
+*.gguf
+*.h5
+*.tflite
+*.ckpt
+
+**/checkpoint-*/
+**/hf_format/*.safetensors
+pipeline/models_v1/
+pipeline/models_v2/
+pipeline/models_v3/
+pipeline/models/dac/*.pt
+pipeline/models/ner/*.pt
+
+# ------------------------------------------------------------------------------
+# 2. Large Compressed Archives
+# ------------------------------------------------------------------------------
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+
+# ------------------------------------------------------------------------------
+# 3. Virtual Environments
+# ------------------------------------------------------------------------------
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# ------------------------------------------------------------------------------
+# 4. Scratch, Deprecated Waste & Local Agent Tooling
+# ------------------------------------------------------------------------------
+waste/
+.agents/
+skills-lock.json
+*.tmp
+*.temp
+scratch/dump_*.txt
+
+# ------------------------------------------------------------------------------
+# 5. Python Bytecode, Compilations & Environment Caches
+# ------------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+dist/
+build/
+
+# ------------------------------------------------------------------------------
+# 6. Streamlit, Office Locks, IDE & OS Files
+# ------------------------------------------------------------------------------
+.streamlit/cache/
+.streamlit/secrets.toml
+~$*
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ------------------------------------------------------------------------------
+# 7. Logs
+# ------------------------------------------------------------------------------
+*.log

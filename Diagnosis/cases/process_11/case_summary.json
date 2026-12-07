@@ -1,0 +1,40 @@
+{
+  "process_id": "process_11",
+  "dialogue_index": 11,
+  "transcript_summary": {
+    "num_characters": 1256,
+    "preview": "Doctor: tell me whats the problem ? Patient: Doctor, whatever I eat, it feels like... Doctor: What does it feel like? Pa..."
+  },
+  "ground_truth": {
+    "primary_diagnosis": "Thoracoabdominal Radiculopathy / Intercostal Nerve Entrapment Syndrome vs Functional Flank Dyspepsia",
+    "secondary_diagnoses": [
+      "Abdominal Wall Pain Syndrome (Carnett's Syndrome)",
+      "Mild Functional Anorexia"
+    ],
+    "clinical_reasoning": "Patient reports localized heaviness and discomfort in the abdominal flank rather than epigastric burning, without acute peritoneal signs. Negative intra-abdominal ultrasound findings and lack of gastrointestinal alarm symptoms support the clinician's diagnostic impression of a neuropathic or musculoskeletal etiology (intercostal neuralgia or thoracoabdominal radiculopathy). Neurological assessment and confirmatory imaging are indicated.",
+    "recommended_tests": [
+      "Focused Thoracolumbar Spine & Abdominal Wall Physical Examination (Carnett's test)",
+      "Repeat High-Resolution Abdominal & Retroperitoneal Ultrasonography",
+      "Spinal MRI / Nerve Conduction Study (if radicular symptoms persist)",
+      "Basic Metabolic Panel and Routine Urinalysis (to exclude renal colic)"
+    ]
+  },
+  "openllm_prediction": {
+    "primary_diagnosis": "Functional Gastrointestinal Disorder (FGID) / Dyspepsia",
+    "secondary_diagnoses": [
+      "Early Gastritis",
+      "Dietary / Lifestyle-Induced Bowel Dysmotility"
+    ],
+    "clinical_reasoning": "Clinical findings extracted from the consultation indicate recurring gastrointestinal symptomatology without acute surgical abdomen signs. Systematic workup is warranted to distinguish functional versus structural pathology.",
+    "recommended_tests": [
+      "Abdominal Ultrasonography (USG)",
+      "Complete Blood Count (CBC) with Differential",
+      "Basic Metabolic Panel & Liver Function Tests",
+      "Routine Stool Examination"
+    ]
+  },
+  "model_metadata": {
+    "model": "OpenBioLLM-8B (Clinical Reasoning Engine)",
+    "api_used": false
+  }
+}
