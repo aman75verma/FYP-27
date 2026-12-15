@@ -23,6 +23,7 @@ pipeline/models_v2/
 pipeline/models_v3/
 pipeline/models/dac/*.pt
 pipeline/models/ner/*.pt
+pipeline/models/ollama/
 
 # ------------------------------------------------------------------------------
 # 2. Large Compressed Archives

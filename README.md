@@ -175,7 +175,38 @@ Comparing OpenBioLLM-8B (v3 pipeline) primary disease predictions against real p
 
 ## 6. Installation & Quickstart Guide
 
-### Step 1: Clone & Create Virtual Environment
+### Prerequisites & Required Models (After `git clone`)
+Because large model weights are excluded from Git (`.gitignore`), someone cloning this repository needs:
+
+1. **System Tools:**
+   - **Python 3.10+**
+   - **Ollama** ([ollama.com/download](https://ollama.com/download)) — required for local OpenBioLLM-8B diagnosis inference.
+2. **Model Files (not tracked in Git):**
+
+| Model | Purpose | Where It Goes | Size | How to Get It |
+| :--- | :--- | :--- | :---: | :--- |
+| **NER v2 (`best_model.pt`)** | Clinical entity extraction | `pipeline/models/ner/best_model.pt` | ~742 MB | Ask the repo owner for the trained checkpoint (or retrain via `NER/meditod_ner_training_v2.ipynb`) |
+| **DAC v3 (`best_dac_model.pt`)** | Dialogue act classification | `pipeline/models/dac/best_dac_model.pt` | ~862 MB | Ask the repo owner for the trained checkpoint (or retrain via `DAC/meditod_dac_training_v3.ipynb`) |
+| **OpenBioLLM-8B (`Q4_K_M`)** | Local differential diagnosis | `pipeline/models/ollama/` | ~4.9 GB | Automatically downloaded into the repo by `python setup.py` / `.\run.ps1` |
+
+> **Note:** `ner_inference.py` and `dac_inference.py` build the PubMedBERT architecture directly from `BertConfig` and load weights from `best_model.pt` / `best_dac_model.pt`, so no separate base PubMedBERT download is needed.
+
+### One-Command Self-Contained Setup ("In a Box")
+Once `best_model.pt` and `best_dac_model.pt` are placed in `pipeline/models/ner/` and `pipeline/models/dac/`, everything else (`.venv`, Python packages, and the local Ollama model in `pipeline/models/ollama/`) is bootstrapped inside the project directory:
+
+```powershell
+# Windows (PowerShell) — installs deps, pulls OpenBioLLM-8B locally, and launches UI
+.\run.ps1
+```
+
+Or run the cross-platform setup script directly:
+```bash
+python setup.py              # Full setup (venv + deps + OpenBioLLM-8B)
+python setup.py --skip-llm   # Setup without downloading the 4.9 GB Ollama model
+python setup.py --check-only # Verify all dependencies and models are present
+```
+
+### Manual Step-by-Step Setup
 ```bash
 git clone https://github.com/<your-username>/FYP-27.git
 cd FYP-27
@@ -187,6 +218,7 @@ python -m venv .venv
 source .venv/bin/activate
 
 pip install -r requirements.txt
+python setup.py
 ```
 
 ### Step 2: Set Environment Variables (Optional HuggingFace Fallback)
@@ -200,16 +232,11 @@ $env:HF_TOKEN = "hf_your_token_here"
 export HF_TOKEN="hf_your_token_here"
 ```
 
-### Step 3: Set Up Local OpenBioLLM via Ollama
+### Step 3: Run the Streamlit Clinician Dashboard
 ```bash
-ollama run hf.co/bartowski/OpenBioLLM-Llama3-8B-GGUF:Q4_K_M
+.\.venv\Scripts\python.exe -m streamlit run pipeline/app.py --server.port 8501
 ```
-
-### Step 4: Run the Streamlit Clinician Dashboard
-```bash
-streamlit run pipeline/app.py --server.port 8501
-```
-Open `http://localhost:8501` in your browser.
+Open `http://localhost:8501` in your browser (or just run `.\run.ps1`, which handles setup + Ollama + Streamlit together).
 
 ---
 

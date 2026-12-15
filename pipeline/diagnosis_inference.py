@@ -17,6 +17,10 @@ import json
 import os
 import sys
 import re
+import shutil
+import subprocess
+import time
+from pathlib import Path
 import requests
 from typing import Dict, Any, Optional, List
 
@@ -24,7 +28,9 @@ from typing import Dict, Any, Optional, List
 DEFAULT_HF_TOKEN = os.getenv("HF_TOKEN", "")
 HF_ROUTER_CHAT_URL = "https://router.huggingface.co/v1/chat/completions"
 HF_LEGACY_MODEL_URL = "https://router.huggingface.co/hf-inference/models/aaditya/Llama3-OpenBioLLM-8B"
-OLLAMA_API_URL = "http://localhost:11434/api/chat"
+PROJECT_OLLAMA_MODELS = Path(__file__).resolve().parent / "models" / "ollama"
+OLLAMA_API_URL = os.getenv("OLLAMA_API_URL", "http://127.0.0.1:11434/api/chat")
+OLLAMA_BOXED_URL = "http://127.0.0.1:11435/api/chat"
 OLLAMA_MODEL = "hf.co/bartowski/OpenBioLLM-Llama3-8B-GGUF:Q4_K_M"
 
 
@@ -190,9 +196,74 @@ CRITICAL: Output ONLY a valid JSON object matching this schema, with no markdown
 
     # ── API Calls (Ollama Local & Cloud) ──────────────────────────
 
+    @staticmethod
+    def _find_ollama_exe() -> Optional[str]:
+        exe = shutil.which("ollama")
+        if exe:
+            return exe
+        win_default = Path(os.environ.get("LOCALAPPDATA", "")) / "Programs" / "Ollama" / "ollama.exe"
+        return str(win_default) if win_default.exists() else None
+
+    def _has_model(self, base_url: str) -> bool:
+        try:
+            res = requests.get(f"{base_url}/api/tags", timeout=2)
+            if res.status_code != 200:
+                return False
+            models = [m.get("name", "") for m in res.json().get("models", [])]
+            return any(self.ollama_model in name or name in self.ollama_model for name in models)
+        except Exception:
+            return False
+
+    def _resolve_ollama_url(self) -> str:
+        """Ensure an Ollama server with the project-local model is reachable."""
+        primary_base = OLLAMA_API_URL.rsplit("/api/chat", 1)[0]
+        if self._has_model(primary_base):
+            return OLLAMA_API_URL
+
+        boxed_base = OLLAMA_BOXED_URL.rsplit("/api/chat", 1)[0]
+        if self._has_model(boxed_base):
+            return OLLAMA_BOXED_URL
+
+        if not PROJECT_OLLAMA_MODELS.exists():
+            return OLLAMA_API_URL
+
+        ollama_exe = self._find_ollama_exe()
+        if not ollama_exe:
+            return OLLAMA_API_URL
+
+        # Choose port 11434 if free, else 11435 so we don't collide with global Ollama
+        primary_busy = False
+        try:
+            requests.get(f"{primary_base}/api/tags", timeout=1)
+            primary_busy = True
+        except Exception:
+            pass
+
+        target_url = OLLAMA_BOXED_URL if primary_busy else OLLAMA_API_URL
+        target_host = "127.0.0.1:11435" if primary_busy else "127.0.0.1:11434"
+        target_base = target_url.rsplit("/api/chat", 1)[0]
+
+        env = os.environ.copy()
+        env["OLLAMA_MODELS"] = str(PROJECT_OLLAMA_MODELS)
+        env["OLLAMA_HOST"] = target_host
+        creationflags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+        subprocess.Popen(
+            [ollama_exe, "serve"],
+            env=env,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            creationflags=creationflags,
+        )
+        for _ in range(20):
+            if self._has_model(target_base):
+                return target_url
+            time.sleep(0.5)
+        return target_url
+
     def _call_ollama(self, clinical_summary: str) -> Optional[dict]:
         """Call local Ollama instance running OpenBioLLM with strict clinical JSON formatting."""
         try:
+            ollama_url = self._resolve_ollama_url()
             prompt = (
                 f"Analyze the following patient findings and provide a differential diagnosis:\n\n"
                 f"{clinical_summary}\n\n"
@@ -226,7 +297,7 @@ CRITICAL: Output ONLY a valid JSON object matching this schema, with no markdown
                     "stop": ["User:", "Patient:"]
                 }
             }
-            res = requests.post(OLLAMA_API_URL, json=body, timeout=120)
+            res = requests.post(ollama_url, json=body, timeout=120)
             if res.status_code == 200:
                 raw_text = res.json().get("message", {}).get("content", "")
                 parsed = self._parse_llm_response(raw_text)

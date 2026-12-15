@@ -2,7 +2,7 @@ import os
 import json
 import torch
 import torch.nn as nn
-from transformers import AutoTokenizer, AutoModel
+from transformers import AutoTokenizer, AutoModel, BertConfig
 
 class BertDAC(nn.Module):
     """
@@ -12,9 +12,20 @@ class BertDAC(nn.Module):
     """
     def __init__(self, model_name, num_labels, dropout=0.1, is_v3=False, tokenizer_len=None):
         super().__init__()
-        self.bert = AutoModel.from_pretrained(model_name)
-        if tokenizer_len is not None and tokenizer_len > self.bert.config.vocab_size:
-            self.bert.resize_token_embeddings(tokenizer_len)
+        bert_config = BertConfig(
+            vocab_size=tokenizer_len if tokenizer_len else 30522,
+            hidden_size=768,
+            num_hidden_layers=12,
+            num_attention_heads=12,
+            intermediate_size=3072,
+            hidden_act="gelu",
+            hidden_dropout_prob=0.1,
+            attention_probs_dropout_prob=0.1,
+            max_position_embeddings=512,
+            type_vocab_size=2,
+            initializer_range=0.02,
+        )
+        self.bert = AutoModel.from_config(bert_config)
             
         hidden_size = self.bert.config.hidden_size
         self.is_v3 = is_v3
